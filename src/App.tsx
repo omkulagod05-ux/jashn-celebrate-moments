@@ -7,6 +7,9 @@ import { AuthProvider } from "@/hooks/useAuth";
 import Navbar from "@/components/Navbar";
 import Home from "./pages/Home";
 import Auth from "./pages/Auth";
+import SmartMatch from "./pages/SmartMatch";
+import FindVenues from "./pages/FindVenues";
+import ServiceProviders from "./pages/ServiceProviders";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -24,6 +27,9 @@ const App = () => (
               <Routes>
                 <Route path="/" element={<Home />} />
                 <Route path="/auth" element={<Auth />} />
+                <Route path="/smart-match" element={<SmartMatch />} />
+                <Route path="/find-venues" element={<FindVenues />} />
+                <Route path="/service-providers" element={<ServiceProviders />} />
                 {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
                 <Route path="*" element={<NotFound />} />
               </Routes>
