@@ -10,6 +10,11 @@ import Auth from "./pages/Auth";
 import SmartMatch from "./pages/SmartMatch";
 import FindVenues from "./pages/FindVenues";
 import ServiceProviders from "./pages/ServiceProviders";
+import ListVenue from "./pages/ListVenue";
+import ListService from "./pages/ListService";
+import Dashboard from "./pages/Dashboard";
+import VenueDetail from "./pages/VenueDetail";
+import ServiceDetail from "./pages/ServiceDetail";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -30,6 +35,11 @@ const App = () => (
                 <Route path="/smart-match" element={<SmartMatch />} />
                 <Route path="/find-venues" element={<FindVenues />} />
                 <Route path="/service-providers" element={<ServiceProviders />} />
+                <Route path="/list-venue" element={<ListVenue />} />
+                <Route path="/list-service" element={<ListService />} />
+                <Route path="/dashboard" element={<Dashboard />} />
+                <Route path="/venue/:slug" element={<VenueDetail />} />
+                <Route path="/service/:slug" element={<ServiceDetail />} />
                 {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
                 <Route path="*" element={<NotFound />} />
               </Routes>
