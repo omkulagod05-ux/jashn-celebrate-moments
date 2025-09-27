@@ -15,6 +15,9 @@ import ListService from "./pages/ListService";
 import Dashboard from "./pages/Dashboard";
 import VenueDetail from "./pages/VenueDetail";
 import ServiceDetail from "./pages/ServiceDetail";
+import HowItWorks from "./pages/HowItWorks";
+import ContactUs from "./pages/ContactUs";
+import Terms from "./pages/Terms";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -40,6 +43,9 @@ const App = () => (
                 <Route path="/dashboard" element={<Dashboard />} />
                 <Route path="/venue/:slug" element={<VenueDetail />} />
                 <Route path="/service/:slug" element={<ServiceDetail />} />
+                <Route path="/how-it-works" element={<HowItWorks />} />
+                <Route path="/contact-us" element={<ContactUs />} />
+                <Route path="/terms" element={<Terms />} />
                 {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
                 <Route path="*" element={<NotFound />} />
               </Routes>

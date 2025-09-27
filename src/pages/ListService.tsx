@@ -13,6 +13,7 @@ import { Separator } from '@/components/ui/separator';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { useToast } from '@/hooks/use-toast';
 import { Upload, X } from 'lucide-react';
+import { useImageUpload } from '@/hooks/useImageUpload';
 
 const ListService = () => {
   const navigate = useNavigate();
@@ -23,6 +24,7 @@ const ListService = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [termsAccepted, setTermsAccepted] = useState(false);
   const [showTerms, setShowTerms] = useState(false);
+  const { images, isUploading, addImages, removeImage, uploadImages, resetImages } = useImageUpload();
   
   const [formData, setFormData] = useState({
     title: '',
@@ -31,7 +33,6 @@ const ListService = () => {
     address: '',
     starting_price: '',
     category: '',
-    images: [] as File[],
     website_url: '',
     google_map_url: ''
   });
@@ -54,8 +55,10 @@ const ListService = () => {
   };
 
   const handleImageUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const files = Array.from(e.target.files || []);
-    if (formData.images.length + files.length > 10) {
+    const files = e.target.files;
+    if (!files) return;
+    
+    if (images.length + files.length > 10) {
       toast({
         title: "Too many images",
         description: "You can upload a maximum of 10 images",
@@ -63,14 +66,7 @@ const ListService = () => {
       });
       return;
     }
-    setFormData(prev => ({ ...prev, images: [...prev.images, ...files] }));
-  };
-
-  const removeImage = (index: number) => {
-    setFormData(prev => ({
-      ...prev,
-      images: prev.images.filter((_, i) => i !== index)
-    }));
+    addImages(files);
   };
 
   const generateSlug = (title: string) => {
@@ -82,32 +78,6 @@ const ListService = () => {
       .trim();
   };
 
-  const uploadImages = async (listingId: string) => {
-    const imageUrls = [];
-    
-    for (let i = 0; i < formData.images.length; i++) {
-      const file = formData.images[i];
-      const fileExt = file.name.split('.').pop();
-      const fileName = `${listingId}/${Date.now()}-${i}.${fileExt}`;
-      
-      const { data, error } = await supabase.storage
-        .from('listings')
-        .upload(fileName, file);
-        
-      if (error) {
-        console.error('Error uploading image:', error);
-        continue;
-      }
-      
-      const { data: { publicUrl } } = supabase.storage
-        .from('listings')
-        .getPublicUrl(fileName);
-        
-      imageUrls.push(publicUrl);
-    }
-    
-    return imageUrls;
-  };
 
   const handleSubmit = async () => {
     if (!user) {
@@ -175,8 +145,8 @@ const ListService = () => {
       if (listingError) throw listingError;
 
       // Upload images if any
-      if (formData.images.length > 0) {
-        const imageUrls = await uploadImages(listing.id);
+      if (images.length > 0) {
+        const imageUrls = await uploadImages();
         
         if (imageUrls.length > 0) {
           await supabase
@@ -389,12 +359,12 @@ const ListService = () => {
                     </Label>
                   </div>
 
-                  {formData.images.length > 0 && (
+                  {images.length > 0 && (
                     <div className="grid grid-cols-3 gap-4 mt-4">
-                      {formData.images.map((file, index) => (
+                      {images.map((image, index) => (
                         <div key={index} className="relative">
                           <img
-                            src={URL.createObjectURL(file)}
+                            src={image.preview}
                             alt={`Upload ${index + 1}`}
                             className="w-full h-24 object-cover rounded-lg"
                           />
@@ -406,6 +376,13 @@ const ListService = () => {
                           >
                             <X className="h-3 w-3" />
                           </Button>
+                          {image.uploaded && (
+                            <div className="absolute top-2 left-2">
+                              <span className="bg-green-500 text-white text-xs px-2 py-1 rounded">
+                                ✓
+                              </span>
+                            </div>
+                          )}
                         </div>
                       ))}
                     </div>
@@ -450,7 +427,7 @@ const ListService = () => {
                     {formData.starting_price && (
                       <p><strong>Starting Price:</strong> ₹{formData.starting_price}</p>
                     )}
-                    <p><strong>Images:</strong> {formData.images.length} uploaded</p>
+                    <p><strong>Images:</strong> {images.length} uploaded</p>
                   </div>
                 </div>
 
