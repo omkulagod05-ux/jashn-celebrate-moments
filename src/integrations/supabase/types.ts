@@ -41,6 +41,57 @@ export type Database = {
         }
         Relationships: []
       }
+      analytics_detailed: {
+        Row: {
+          city: string | null
+          country: string | null
+          created_at: string
+          device_type: string | null
+          event_data: Json | null
+          event_type: string
+          id: string
+          ip_address: unknown | null
+          listing_id: string | null
+          page_url: string | null
+          referrer: string | null
+          session_id: string | null
+          user_agent: string | null
+          user_id: string | null
+        }
+        Insert: {
+          city?: string | null
+          country?: string | null
+          created_at?: string
+          device_type?: string | null
+          event_data?: Json | null
+          event_type: string
+          id?: string
+          ip_address?: unknown | null
+          listing_id?: string | null
+          page_url?: string | null
+          referrer?: string | null
+          session_id?: string | null
+          user_agent?: string | null
+          user_id?: string | null
+        }
+        Update: {
+          city?: string | null
+          country?: string | null
+          created_at?: string
+          device_type?: string | null
+          event_data?: Json | null
+          event_type?: string
+          id?: string
+          ip_address?: unknown | null
+          listing_id?: string | null
+          page_url?: string | null
+          referrer?: string | null
+          session_id?: string | null
+          user_agent?: string | null
+          user_id?: string | null
+        }
+        Relationships: []
+      }
       analytics_events: {
         Row: {
           created_at: string
@@ -138,6 +189,114 @@ export type Database = {
           message?: string
           read_by_recipient?: boolean
           sender_id?: string
+        }
+        Relationships: []
+      }
+      discount_codes: {
+        Row: {
+          active: boolean | null
+          applicable_listings: Json | null
+          code: string
+          created_at: string
+          description: string | null
+          end_date: string
+          id: string
+          max_discount_amount: number | null
+          min_booking_amount: number | null
+          owner_id: string
+          start_date: string
+          title: string
+          type: string
+          usage_count: number | null
+          usage_limit: number | null
+          value: number
+        }
+        Insert: {
+          active?: boolean | null
+          applicable_listings?: Json | null
+          code: string
+          created_at?: string
+          description?: string | null
+          end_date: string
+          id?: string
+          max_discount_amount?: number | null
+          min_booking_amount?: number | null
+          owner_id: string
+          start_date: string
+          title: string
+          type: string
+          usage_count?: number | null
+          usage_limit?: number | null
+          value: number
+        }
+        Update: {
+          active?: boolean | null
+          applicable_listings?: Json | null
+          code?: string
+          created_at?: string
+          description?: string | null
+          end_date?: string
+          id?: string
+          max_discount_amount?: number | null
+          min_booking_amount?: number | null
+          owner_id?: string
+          start_date?: string
+          title?: string
+          type?: string
+          usage_count?: number | null
+          usage_limit?: number | null
+          value?: number
+        }
+        Relationships: []
+      }
+      featured_listings: {
+        Row: {
+          active: boolean | null
+          campaign_id: string | null
+          clicks: number | null
+          conversions: number | null
+          cost_per_day: number | null
+          created_at: string
+          end_date: string
+          id: string
+          impressions: number | null
+          listing_id: string
+          position: string | null
+          priority: number | null
+          start_date: string
+          total_cost: number | null
+        }
+        Insert: {
+          active?: boolean | null
+          campaign_id?: string | null
+          clicks?: number | null
+          conversions?: number | null
+          cost_per_day?: number | null
+          created_at?: string
+          end_date: string
+          id?: string
+          impressions?: number | null
+          listing_id: string
+          position?: string | null
+          priority?: number | null
+          start_date: string
+          total_cost?: number | null
+        }
+        Update: {
+          active?: boolean | null
+          campaign_id?: string | null
+          clicks?: number | null
+          conversions?: number | null
+          cost_per_day?: number | null
+          created_at?: string
+          end_date?: string
+          id?: string
+          impressions?: number | null
+          listing_id?: string
+          position?: string | null
+          priority?: number | null
+          start_date?: string
+          total_cost?: number | null
         }
         Relationships: []
       }
@@ -263,6 +422,60 @@ export type Database = {
         }
         Relationships: []
       }
+      marketing_campaigns: {
+        Row: {
+          budget: number | null
+          created_at: string
+          description: string | null
+          end_date: string
+          id: string
+          metrics: Json | null
+          owner_id: string
+          settings: Json | null
+          spent: number | null
+          start_date: string
+          status: string
+          target_listings: Json | null
+          title: string
+          type: string
+          updated_at: string
+        }
+        Insert: {
+          budget?: number | null
+          created_at?: string
+          description?: string | null
+          end_date: string
+          id?: string
+          metrics?: Json | null
+          owner_id: string
+          settings?: Json | null
+          spent?: number | null
+          start_date: string
+          status?: string
+          target_listings?: Json | null
+          title: string
+          type: string
+          updated_at?: string
+        }
+        Update: {
+          budget?: number | null
+          created_at?: string
+          description?: string | null
+          end_date?: string
+          id?: string
+          metrics?: Json | null
+          owner_id?: string
+          settings?: Json | null
+          spent?: number | null
+          start_date?: string
+          status?: string
+          target_listings?: Json | null
+          title?: string
+          type?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       notifications: {
         Row: {
           created_at: string
@@ -332,6 +545,30 @@ export type Database = {
         }
         Relationships: []
       }
+      review_responses: {
+        Row: {
+          created_at: string
+          id: string
+          responded_by: string
+          response_text: string
+          review_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          responded_by: string
+          response_text: string
+          review_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          responded_by?: string
+          response_text?: string
+          review_id?: string
+        }
+        Relationships: []
+      }
       reviews: {
         Row: {
           comment: string | null
@@ -372,6 +609,33 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      social_shares: {
+        Row: {
+          created_at: string
+          id: string
+          listing_id: string
+          platform: string
+          share_url: string | null
+          shared_by: string | null
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          listing_id: string
+          platform: string
+          share_url?: string | null
+          shared_by?: string | null
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          listing_id?: string
+          platform?: string
+          share_url?: string | null
+          shared_by?: string | null
+        }
+        Relationships: []
       }
       user_preferences: {
         Row: {

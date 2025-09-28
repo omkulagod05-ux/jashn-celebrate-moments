@@ -10,6 +10,8 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useToast } from '@/hooks/use-toast';
 import { CalendarManagement } from '@/components/CalendarManagement';
 import AnalyticsDashboard from '@/components/AnalyticsDashboard';
+import MarketingDashboard from '@/components/MarketingDashboard';
+import EnhancedAnalyticsDashboard from '@/components/EnhancedAnalyticsDashboard';
 import { 
   Plus, 
   Eye, 
@@ -331,6 +333,8 @@ const Dashboard = () => {
                 <TabsTrigger value="inquiries">Inquiries</TabsTrigger>
                 <TabsTrigger value="calendar">Calendar</TabsTrigger>
                 <TabsTrigger value="analytics">Analytics</TabsTrigger>
+                <TabsTrigger value="marketing">Marketing</TabsTrigger>
+                <TabsTrigger value="enhanced-analytics">Enhanced Analytics</TabsTrigger>
               </>
             )}
           </TabsList>
@@ -635,9 +639,19 @@ const Dashboard = () => {
 
           {/* Owner Analytics */}
           {!isCustomer && (
-            <TabsContent value="analytics">
-              <AnalyticsDashboard listings={listings} inquiries={inquiries} />
-            </TabsContent>
+            <>
+              <TabsContent value="analytics">
+                <AnalyticsDashboard listings={listings} inquiries={inquiries} />
+              </TabsContent>
+              
+              <TabsContent value="marketing">
+                <MarketingDashboard listings={listings} />
+              </TabsContent>
+              
+              <TabsContent value="enhanced-analytics">
+                <EnhancedAnalyticsDashboard />
+              </TabsContent>
+            </>
           )}
         </Tabs>
       </div>
