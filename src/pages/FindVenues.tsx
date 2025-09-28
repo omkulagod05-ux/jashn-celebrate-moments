@@ -1,13 +1,15 @@
 import React, { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Badge } from '@/components/ui/badge';
-import { MapPin, Users, DollarSign, Grid, List, Search, Filter, Star, Phone, Heart } from 'lucide-react';
+import { MapPin, Users, DollarSign, Grid, List, Star, Phone, Heart } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
+import { useAdvancedSearch } from '@/hooks/useAdvancedSearch';
+import SearchAutocomplete from '@/components/ui/search-autocomplete';
+import AdvancedFilters from '@/components/ui/advanced-filters';
+import SearchHighlight from '@/components/ui/search-highlight';
+import NoResults from '@/components/ui/no-results';
 
 interface SearchFilters {
   city: string;
@@ -15,6 +17,10 @@ interface SearchFilters {
   capacity: string;
   date: string;
   amenities: string[];
+  priceRange?: number[];
+  verifiedOnly?: boolean;
+  availableOnly?: boolean;
+  area?: string;
 }
 
 interface Venue {
@@ -44,8 +50,21 @@ const FindVenues = () => {
     date: '',
     amenities: []
   });
-  const [searchTerm, setSearchTerm] = useState('');
   const { toast } = useToast();
+
+  // Advanced search hook
+  const {
+    searchTerm,
+    setSearchTerm,
+    search,
+    suggestions,
+    popularSearches,
+    trackSearch
+  } = useAdvancedSearch({
+    data: venues,
+    searchKeys: ['title', 'city', 'description', 'address'],
+    threshold: 0.4
+  });
 
   const budgetRanges = [
     { label: 'Under ₹25,000', value: '0-25000' },
@@ -97,13 +116,11 @@ const FindVenues = () => {
   };
 
   const applyFilters = () => {
-    let filtered = venues.filter(venue => {
-      // Search term filter
-      if (searchTerm && !venue.title.toLowerCase().includes(searchTerm.toLowerCase()) &&
-          !venue.city.toLowerCase().includes(searchTerm.toLowerCase())) {
-        return false;
-      }
+    // Use advanced search if there's a search term
+    let filtered = searchTerm ? search(searchTerm) : venues;
 
+    // Apply additional filters
+    filtered = filtered.filter(venue => {
       // City filter
       if (filters.city && !venue.city.toLowerCase().includes(filters.city.toLowerCase())) {
         return false;
@@ -126,8 +143,16 @@ const FindVenues = () => {
         }
       }
 
+      // Price range filter
+      if (filters.priceRange) {
+        const [min, max] = filters.priceRange;
+        if (venue.starting_price) {
+          if (venue.starting_price < min || venue.starting_price > max) return false;
+        }
+      }
+
       // Amenities filter
-      if (filters.amenities.length > 0) {
+      if (filters.amenities && filters.amenities.length > 0) {
         const venueAmenities = venue.amenities || [];
         const hasAllAmenities = filters.amenities.every(amenity => 
           venueAmenities.some((va: any) => va.key === amenity || va === amenity)
@@ -135,10 +160,28 @@ const FindVenues = () => {
         if (!hasAllAmenities) return false;
       }
 
+      // Verified only filter
+      if (filters.verifiedOnly && !venue.verified_by_jashn) {
+        return false;
+      }
+
       return true;
     });
 
+    // Sort by relevance (search score) and verification status
+    filtered.sort((a, b) => {
+      if (a.verified_by_jashn && !b.verified_by_jashn) return -1;
+      if (!a.verified_by_jashn && b.verified_by_jashn) return 1;
+      if (a.searchScore && b.searchScore) return a.searchScore - b.searchScore;
+      return 0;
+    });
+
     setFilteredVenues(filtered);
+
+    // Track search analytics
+    if (searchTerm && searchTerm.length > 2) {
+      trackSearch(searchTerm, filtered);
+    }
   };
 
   const handleFilterChange = (key: keyof SearchFilters, value: string | string[]) => {
@@ -160,7 +203,10 @@ const FindVenues = () => {
       budget: '',
       capacity: '',
       date: '',
-      amenities: []
+      amenities: [],
+      priceRange: [0, 500000],
+      verifiedOnly: false,
+      availableOnly: false
     });
     setSearchTerm('');
   };
@@ -205,121 +251,52 @@ const FindVenues = () => {
           </p>
         </div>
 
-        {/* Search and Filters */}
-        <Card className="mb-8">
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-              <Search className="w-5 h-5" />
-              Search & Filter
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-6">
-            {/* Search Bar */}
-            <div className="relative">
-              <Search className="absolute left-3 top-3 w-4 h-4 text-muted-foreground" />
-              <Input
-                placeholder="Search venues by name or city..."
-                value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
-                className="pl-10"
-              />
-            </div>
+        {/* Advanced Search */}
+        <div className="mb-8">
+          <SearchAutocomplete
+            value={searchTerm}
+            onChange={setSearchTerm}
+            suggestions={suggestions}
+            popularSearches={popularSearches}
+            placeholder="Search venues by name, city, or area..."
+          />
+        </div>
 
-            {/* Filters */}
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-              {/* City */}
-              <div className="space-y-2">
-                <Label>City</Label>
-                <Input
-                  placeholder="Enter city"
-                  value={filters.city}
-                  onChange={(e) => handleFilterChange('city', e.target.value)}
-                />
-              </div>
+        {/* Advanced Filters */}
+        <div className="mb-8">
+          <AdvancedFilters
+            filters={filters}
+            onFilterChange={handleFilterChange}
+            onClearFilters={clearFilters}
+            budgetRanges={budgetRanges}
+            amenities={commonAmenities}
+            showAmenities={true}
+          />
+        </div>
 
-              {/* Budget */}
-              <div className="space-y-2">
-                <Label>Budget Range</Label>
-                <Select value={filters.budget} onValueChange={(value) => handleFilterChange('budget', value)}>
-                  <SelectTrigger>
-                    <SelectValue placeholder="Select budget" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {budgetRanges.map(range => (
-                      <SelectItem key={range.value} value={range.value}>{range.label}</SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-              </div>
-
-              {/* Capacity */}
-              <div className="space-y-2">
-                <Label>Minimum Capacity</Label>
-                <Input
-                  type="number"
-                  placeholder="Number of guests"
-                  value={filters.capacity}
-                  onChange={(e) => handleFilterChange('capacity', e.target.value)}
-                />
-              </div>
-
-              {/* Date */}
-              <div className="space-y-2">
-                <Label>Event Date</Label>
-                <Input
-                  type="date"
-                  value={filters.date}
-                  onChange={(e) => handleFilterChange('date', e.target.value)}
-                  min={new Date().toISOString().split('T')[0]}
-                />
-              </div>
-            </div>
-
-            {/* Amenities */}
-            <div className="space-y-2">
-              <Label>Amenities</Label>
-              <div className="flex flex-wrap gap-2">
-                {commonAmenities.map(amenity => (
-                  <Badge
-                    key={amenity}
-                    variant={filters.amenities.includes(amenity) ? "default" : "outline"}
-                    className="cursor-pointer"
-                    onClick={() => toggleAmenity(amenity)}
-                  >
-                    {amenity}
-                  </Badge>
-                ))}
-              </div>
-            </div>
-
-            <div className="flex justify-between items-center">
-              <Button variant="outline" onClick={clearFilters}>
-                Clear Filters
-              </Button>
-              <div className="flex items-center gap-2">
-                <span className="text-sm text-muted-foreground">
-                  {filteredVenues.length} venues found
-                </span>
-                <div className="flex gap-1">
-                  <Button
-                    variant={viewMode === 'grid' ? 'default' : 'outline'}
-                    size="sm"
-                    onClick={() => setViewMode('grid')}
-                  >
-                    <Grid className="w-4 h-4" />
-                  </Button>
-                  <Button
-                    variant={viewMode === 'list' ? 'default' : 'outline'}
-                    size="sm"
-                    onClick={() => setViewMode('list')}
-                  >
-                    <List className="w-4 h-4" />
-                  </Button>
-                </div>
-              </div>
-            </div>
-          </CardContent>
-        </Card>
+        {/* Results Summary */}
+        <div className="flex justify-between items-center mb-6">
+          <span className="text-sm text-muted-foreground">
+            {filteredVenues.length} venues found
+            {searchTerm && ` for "${searchTerm}"`}
+          </span>
+          <div className="flex gap-1">
+            <Button
+              variant={viewMode === 'grid' ? 'default' : 'outline'}
+              size="sm"
+              onClick={() => setViewMode('grid')}
+            >
+              <Grid className="w-4 h-4" />
+            </Button>
+            <Button
+              variant={viewMode === 'list' ? 'default' : 'outline'}
+              size="sm"
+              onClick={() => setViewMode('list')}
+            >
+              <List className="w-4 h-4" />
+            </Button>
+          </div>
+        </div>
 
         {/* Results */}
         {filteredVenues.length > 0 ? (
@@ -351,15 +328,17 @@ const FindVenues = () => {
                     </Button>
                   </div>
                 </div>
-                <CardContent className="p-4">
-                  <div className={`${viewMode === 'list' ? 'md:flex md:justify-between' : ''}`}>
-                    <div className={`${viewMode === 'list' ? 'md:flex-1' : ''}`}>
-                      <h3 className="font-semibold text-lg mb-2">{venue.title}</h3>
+                 <CardContent className="p-4">
+                   <div className={`${viewMode === 'list' ? 'md:flex md:justify-between' : ''}`}>
+                     <div className={`${viewMode === 'list' ? 'md:flex-1' : ''}`}>
+                       <h3 className="font-semibold text-lg mb-2">
+                         <SearchHighlight text={venue.title} searchTerm={searchTerm} />
+                       </h3>
                       <div className="space-y-2 text-sm text-muted-foreground mb-3">
-                        <p className="flex items-center gap-2">
-                          <MapPin className="w-4 h-4" />
-                          {venue.city}
-                        </p>
+                         <p className="flex items-center gap-2">
+                           <MapPin className="w-4 h-4" />
+                           <SearchHighlight text={venue.city} searchTerm={searchTerm} />
+                         </p>
                         <p className="flex items-center gap-2">
                           <Users className="w-4 h-4" />
                           Capacity: {venue.capacity || 'Contact for details'}
@@ -390,12 +369,13 @@ const FindVenues = () => {
             ))}
           </div>
         ) : (
-          <div className="text-center py-12">
-            <p className="text-muted-foreground text-lg mb-4">No venues found matching your criteria</p>
-            <Button variant="outline" onClick={clearFilters}>
-              Clear all filters
-            </Button>
-          </div>
+          <NoResults
+            searchTerm={searchTerm}
+            onClearFilters={clearFilters}
+            suggestions={suggestions.map(s => s.value)}
+            popularSearches={popularSearches}
+            onSuggestionClick={setSearchTerm}
+          />
         )}
       </div>
     </div>

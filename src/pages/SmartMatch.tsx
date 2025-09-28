@@ -11,6 +11,7 @@ import { useToast } from '@/hooks/use-toast';
 import { useAuth } from '@/hooks/useAuth';
 import { useUserPreferences } from '@/hooks/useUserPreferences';
 import { useRecommendations } from '@/hooks/useRecommendations';
+import SearchAutocomplete from '@/components/ui/search-autocomplete';
 
 interface MatchForm {
   occasion: string;

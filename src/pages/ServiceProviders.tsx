@@ -1,18 +1,24 @@
 import React, { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Badge } from '@/components/ui/badge';
-import { MapPin, DollarSign, Grid, List, Search, Camera, Music, UtensilsCrossed, Palette, Users, Star, Phone, Heart } from 'lucide-react';
+import { MapPin, DollarSign, Grid, List, Camera, Music, UtensilsCrossed, Palette, Users, Star, Phone, Heart } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
+import { useAdvancedSearch } from '@/hooks/useAdvancedSearch';
+import SearchAutocomplete from '@/components/ui/search-autocomplete';
+import AdvancedFilters from '@/components/ui/advanced-filters';
+import SearchHighlight from '@/components/ui/search-highlight';
+import NoResults from '@/components/ui/no-results';
 
 interface SearchFilters {
   city: string;
   budget: string;
   category: string;
+  priceRange?: number[];
+  verifiedOnly?: boolean;
+  availableOnly?: boolean;
+  area?: string;
 }
 
 interface ServiceProvider {
@@ -39,8 +45,21 @@ const ServiceProviders = () => {
     budget: '',
     category: ''
   });
-  const [searchTerm, setSearchTerm] = useState('');
   const { toast } = useToast();
+
+  // Advanced search hook
+  const {
+    searchTerm,
+    setSearchTerm,
+    search,
+    suggestions,
+    popularSearches,
+    trackSearch
+  } = useAdvancedSearch({
+    data: providers,
+    searchKeys: ['title', 'city', 'description', 'category'],
+    threshold: 0.4
+  });
 
   const serviceCategories = [
     { id: 'event-management', label: 'Event Management', icon: Users },
@@ -99,14 +118,11 @@ const ServiceProviders = () => {
   };
 
   const applyFilters = () => {
-    let filtered = providers.filter(provider => {
-      // Search term filter
-      if (searchTerm && !provider.title.toLowerCase().includes(searchTerm.toLowerCase()) &&
-          !provider.city.toLowerCase().includes(searchTerm.toLowerCase()) &&
-          !provider.category?.toLowerCase().includes(searchTerm.toLowerCase())) {
-        return false;
-      }
+    // Use advanced search if there's a search term
+    let filtered = searchTerm ? search(searchTerm) : providers;
 
+    // Apply additional filters
+    filtered = filtered.filter(provider => {
       // City filter
       if (filters.city && !provider.city.toLowerCase().includes(filters.city.toLowerCase())) {
         return false;
@@ -126,10 +142,36 @@ const ServiceProviders = () => {
         }
       }
 
+      // Price range filter
+      if (filters.priceRange) {
+        const [min, max] = filters.priceRange;
+        if (provider.starting_price) {
+          if (provider.starting_price < min || provider.starting_price > max) return false;
+        }
+      }
+
+      // Verified only filter
+      if (filters.verifiedOnly && !provider.verified_by_jashn) {
+        return false;
+      }
+
       return true;
     });
 
+    // Sort by relevance and verification status
+    filtered.sort((a, b) => {
+      if (a.verified_by_jashn && !b.verified_by_jashn) return -1;
+      if (!a.verified_by_jashn && b.verified_by_jashn) return 1;
+      if (a.searchScore && b.searchScore) return a.searchScore - b.searchScore;
+      return 0;
+    });
+
     setFilteredProviders(filtered);
+
+    // Track search analytics
+    if (searchTerm && searchTerm.length > 2) {
+      trackSearch(searchTerm, filtered);
+    }
   };
 
   const handleFilterChange = (key: keyof SearchFilters, value: string) => {
@@ -140,7 +182,10 @@ const ServiceProviders = () => {
     setFilters({
       city: '',
       budget: '',
-      category: ''
+      category: '',
+      priceRange: [0, 500000],
+      verifiedOnly: false,
+      availableOnly: false
     });
     setSearchTerm('');
   };
@@ -194,97 +239,52 @@ const ServiceProviders = () => {
           </div>
         </div>
 
-        {/* Search and Filters */}
-        <Card className="mb-8">
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-              <Search className="w-5 h-5" />
-              Search & Filter
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-6">
-            {/* Search Bar */}
-            <div className="relative">
-              <Search className="absolute left-3 top-3 w-4 h-4 text-muted-foreground" />
-              <Input
-                placeholder="Search service providers by name, city, or category..."
-                value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
-                className="pl-10"
-              />
-            </div>
+        {/* Advanced Search */}
+        <div className="mb-8">
+          <SearchAutocomplete
+            value={searchTerm}
+            onChange={setSearchTerm}
+            suggestions={suggestions}
+            popularSearches={popularSearches}
+            placeholder="Search service providers by name, city, or category..."
+          />
+        </div>
 
-            {/* Filters */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              {/* City */}
-              <div className="space-y-2">
-                <Label>City</Label>
-                <Input
-                  placeholder="Enter city"
-                  value={filters.city}
-                  onChange={(e) => handleFilterChange('city', e.target.value)}
-                />
-              </div>
+        {/* Advanced Filters */}
+        <div className="mb-8">
+          <AdvancedFilters
+            filters={filters}
+            onFilterChange={handleFilterChange}
+            onClearFilters={clearFilters}
+            budgetRanges={budgetRanges}
+            categories={serviceCategories}
+            showCategories={true}
+          />
+        </div>
 
-              {/* Budget */}
-              <div className="space-y-2">
-                <Label>Budget Range</Label>
-                <Select value={filters.budget} onValueChange={(value) => handleFilterChange('budget', value)}>
-                  <SelectTrigger>
-                    <SelectValue placeholder="Select budget" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {budgetRanges.map(range => (
-                      <SelectItem key={range.value} value={range.value}>{range.label}</SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-              </div>
-
-              {/* Category */}
-              <div className="space-y-2">
-                <Label>Service Category</Label>
-                <Select value={filters.category} onValueChange={(value) => handleFilterChange('category', value)}>
-                  <SelectTrigger>
-                    <SelectValue placeholder="Select category" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {serviceCategories.map(category => (
-                      <SelectItem key={category.id} value={category.id}>{category.label}</SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-              </div>
-            </div>
-
-            <div className="flex justify-between items-center">
-              <Button variant="outline" onClick={clearFilters}>
-                Clear Filters
-              </Button>
-              <div className="flex items-center gap-2">
-                <span className="text-sm text-muted-foreground">
-                  {filteredProviders.length} providers found
-                </span>
-                <div className="flex gap-1">
-                  <Button
-                    variant={viewMode === 'grid' ? 'default' : 'outline'}
-                    size="sm"
-                    onClick={() => setViewMode('grid')}
-                  >
-                    <Grid className="w-4 h-4" />
-                  </Button>
-                  <Button
-                    variant={viewMode === 'list' ? 'default' : 'outline'}
-                    size="sm"
-                    onClick={() => setViewMode('list')}
-                  >
-                    <List className="w-4 h-4" />
-                  </Button>
-                </div>
-              </div>
-            </div>
-          </CardContent>
-        </Card>
+        {/* Results Summary */}
+        <div className="flex justify-between items-center mb-6">
+          <span className="text-sm text-muted-foreground">
+            {filteredProviders.length} service providers found
+            {searchTerm && ` for "${searchTerm}"`}
+          </span>
+          <div className="flex gap-1">
+            <Button
+              variant={viewMode === 'grid' ? 'default' : 'outline'}
+              size="sm"
+              onClick={() => setViewMode('grid')}
+            >
+              <Grid className="w-4 h-4" />
+            </Button>
+            <Button
+              variant={viewMode === 'list' ? 'default' : 'outline'}
+              size="sm"
+              onClick={() => setViewMode('list')}
+            >
+              <List className="w-4 h-4" />
+            </Button>
+          </div>
+        </div>
 
         {/* Results */}
         {filteredProviders.length > 0 ? (
