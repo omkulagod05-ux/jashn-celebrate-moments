@@ -545,6 +545,39 @@ export type Database = {
         }
         Relationships: []
       }
+      referrals: {
+        Row: {
+          completed_at: string | null
+          created_at: string
+          id: string
+          referral_code: string
+          referred_id: string
+          referrer_id: string
+          rewards_earned: number | null
+          status: string
+        }
+        Insert: {
+          completed_at?: string | null
+          created_at?: string
+          id?: string
+          referral_code: string
+          referred_id: string
+          referrer_id: string
+          rewards_earned?: number | null
+          status?: string
+        }
+        Update: {
+          completed_at?: string | null
+          created_at?: string
+          id?: string
+          referral_code?: string
+          referred_id?: string
+          referrer_id?: string
+          rewards_earned?: number | null
+          status?: string
+        }
+        Relationships: []
+      }
       review_responses: {
         Row: {
           created_at: string
@@ -610,6 +643,33 @@ export type Database = {
           },
         ]
       }
+      social_connections: {
+        Row: {
+          connected_at: string
+          id: string
+          provider: string
+          provider_data: Json | null
+          provider_id: string
+          user_id: string
+        }
+        Insert: {
+          connected_at?: string
+          id?: string
+          provider: string
+          provider_data?: Json | null
+          provider_id: string
+          user_id: string
+        }
+        Update: {
+          connected_at?: string
+          id?: string
+          provider?: string
+          provider_data?: Json | null
+          provider_id?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       social_shares: {
         Row: {
           created_at: string
@@ -634,6 +694,27 @@ export type Database = {
           platform?: string
           share_url?: string | null
           shared_by?: string | null
+        }
+        Relationships: []
+      }
+      user_follows: {
+        Row: {
+          created_at: string
+          follower_id: string
+          following_id: string
+          id: string
+        }
+        Insert: {
+          created_at?: string
+          follower_id: string
+          following_id: string
+          id?: string
+        }
+        Update: {
+          created_at?: string
+          follower_id?: string
+          following_id?: string
+          id?: string
         }
         Relationships: []
       }
@@ -663,6 +744,113 @@ export type Database = {
           weight?: number
         }
         Relationships: []
+      }
+      user_reputation: {
+        Row: {
+          average_rating: number | null
+          created_at: string
+          id: string
+          reviews_given: number | null
+          reviews_received: number | null
+          successful_bookings: number | null
+          total_bookings: number | null
+          trust_score: number | null
+          updated_at: string
+          user_id: string
+          verification_level: number | null
+        }
+        Insert: {
+          average_rating?: number | null
+          created_at?: string
+          id?: string
+          reviews_given?: number | null
+          reviews_received?: number | null
+          successful_bookings?: number | null
+          total_bookings?: number | null
+          trust_score?: number | null
+          updated_at?: string
+          user_id: string
+          verification_level?: number | null
+        }
+        Update: {
+          average_rating?: number | null
+          created_at?: string
+          id?: string
+          reviews_given?: number | null
+          reviews_received?: number | null
+          successful_bookings?: number | null
+          total_bookings?: number | null
+          trust_score?: number | null
+          updated_at?: string
+          user_id?: string
+          verification_level?: number | null
+        }
+        Relationships: []
+      }
+      user_verifications: {
+        Row: {
+          created_at: string
+          id: string
+          status: string
+          updated_at: string
+          user_id: string
+          verification_data: Json | null
+          verification_type: string
+          verified_at: string | null
+          verified_by: string | null
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          status?: string
+          updated_at?: string
+          user_id: string
+          verification_data?: Json | null
+          verification_type: string
+          verified_at?: string | null
+          verified_by?: string | null
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          status?: string
+          updated_at?: string
+          user_id?: string
+          verification_data?: Json | null
+          verification_type?: string
+          verified_at?: string | null
+          verified_by?: string | null
+        }
+        Relationships: []
+      }
+      venue_follows: {
+        Row: {
+          created_at: string
+          id: string
+          user_id: string
+          venue_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          user_id: string
+          venue_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          user_id?: string
+          venue_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "venue_follows_venue_id_fkey"
+            columns: ["venue_id"]
+            isOneToOne: false
+            referencedRelation: "listings"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       wishlists: {
         Row: {
@@ -698,7 +886,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      generate_referral_code: {
+        Args: Record<PropertyKey, never>
+        Returns: string
+      }
     }
     Enums: {
       app_role: "customer" | "venue_owner" | "service_owner" | "admin"
