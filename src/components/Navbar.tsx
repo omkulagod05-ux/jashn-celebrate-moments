@@ -56,7 +56,7 @@ export default function Navbar() {
         onClick={onLinkClick}
       >
         <Heart className="h-4 w-4" />
-        Smart Match
+        {t('nav.smartMatch')}
       </Link>
       
       <Link 
@@ -65,13 +65,13 @@ export default function Navbar() {
         onClick={onLinkClick}
       >
         <MapPin className="h-4 w-4" />
-        Find Venues
+        {t('nav.findVenues')}
       </Link>
       
       <DropdownMenu>
         <DropdownMenuTrigger className="flex items-center gap-2 text-foreground hover:text-primary transition-smooth">
           <Users className="h-4 w-4" />
-          Service Providers
+          {t('nav.serviceProviders')}
         </DropdownMenuTrigger>
         <DropdownMenuContent align="start" className="w-48">
           {serviceCategories.map((category) => (
@@ -89,12 +89,12 @@ export default function Navbar() {
         className="text-foreground hover:text-primary transition-smooth"
         onClick={onLinkClick}
       >
-        How it works
+        {t('nav.howItWorks')}
       </Link>
       
       <DropdownMenu>
         <DropdownMenuTrigger className="text-foreground hover:text-primary transition-smooth">
-          Cities
+          {t('nav.cities')}
         </DropdownMenuTrigger>
         <DropdownMenuContent align="start" className="w-40">
           {cities.map((city) => (
@@ -112,7 +112,7 @@ export default function Navbar() {
         className="text-foreground hover:text-primary transition-smooth"
         onClick={onLinkClick}
       >
-        Contact us
+        {t('nav.contactUs')}
       </Link>
     </>
   );
@@ -133,6 +133,7 @@ export default function Navbar() {
 
           {/* Desktop Auth & CTA */}
           <div className="hidden md:flex items-center space-x-3">
+            <LanguageSwitcher />
             {user ? (
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
@@ -144,26 +145,26 @@ export default function Navbar() {
                   </Button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end" className="w-48">
-                  <DropdownMenuItem asChild>
-                    <Link to="/dashboard">Dashboard</Link>
-                  </DropdownMenuItem>
-                  <DropdownMenuItem onClick={handleSignOut}>
-                    Sign out
-                  </DropdownMenuItem>
+                <DropdownMenuItem asChild>
+                  <Link to="/dashboard">{t('nav.dashboard')}</Link>
+                </DropdownMenuItem>
+                <DropdownMenuItem onClick={handleSignOut}>
+                  {t('nav.signOut')}
+                </DropdownMenuItem>
                 </DropdownMenuContent>
               </DropdownMenu>
             ) : (
               <Button variant="outline" onClick={() => navigate("/auth")}>
-                Sign in
+                {t('nav.signIn')}
               </Button>
             )}
             
             <Button variant="cta" asChild>
-              <Link to="/list-venue">List a Venue</Link>
+              <Link to="/list-venue">{t('nav.listVenue')}</Link>
             </Button>
             
             <Button variant="gradient" asChild>
-              <Link to="/list-service">List a Service</Link>
+              <Link to="/list-service">{t('nav.listService')}</Link>
             </Button>
           </div>
 
@@ -199,14 +200,14 @@ export default function Navbar() {
                             setIsMobileMenuOpen(false);
                           }}
                         >
-                          Dashboard
+                          {t('nav.dashboard')}
                         </Button>
                         <Button 
                           variant="outline" 
                           className="w-full" 
                           onClick={handleSignOut}
                         >
-                          Sign out
+                          {t('nav.signOut')}
                         </Button>
                       </>
                     ) : (
@@ -218,7 +219,7 @@ export default function Navbar() {
                           setIsMobileMenuOpen(false);
                         }}
                       >
-                        Sign in
+                        {t('nav.signIn')}
                       </Button>
                     )}
                     
@@ -230,7 +231,7 @@ export default function Navbar() {
                         setIsMobileMenuOpen(false);
                       }}
                     >
-                      List a Venue
+                      {t('nav.listVenue')}
                     </Button>
                     
                     <Button 
@@ -241,8 +242,12 @@ export default function Navbar() {
                         setIsMobileMenuOpen(false);
                       }}
                     >
-                      List a Service
+                      {t('nav.listService')}
                     </Button>
+                    
+                    <div className="mt-4 pt-4 border-t">
+                      <LanguageSwitcher className="w-full" />
+                    </div>
                   </div>
                 </div>
               </SheetContent>

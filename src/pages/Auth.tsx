@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -9,6 +10,7 @@ import { useAuth } from "@/hooks/useAuth";
 import jashnLogo from "@/assets/jashn-logo.png";
 
 export default function Auth() {
+  const { t } = useTranslation();
   const [searchParams] = useSearchParams();
   const [acceptedTerms, setAcceptedTerms] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -28,8 +30,8 @@ export default function Auth() {
   const handleGoogleSignIn = async () => {
     if (isFromListing && !acceptedTerms) {
       toast({
-        title: "Terms Required",
-        description: "Please accept the Terms & Conditions to continue with listing features.",
+        title: t('auth.termsRequired'),
+        description: t('auth.termsRequiredDesc'),
         variant: "destructive",
       });
       return;
@@ -50,16 +52,16 @@ export default function Auth() {
       if (error) {
         console.error("Auth error:", error);
         toast({
-          title: "Sign In Failed",
-          description: error.message || "Failed to sign in with Google. Please try again.",
+          title: t('auth.signInFailed'),
+          description: error.message || t('auth.signInFailedDesc'),
           variant: "destructive",
         });
       }
     } catch (error: any) {
       console.error("Sign in error:", error);
       toast({
-        title: "Sign In Failed",
-        description: "An unexpected error occurred. Please try again.",
+        title: t('auth.signInFailed'),
+        description: t('auth.unexpectedError'),
         variant: "destructive",
       });
     } finally {
@@ -74,9 +76,9 @@ export default function Auth() {
           <div className="flex justify-center">
             <img src={jashnLogo} alt="Jashn" className="h-16 w-auto" />
           </div>
-          <CardTitle className="text-2xl font-bold">Welcome to Jashn</CardTitle>
+          <CardTitle className="text-2xl font-bold">{t('auth.welcome')}</CardTitle>
           <CardDescription className="text-base">
-            Sign in to start planning your perfect celebration
+            {t('auth.welcomeDesc')}
           </CardDescription>
         </CardHeader>
         
@@ -91,11 +93,11 @@ export default function Auth() {
                   className="mt-0.5"
                 />
                 <label htmlFor="terms" className="text-sm text-muted-foreground leading-relaxed">
-                  I have read and accept the{" "}
+                  {t('auth.acceptTerms')}{" "}
                   <button className="text-primary underline hover:text-primary/80">
-                    Terms & Conditions
+                    {t('auth.termsConditions')}
                   </button>{" "}
-                  to use listing features on Jashn.
+                  {t('auth.toUseListing')}
                 </label>
               </div>
             </div>
@@ -126,24 +128,24 @@ export default function Auth() {
                 d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"
               />
             </svg>
-            {loading ? "Signing in..." : "Continue with Google"}
+            {loading ? t('auth.signingIn') : t('auth.signInWithGoogle')}
           </Button>
           
           <div className="text-center">
             <p className="text-sm text-muted-foreground">
-              New to Jashn? Don't worry! Your account will be created automatically.
+              {t('auth.newUser')}
             </p>
           </div>
           
           <div className="text-center pt-4 border-t">
             <p className="text-xs text-muted-foreground">
-              By signing in, you agree to our{" "}
+              {t('auth.bySigningIn')}{" "}
               <button className="text-primary underline hover:text-primary/80">
-                Terms of Service
+                {t('auth.termsOfService')}
               </button>{" "}
-              and{" "}
+              {t('auth.and')}{" "}
               <button className="text-primary underline hover:text-primary/80">
-                Privacy Policy
+                {t('auth.privacyPolicy')}
               </button>
             </p>
           </div>

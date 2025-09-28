@@ -1,8 +1,10 @@
 import { Link } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import { Heart, Mail, Phone, MapPin } from "lucide-react";
 import jashnLogo from "@/assets/jashn-logo.png";
 
 export default function Footer() {
+  const { t } = useTranslation();
   return (
     <footer className="bg-muted/30 border-t">
       <div className="container mx-auto px-4 py-12">
@@ -13,55 +15,54 @@ export default function Footer() {
               <img src={jashnLogo} alt="Jashn" className="h-8 w-auto" />
             </Link>
             <p className="text-muted-foreground text-sm">
-              Your trusted marketplace for finding the perfect venues and service providers 
-              for all your celebrations and events.
+              {t('footer.companyDescription')}
             </p>
           </div>
 
           {/* Quick Links */}
           <div className="space-y-4">
-            <h3 className="font-semibold">Quick Links</h3>
+            <h3 className="font-semibold">{t('footer.company')}</h3>
             <nav className="flex flex-col space-y-2 text-sm">
               <Link to="/find-venues" className="text-muted-foreground hover:text-primary transition-colors">
-                Find Venues
+                {t('nav.findVenues')}
               </Link>
               <Link to="/service-providers" className="text-muted-foreground hover:text-primary transition-colors">
-                Service Providers
+                {t('nav.serviceProviders')}
               </Link>
               <Link to="/smart-match" className="text-muted-foreground hover:text-primary transition-colors">
-                Smart Match
+                {t('nav.smartMatch')}
               </Link>
               <Link to="/how-it-works" className="text-muted-foreground hover:text-primary transition-colors">
-                How it Works
+                {t('nav.howItWorks')}
               </Link>
             </nav>
           </div>
 
           {/* For Business */}
           <div className="space-y-4">
-            <h3 className="font-semibold">For Business</h3>
+            <h3 className="font-semibold">{t('footer.forBusiness')}</h3>
             <nav className="flex flex-col space-y-2 text-sm">
               <Link to="/list-venue" className="text-muted-foreground hover:text-primary transition-colors">
-                List Your Venue
+                {t('footer.listYourBusiness')}
               </Link>
               <Link to="/list-service" className="text-muted-foreground hover:text-primary transition-colors">
-                List Your Service
+                {t('nav.listService')}
               </Link>
               <Link to="/dashboard" className="text-muted-foreground hover:text-primary transition-colors">
-                Business Dashboard
+                {t('nav.dashboard')}
               </Link>
             </nav>
           </div>
 
           {/* Support */}
           <div className="space-y-4">
-            <h3 className="font-semibold">Support</h3>
+            <h3 className="font-semibold">{t('footer.support')}</h3>
             <nav className="flex flex-col space-y-2 text-sm">
               <Link to="/contact-us" className="text-muted-foreground hover:text-primary transition-colors">
-                Contact Us
+                {t('nav.contactUs')}
               </Link>
               <Link to="/terms" className="text-muted-foreground hover:text-primary transition-colors">
-                Terms & Conditions
+                {t('footer.termsConditions')}
               </Link>
               <a href="mailto:help@jashn.com" className="text-muted-foreground hover:text-primary transition-colors flex items-center gap-2">
                 <Mail className="h-4 w-4" />
@@ -77,12 +78,12 @@ export default function Footer() {
 
         <div className="border-t mt-8 pt-8 flex flex-col md:flex-row justify-between items-center">
           <p className="text-muted-foreground text-sm">
-            © 2024 Jashn. All rights reserved.
+            {t('footer.copyright')}
           </p>
           <div className="flex items-center gap-4 mt-4 md:mt-0">
-            <span className="text-muted-foreground text-sm">Made with</span>
+            <span className="text-muted-foreground text-sm">{t('footer.madeWith')}</span>
             <Heart className="h-4 w-4 text-red-500 fill-current" />
-            <span className="text-muted-foreground text-sm">for celebrations</span>
+            <span className="text-muted-foreground text-sm">{t('footer.madeWithLove')}</span>
           </div>
         </div>
       </div>
