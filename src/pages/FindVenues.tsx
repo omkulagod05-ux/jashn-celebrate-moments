@@ -10,9 +10,13 @@ import SearchAutocomplete from '@/components/ui/search-autocomplete';
 import AdvancedFilters from '@/components/ui/advanced-filters';
 import SearchHighlight from '@/components/ui/search-highlight';
 import NoResults from '@/components/ui/no-results';
+import VoiceSearch from '@/components/VoiceSearch';
+import MapSearch from '@/components/MapSearch';
+import AIChatbot from '@/components/AIChatbot';
 import { SEOHelmet, generateBreadcrumbStructuredData } from '@/components/SEOHelmet';
 import { defaultSEO } from '@/hooks/useSEO';
 import { useTranslation } from 'react-i18next';
+import { useAIRecommendations } from '@/hooks/useAIRecommendations';
 
 interface SearchFilters {
   city: string;
@@ -54,7 +58,20 @@ const FindVenues = () => {
     date: '',
     amenities: []
   });
+  const [showAIRecommendations, setShowAIRecommendations] = useState(false);
+  const [userLocation, setUserLocation] = useState<{lat: number; lng: number; radius: number} | null>(null);
   const { toast } = useToast();
+
+  // AI-powered recommendations
+  const { 
+    recommendations: aiRecommendations, 
+    loading: aiLoading,
+    trackRecommendationInteraction 
+  } = useAIRecommendations({ 
+    listingType: 'venue', 
+    limit: 6,
+    refreshTrigger: filters 
+  });
 
   // Advanced search hook
   const {
@@ -123,6 +140,15 @@ const FindVenues = () => {
     // Use advanced search if there's a search term
     let filtered = searchTerm ? search(searchTerm) : venues;
 
+    // Apply location filter if set
+    if (userLocation) {
+      filtered = filtered.filter(venue => {
+        // Mock distance calculation (in production, use real coordinates)
+        const distance = Math.random() * 50; // Mock distance in km
+        return distance <= userLocation.radius;
+      });
+    }
+
     // Apply additional filters
     filtered = filtered.filter(venue => {
       // City filter
@@ -186,6 +212,9 @@ const FindVenues = () => {
     if (searchTerm && searchTerm.length > 2) {
       trackSearch(searchTerm, filtered);
     }
+
+    // Show AI recommendations when no results found
+    setShowAIRecommendations(filtered.length === 0 && (searchTerm !== '' || Object.values(filters).some(f => Array.isArray(f) ? f.length > 0 : f !== '')));
   };
 
   const handleFilterChange = (key: keyof SearchFilters, value: string | string[]) => {
@@ -213,6 +242,28 @@ const FindVenues = () => {
       availableOnly: false
     });
     setSearchTerm('');
+    setUserLocation(null);
+    setShowAIRecommendations(false);
+  };
+
+  const handleLocationFilter = (location: {lat: number; lng: number; radius: number}) => {
+    setUserLocation(location);
+  };
+
+  const handleVenueSelect = (venue: any) => {
+    // Navigate to venue detail or add to filters
+    toast({
+      title: 'Venue Selected',
+      description: `Selected ${venue.title} in ${venue.city}`,
+    });
+  };
+
+  const handleVoiceSearch = (query: string) => {
+    setSearchTerm(query);
+    toast({
+      title: 'Voice Search',
+      description: `Searching for: "${query}"`,
+    });
   };
 
   if (loading) {
@@ -267,19 +318,27 @@ const FindVenues = () => {
           </p>
         </div>
 
-        {/* Advanced Search */}
+        {/* Advanced Search with Voice */}
         <div className="mb-8">
-          <SearchAutocomplete
-            value={searchTerm}
-            onChange={setSearchTerm}
-            suggestions={suggestions}
-            popularSearches={popularSearches}
-            placeholder={t('findVenues.searchPlaceholder')}
-          />
+          <div className="flex gap-2 items-end">
+            <div className="flex-1">
+              <SearchAutocomplete
+                value={searchTerm}
+                onChange={setSearchTerm}
+                suggestions={suggestions}
+                popularSearches={popularSearches}
+                placeholder={t('findVenues.searchPlaceholder')}
+              />
+            </div>
+            <VoiceSearch 
+              onSearch={handleVoiceSearch}
+              className="mb-1"
+            />
+          </div>
         </div>
 
-        {/* Advanced Filters */}
-        <div className="mb-8">
+        {/* Advanced Filters and Map Search */}
+        <div className="grid gap-6 md:grid-cols-2 mb-8">
           <AdvancedFilters
             filters={filters}
             onFilterChange={handleFilterChange}
@@ -287,6 +346,11 @@ const FindVenues = () => {
             budgetRanges={budgetRanges}
             amenities={commonAmenities}
             showAmenities={true}
+          />
+          <MapSearch
+            venues={venues}
+            onVenueSelect={handleVenueSelect}
+            onLocationFilter={handleLocationFilter}
           />
         </div>
 
@@ -385,14 +449,65 @@ const FindVenues = () => {
             ))}
           </div>
         ) : (
-          <NoResults
-            searchTerm={searchTerm}
-            onClearFilters={clearFilters}
-            suggestions={suggestions.map(s => s.value)}
-            popularSearches={popularSearches}
-            onSuggestionClick={setSearchTerm}
-          />
+          <div className="space-y-8">
+            {/* AI Recommendations */}
+            {showAIRecommendations && aiRecommendations.length > 0 && (
+              <div>
+                <h3 className="text-xl font-semibold mb-4 flex items-center gap-2">
+                  🤖 AI Recommendations for You
+                </h3>
+                <div className="grid gap-6 grid-cols-1 md:grid-cols-2 lg:grid-cols-3 mb-6">
+                  {aiRecommendations.map(venue => (
+                    <Card 
+                      key={venue.id} 
+                      className="overflow-hidden hover-scale border-primary/20"
+                      onClick={() => trackRecommendationInteraction(venue.id, 'click')}
+                    >
+                      <div className="relative">
+                        {venue.images[0] && (
+                          <img 
+                            src={venue.images[0]} 
+                            alt={venue.title}
+                            className="w-full h-48 object-cover"
+                            loading="lazy"
+                          />
+                        )}
+                        <Badge className="absolute top-2 left-2 bg-primary">
+                          AI Match: {Math.round(venue.recommendation_score * 100)}%
+                        </Badge>
+                      </div>
+                      <CardContent className="p-4">
+                        <h3 className="font-semibold text-lg mb-2">{venue.title}</h3>
+                        <p className="text-sm text-muted-foreground mb-2">{venue.recommendation_reason}</p>
+                        <div className="space-y-1 text-sm text-muted-foreground">
+                          <p className="flex items-center gap-2">
+                            <MapPin className="w-4 h-4" />
+                            {venue.city}
+                          </p>
+                          <p className="flex items-center gap-2">
+                            <DollarSign className="w-4 h-4" />
+                            ₹{venue.starting_price?.toLocaleString()}
+                          </p>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            <NoResults
+              searchTerm={searchTerm}
+              onClearFilters={clearFilters}
+              suggestions={suggestions.map(s => s.value)}
+              popularSearches={popularSearches}
+              onSuggestionClick={setSearchTerm}
+            />
+          </div>
         )}
+        
+        {/* AI Chatbot */}
+        <AIChatbot />
       </div>
     </div>
   );
