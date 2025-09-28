@@ -70,7 +70,8 @@
     "inquire": "Send Inquiry",
     "share": "Share",
     "favorite": "Add to Favorites",
-    "currency": "₹"
+    "currency": "₹",
+    "close": "Close"
   },
   "filters": {
     "location": "Location",
@@ -148,5 +149,63 @@
     "madeWith": "Made with",
     "madeWithLove": "for celebrations",
     "companyDescription": "Your trusted marketplace for finding the perfect venues and service providers for all your celebrations and events."
+  },
+  "contact": {
+    "title": "Contact Us",
+    "subtitle": "Have questions? We're here to help you plan the perfect event",
+    "sendMessage": "Send us a message",
+    "formDescription": "Fill out the form below and we'll get back to you as soon as possible.",
+    "name": "Name",
+    "namePlaceholder": "Your full name",
+    "emailPlaceholder": "your.email@example.com",
+    "subject": "Subject",
+    "subjectPlaceholder": "What's this about?",
+    "message": "Message",
+    "messagePlaceholder": "Tell us how we can help you...",
+    "sending": "Sending...",
+    "messageSent": "Message sent successfully!",
+    "messageResponse": "We'll get back to you within 24 hours.",
+    "errorSending": "Error sending message",
+    "tryAgain": "Please try again later.",
+    "getInTouch": "Get in Touch",
+    "description": "We're here to help you create unforgettable celebrations. Whether you're planning an intimate gathering or a grand celebration, our team is ready to assist you.",
+    "emailUs": "Email Us",
+    "emailResponse": "We'll respond within 24 hours",
+    "callUs": "Call Us",
+    "callHours": "Mon-Fri, 9AM-6PM IST",
+    "visitUs": "Visit Us",
+    "address": "123 Event Plaza\nMumbai, Maharashtra 400001\nIndia",
+    "faq": "Frequently Asked Questions",
+    "faqDescription": "Looking for quick answers? Check out our FAQ section for common questions about venues, bookings, and our platform.",
+    "viewFaq": "View FAQ"
+  },
+  "terms": {
+    "title": "Terms & Conditions",
+    "lastUpdated": "Last updated: January 2024"
+  },
+  "howItWorks": {
+    "title": "How Jashn Works",
+    "subtitle": "Your complete guide to planning unforgettable events with Jashn's marketplace",
+    "step1Title": "Browse & Discover",
+    "step1Description": "Search through hundreds of verified venues and service providers in your city. Filter by location, price, capacity, and amenities.",
+    "step2Title": "Connect & Inquire",
+    "step2Description": "Contact venue owners and service providers directly. Share your event details and get personalized quotes.",
+    "step3Title": "Book & Plan",
+    "step3Description": "Check availability, finalize booking details, and coordinate with your chosen vendors for a seamless event.",
+    "step4Title": "Review & Share",
+    "step4Description": "After your event, share your experience by leaving reviews to help other event planners make informed decisions."
+  },
+  "notFound": {
+    "message": "Oops! Page not found",
+    "returnHome": "Return to Home"
+  },
+  "inquiry": {
+    "loginRequired": "Please log in to send an inquiry",
+    "phoneRequired": "Phone number is required",
+    "verifyDate": "Please verify the date availability first",
+    "sentSuccess": "Your inquiry has been sent successfully!",
+    "sendError": "Failed to send inquiry. Please try again.",
+    "loginRequiredTitle": "Login Required",
+    "loginRequiredMessage": "Please log in to send an inquiry to {{name}}"
   }
 }

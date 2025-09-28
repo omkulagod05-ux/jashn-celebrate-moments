@@ -2,28 +2,31 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Search, Users, Calendar, Star } from "lucide-react";
 import { Link } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 
 export default function HowItWorks() {
+  const { t } = useTranslation();
+  
   const steps = [
     {
       icon: Search,
-      title: "Browse & Discover",
-      description: "Search through hundreds of verified venues and service providers in your city. Filter by location, price, capacity, and amenities."
+      title: t("howItWorks.step1Title"),
+      description: t("howItWorks.step1Description")
     },
     {
       icon: Users,
-      title: "Connect & Inquire",
-      description: "Contact venue owners and service providers directly. Share your event details and get personalized quotes."
+      title: t("howItWorks.step2Title"),
+      description: t("howItWorks.step2Description")
     },
     {
       icon: Calendar,
-      title: "Book & Plan",
-      description: "Check availability, finalize booking details, and coordinate with your chosen vendors for a seamless event."
+      title: t("howItWorks.step3Title"),
+      description: t("howItWorks.step3Description")
     },
     {
       icon: Star,
-      title: "Review & Share",
-      description: "After your event, share your experience by leaving reviews to help other event planners make informed decisions."
+      title: t("howItWorks.step4Title"),
+      description: t("howItWorks.step4Description")
     }
   ];
 
@@ -33,10 +36,10 @@ export default function HowItWorks() {
       <section className="py-20 px-4 text-center bg-gradient-to-br from-primary/10 to-secondary/10">
         <div className="max-w-4xl mx-auto">
           <h1 className="text-4xl md:text-6xl font-bold mb-6 bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
-            How Jashn Works
+            {t("howItWorks.title")}
           </h1>
           <p className="text-xl text-muted-foreground mb-8 max-w-2xl mx-auto">
-            Your complete guide to planning unforgettable events with Jashn's marketplace
+            {t("howItWorks.subtitle")}
           </p>
         </div>
       </section>

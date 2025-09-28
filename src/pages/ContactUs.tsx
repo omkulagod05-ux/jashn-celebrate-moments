@@ -5,8 +5,10 @@ import { Textarea } from "@/components/ui/textarea";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Mail, Phone, MapPin, MessageSquare } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import { useTranslation } from "react-i18next";
 
 export default function ContactUs() {
+  const { t } = useTranslation();
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -32,15 +34,15 @@ export default function ContactUs() {
       await new Promise(resolve => setTimeout(resolve, 1000));
       
       toast({
-        title: "Message sent successfully!",
-        description: "We'll get back to you within 24 hours.",
+        title: t("contact.messageSent"),
+        description: t("contact.messageResponse"),
       });
       
       setFormData({ name: "", email: "", subject: "", message: "" });
     } catch (error) {
       toast({
-        title: "Error sending message",
-        description: "Please try again later.",
+        title: t("contact.errorSending"),
+        description: t("contact.tryAgain"),
         variant: "destructive",
       });
     } finally {
@@ -54,10 +56,10 @@ export default function ContactUs() {
       <section className="py-20 px-4 text-center bg-gradient-to-br from-primary/10 to-secondary/10">
         <div className="max-w-4xl mx-auto">
           <h1 className="text-4xl md:text-6xl font-bold mb-6 bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
-            Contact Us
+            {t("contact.title")}
           </h1>
           <p className="text-xl text-muted-foreground mb-8 max-w-2xl mx-auto">
-            Have questions? We're here to help you plan the perfect event
+            {t("contact.subtitle")}
           </p>
         </div>
       </section>
@@ -71,10 +73,10 @@ export default function ContactUs() {
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2">
                     <MessageSquare className="w-5 h-5" />
-                    Send us a message
+                    {t("contact.sendMessage")}
                   </CardTitle>
                   <CardDescription>
-                    Fill out the form below and we'll get back to you as soon as possible.
+                    {t("contact.formDescription")}
                   </CardDescription>
                 </CardHeader>
                 <CardContent>
@@ -82,7 +84,7 @@ export default function ContactUs() {
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                       <div>
                         <label htmlFor="name" className="block text-sm font-medium mb-2">
-                          Name *
+                          {t("contact.name")} *
                         </label>
                         <Input
                           id="name"
@@ -90,12 +92,12 @@ export default function ContactUs() {
                           value={formData.name}
                           onChange={handleInputChange}
                           required
-                          placeholder="Your full name"
+                          placeholder={t("contact.namePlaceholder")}
                         />
                       </div>
                       <div>
                         <label htmlFor="email" className="block text-sm font-medium mb-2">
-                          Email *
+                          {t("common.email")} *
                         </label>
                         <Input
                           id="email"
@@ -104,14 +106,14 @@ export default function ContactUs() {
                           value={formData.email}
                           onChange={handleInputChange}
                           required
-                          placeholder="your.email@example.com"
+                          placeholder={t("contact.emailPlaceholder")}
                         />
                       </div>
                     </div>
                     
                     <div>
                       <label htmlFor="subject" className="block text-sm font-medium mb-2">
-                        Subject *
+                        {t("contact.subject")} *
                       </label>
                       <Input
                         id="subject"
@@ -119,13 +121,13 @@ export default function ContactUs() {
                         value={formData.subject}
                         onChange={handleInputChange}
                         required
-                        placeholder="What's this about?"
+                        placeholder={t("contact.subjectPlaceholder")}
                       />
                     </div>
                     
                     <div>
                       <label htmlFor="message" className="block text-sm font-medium mb-2">
-                        Message *
+                        {t("contact.message")} *
                       </label>
                       <Textarea
                         id="message"
@@ -134,7 +136,7 @@ export default function ContactUs() {
                         onChange={handleInputChange}
                         required
                         rows={6}
-                        placeholder="Tell us how we can help you..."
+                        placeholder={t("contact.messagePlaceholder")}
                       />
                     </div>
                     
@@ -143,7 +145,7 @@ export default function ContactUs() {
                       className="w-full" 
                       disabled={isSubmitting}
                     >
-                      {isSubmitting ? "Sending..." : "Send Message"}
+                      {isSubmitting ? t("contact.sending") : t("contact.sendMessage")}
                     </Button>
                   </form>
                 </CardContent>
@@ -153,10 +155,9 @@ export default function ContactUs() {
             {/* Contact Information */}
             <div className="space-y-8">
               <div>
-                <h2 className="text-2xl font-bold mb-6">Get in Touch</h2>
+                <h2 className="text-2xl font-bold mb-6">{t("contact.getInTouch")}</h2>
                 <p className="text-muted-foreground mb-8">
-                  We're here to help you create unforgettable celebrations. Whether you're planning 
-                  an intimate gathering or a grand celebration, our team is ready to assist you.
+                  {t("contact.description")}
                 </p>
               </div>
 
@@ -168,9 +169,9 @@ export default function ContactUs() {
                         <Mail className="w-6 h-6 text-primary" />
                       </div>
                       <div>
-                        <h3 className="font-semibold mb-1">Email Us</h3>
+                        <h3 className="font-semibold mb-1">{t("contact.emailUs")}</h3>
                         <p className="text-muted-foreground">hello@jashn.com</p>
-                        <p className="text-sm text-muted-foreground">We'll respond within 24 hours</p>
+                        <p className="text-sm text-muted-foreground">{t("contact.emailResponse")}</p>
                       </div>
                     </div>
                   </CardContent>
@@ -183,9 +184,9 @@ export default function ContactUs() {
                         <Phone className="w-6 h-6 text-primary" />
                       </div>
                       <div>
-                        <h3 className="font-semibold mb-1">Call Us</h3>
+                        <h3 className="font-semibold mb-1">{t("contact.callUs")}</h3>
                         <p className="text-muted-foreground">+91 98765 43210</p>
-                        <p className="text-sm text-muted-foreground">Mon-Fri, 9AM-6PM IST</p>
+                        <p className="text-sm text-muted-foreground">{t("contact.callHours")}</p>
                       </div>
                     </div>
                   </CardContent>
@@ -198,11 +199,9 @@ export default function ContactUs() {
                         <MapPin className="w-6 h-6 text-primary" />
                       </div>
                       <div>
-                        <h3 className="font-semibold mb-1">Visit Us</h3>
+                        <h3 className="font-semibold mb-1">{t("contact.visitUs")}</h3>
                         <p className="text-muted-foreground">
-                          123 Event Plaza<br />
-                          Mumbai, Maharashtra 400001<br />
-                          India
+                          {t("contact.address")}
                         </p>
                       </div>
                     </div>
@@ -211,13 +210,12 @@ export default function ContactUs() {
               </div>
 
               <div className="bg-muted/30 p-6 rounded-lg">
-                <h3 className="font-semibold mb-2">Frequently Asked Questions</h3>
+                <h3 className="font-semibold mb-2">{t("contact.faq")}</h3>
                 <p className="text-muted-foreground text-sm mb-4">
-                  Looking for quick answers? Check out our FAQ section for common questions about 
-                  venues, bookings, and our platform.
+                  {t("contact.faqDescription")}
                 </p>
                 <Button variant="outline" size="sm">
-                  View FAQ
+                  {t("contact.viewFaq")}
                 </Button>
               </div>
             </div>

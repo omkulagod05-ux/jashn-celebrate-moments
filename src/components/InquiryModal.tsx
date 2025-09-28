@@ -14,6 +14,7 @@ import { cn } from "@/lib/utils";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { toast } from "sonner";
+import { useTranslation } from "react-i18next";
 
 interface InquiryModalProps {
   isOpen: boolean;
@@ -37,6 +38,7 @@ const occasions = [
 ];
 
 export function InquiryModal({ isOpen, onClose, listing, ownerProfile }: InquiryModalProps) {
+  const { t } = useTranslation();
   const { user, profile } = useAuth();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [date, setDate] = useState<Date>();
@@ -57,18 +59,18 @@ export function InquiryModal({ isOpen, onClose, listing, ownerProfile }: Inquiry
     e.preventDefault();
     
     if (!user || !profile) {
-      toast.error("Please log in to send an inquiry");
+      toast.error(t("inquiry.loginRequired"));
       return;
     }
 
     if (!formData.phone) {
-      toast.error("Phone number is required");
+      toast.error(t("inquiry.phoneRequired"));
       return;
     }
 
     // Check if date is selected and available
     if (date && !availabilityChecked) {
-      toast.error("Please verify the date availability first");
+      toast.error(t("inquiry.verifyDate"));
       return;
     }
 
@@ -117,7 +119,7 @@ export function InquiryModal({ isOpen, onClose, listing, ownerProfile }: Inquiry
         }
       }
 
-      toast.success("Your inquiry has been sent successfully!");
+      toast.success(t("inquiry.sentSuccess"));
       onClose();
       
       // Reset form
@@ -131,7 +133,7 @@ export function InquiryModal({ isOpen, onClose, listing, ownerProfile }: Inquiry
 
     } catch (error: any) {
       console.error("Error sending inquiry:", error);
-      toast.error("Failed to send inquiry. Please try again.");
+      toast.error(t("inquiry.sendError"));
     } finally {
       setIsSubmitting(false);
     }
@@ -142,13 +144,13 @@ export function InquiryModal({ isOpen, onClose, listing, ownerProfile }: Inquiry
       <Dialog open={isOpen} onOpenChange={onClose}>
         <DialogContent className="sm:max-w-[425px]">
           <DialogHeader>
-            <DialogTitle>Login Required</DialogTitle>
+            <DialogTitle>{t("inquiry.loginRequiredTitle")}</DialogTitle>
           </DialogHeader>
           <div className="text-center py-6">
             <p className="text-muted-foreground mb-4">
-              Please log in to send an inquiry to {ownerProfile.name}
+              {t("inquiry.loginRequiredMessage", { name: ownerProfile.name })}
             </p>
-            <Button onClick={onClose}>Close</Button>
+            <Button onClick={onClose}>{t("common.close")}</Button>
           </div>
         </DialogContent>
       </Dialog>

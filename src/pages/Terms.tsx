@@ -1,16 +1,18 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { useTranslation } from "react-i18next";
 
 export default function Terms() {
+  const { t } = useTranslation();
   return (
     <div className="min-h-screen bg-background">
       {/* Hero Section */}
       <section className="py-20 px-4 text-center bg-gradient-to-br from-primary/10 to-secondary/10">
         <div className="max-w-4xl mx-auto">
           <h1 className="text-4xl md:text-6xl font-bold mb-6 bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
-            Terms & Conditions
+            {t("terms.title")}
           </h1>
           <p className="text-xl text-muted-foreground mb-8 max-w-2xl mx-auto">
-            Last updated: January 2024
+            {t("terms.lastUpdated")}
           </p>
         </div>
       </section>
