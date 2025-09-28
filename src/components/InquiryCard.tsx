@@ -22,6 +22,7 @@ interface InquiryCardProps {
   inquiry: Inquiry;
   onMarkAsRead: (id: string) => void;
   onUpdateStatus: (id: string, status: string) => void;
+  onOpenChat?: () => void;
 }
 
 const statusColors: Record<string, string> = {
@@ -38,7 +39,7 @@ const statusLabels: Record<string, string> = {
   declined: "Declined"
 };
 
-export function InquiryCard({ inquiry, onMarkAsRead, onUpdateStatus }: InquiryCardProps) {
+export function InquiryCard({ inquiry, onMarkAsRead, onUpdateStatus, onOpenChat }: InquiryCardProps) {
   const { user } = useAuth();
   const [isExpanded, setIsExpanded] = useState(false);
   const isOwner = user?.id === inquiry.listing?.owner_id;
@@ -216,6 +217,21 @@ export function InquiryCard({ inquiry, onMarkAsRead, onUpdateStatus }: InquiryCa
                 >
                   <Check className="h-4 w-4 mr-1" />
                   Mark as Booked
+                </Button>
+              </div>
+            )}
+
+            {/* Chat button - available for all expanded inquiries */}
+            {onOpenChat && (
+              <div className="flex gap-2 pt-2 border-t">
+                <Button
+                  size="sm"
+                  variant="outline"
+                  onClick={onOpenChat}
+                  className="flex-1"
+                >
+                  <MessageSquare className="h-4 w-4 mr-1" />
+                  Open Chat
                 </Button>
               </div>
             )}

@@ -13,6 +13,7 @@ import {
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
+import { NotificationCenter } from "@/components/NotificationCenter";
 import jashnLogo from "@/assets/jashn-logo.png";
 
 const serviceCategories = [
@@ -134,6 +135,7 @@ export default function Navbar() {
           {/* Desktop Auth & CTA */}
           <div className="hidden md:flex items-center space-x-3">
             <LanguageSwitcher />
+            {user && <NotificationCenter />}
             {user ? (
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
