@@ -10,6 +10,7 @@ import { InstallPrompt } from "@/components/InstallPrompt";
 import { OfflineIndicator } from "@/components/OfflineIndicator";
 import { lazy, useEffect, Suspense } from "react";
 import { I18nextProvider } from "react-i18next";
+import { I18nWrapper } from "@/components/I18nWrapper";
 import i18n from "@/i18n/index";
 
 // Lazy load pages for better performance
@@ -50,14 +51,15 @@ const App = () => {
   <I18nextProvider i18n={i18n}>
     <QueryClientProvider client={queryClient}>
       <AuthProvider>
-      <TooltipProvider>
-        <Toaster />
-        <Sonner />
-        <InstallPrompt />
-        <OfflineIndicator />
-        <BrowserRouter>
-          <div className="min-h-screen flex flex-col">
-            <Navbar />
+        <TooltipProvider>
+          <I18nWrapper>
+            <Toaster />
+            <Sonner />
+            <InstallPrompt />
+            <OfflineIndicator />
+            <BrowserRouter>
+              <div className="min-h-screen flex flex-col">
+                <Navbar />
             <main className="flex-1">
               <Routes>
                 <Route path="/" element={
@@ -133,11 +135,12 @@ const App = () => {
                 } />
               </Routes>
             </main>
-          </div>
-        </BrowserRouter>
-      </TooltipProvider>
-    </AuthProvider>
-  </QueryClientProvider>
+              </div>
+            </BrowserRouter>
+          </I18nWrapper>
+        </TooltipProvider>
+      </AuthProvider>
+    </QueryClientProvider>
   </I18nextProvider>
   );
 };
