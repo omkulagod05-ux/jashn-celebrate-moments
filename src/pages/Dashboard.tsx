@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/useAuth';
+import { useTranslation } from 'react-i18next';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -69,6 +70,7 @@ interface Wishlist {
 }
 
 const Dashboard = () => {
+  const { t } = useTranslation();
   const { user, profile } = useAuth();
   const navigate = useNavigate();
   const { toast } = useToast();
@@ -134,8 +136,8 @@ const Dashboard = () => {
     } catch (error) {
       console.error('Error fetching dashboard data:', error);
       toast({
-        title: "Error",
-        description: "Failed to load dashboard data",
+        title: t('common.error'),
+        description: t('dashboard.loadError'),
         variant: "destructive"
       });
     } finally {
@@ -165,12 +167,12 @@ const Dashboard = () => {
       <div className="min-h-screen flex items-center justify-center">
         <Card className="w-full max-w-md">
           <CardContent className="p-6 text-center">
-            <h2 className="text-xl font-bold mb-4">Login Required</h2>
+            <h2 className="text-xl font-bold mb-4">{t('dashboard.loginRequired')}</h2>
             <p className="text-muted-foreground mb-4">
-              Please login to access your dashboard
+              {t('dashboard.loginMessage')}
             </p>
             <Button onClick={() => navigate('/auth')}>
-              Login / Sign Up
+              {t('auth.signIn')} / {t('auth.signUp')}
             </Button>
           </CardContent>
         </Card>
@@ -197,10 +199,10 @@ const Dashboard = () => {
         <div className="flex justify-between items-start mb-8">
           <div>
             <h1 className="text-3xl font-bold">
-              Welcome back, {profile?.name || 'User'}!
+              {t('dashboard.welcomeBack', { name: profile?.name || t('dashboard.user') })}
             </h1>
             <p className="text-muted-foreground mt-1">
-              {isCustomer ? 'Manage your inquiries and wishlist' : 'Manage your listings and bookings'}
+              {isCustomer ? t('dashboard.customerDescription') : t('dashboard.ownerDescription')}
             </p>
           </div>
           

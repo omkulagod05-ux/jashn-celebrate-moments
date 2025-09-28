@@ -207,5 +207,56 @@
     "sendError": "Failed to send inquiry. Please try again.",
     "loginRequiredTitle": "Login Required",
     "loginRequiredMessage": "Please log in to send an inquiry to {{name}}"
+  },
+  "findVenues": {
+    "title": "Find Venues",
+    "subtitle": "Discover perfect venues for your celebration across India",
+    "searchPlaceholder": "Search venues by name, city, or area...",
+    "venuesFound": "{{count}} venues found",
+    "for": "for",
+    "contactForDetails": "Contact for details",
+    "startingFrom": "Starting from",
+    "contactForPrice": "Contact for price",
+    "loadError": "Failed to load venues. Please try again."
+  },
+  "serviceProviders": {
+    "title": "Service Providers",
+    "subtitle": "Find trusted professionals to make your celebration perfect",
+    "browseByCategory": "Browse by Category",
+    "searchPlaceholder": "Search service providers by name, city, or category...",
+    "providersFound": "{{count}} service providers found",
+    "for": "for",
+    "startingFrom": "Starting from",
+    "contactForPrice": "Contact for price",
+    "noResults": "No service providers found matching your criteria",
+    "loading": "Loading service providers..."
+  },
+  "dashboard": {
+    "loginRequired": "Login Required",
+    "loginMessage": "Please login to access your dashboard",
+    "welcomeBack": "Welcome back, {{name}}!",
+    "user": "User",
+    "customerDescription": "Manage your inquiries and wishlist",
+    "ownerDescription": "Manage your listings and bookings",
+    "loadError": "Failed to load dashboard data"
+  },
+  "analytics": {
+    "title": "Analytics Dashboard",
+    "selectTimeRange": "Select time range",
+    "last7Days": "Last 7 days",
+    "last30Days": "Last 30 days",
+    "last3Months": "Last 3 months",
+    "last6Months": "Last 6 months",
+    "totalViews": "Total Views",
+    "conversionRate": "Conversion Rate",
+    "totalInquiries": "Total Inquiries",
+    "estimatedRevenue": "Est. Revenue"
+  },
+  "reviews": {
+    "title": "Reviews & Ratings",
+    "overallRating": "Overall Rating",
+    "basedOn": "Based on {{count}} review{{count, plural, one {} other {s}}}",
+    "allReviews": "All Reviews ({{count}})",
+    "noReviews": "No reviews yet. Be the first to share your experience!"
   }
 }

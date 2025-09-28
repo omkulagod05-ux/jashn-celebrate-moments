@@ -8,6 +8,7 @@ import { ChartContainer, ChartTooltip, ChartTooltipContent } from '@/components/
 import { supabase } from '@/integrations/supabase/client';
 import { Eye, Phone, MessageSquare, TrendingUp, Calendar, Users, IndianRupee, Clock } from 'lucide-react';
 import { startOfWeek, endOfWeek, startOfMonth, endOfMonth, subDays, subMonths, format, eachDayOfInterval, eachMonthOfInterval } from 'date-fns';
+import { useTranslation } from 'react-i18next';
 
 interface AnalyticsData {
   overview: {
@@ -32,6 +33,7 @@ interface AnalyticsDashboardProps {
 }
 
 const AnalyticsDashboard: React.FC<AnalyticsDashboardProps> = ({ listings, inquiries }) => {
+  const { t } = useTranslation();
   const [analytics, setAnalytics] = useState<AnalyticsData | null>(null);
   const [timeRange, setTimeRange] = useState('30');
   const [loading, setLoading] = useState(true);
@@ -184,16 +186,16 @@ const AnalyticsDashboard: React.FC<AnalyticsDashboardProps> = ({ listings, inqui
     <div className="space-y-6">
       {/* Controls */}
       <div className="flex justify-between items-center">
-        <h2 className="text-2xl font-bold">Analytics Dashboard</h2>
+        <h2 className="text-2xl font-bold">{t('analytics.title')}</h2>
         <Select value={timeRange} onValueChange={setTimeRange}>
           <SelectTrigger className="w-[180px]">
-            <SelectValue placeholder="Select time range" />
+            <SelectValue placeholder={t('analytics.selectTimeRange')} />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="7">Last 7 days</SelectItem>
-            <SelectItem value="30">Last 30 days</SelectItem>
-            <SelectItem value="90">Last 3 months</SelectItem>
-            <SelectItem value="180">Last 6 months</SelectItem>
+            <SelectItem value="7">{t('analytics.last7Days')}</SelectItem>
+            <SelectItem value="30">{t('analytics.last30Days')}</SelectItem>
+            <SelectItem value="90">{t('analytics.last3Months')}</SelectItem>
+            <SelectItem value="180">{t('analytics.last6Months')}</SelectItem>
           </SelectContent>
         </Select>
       </div>
@@ -204,7 +206,7 @@ const AnalyticsDashboard: React.FC<AnalyticsDashboardProps> = ({ listings, inqui
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-muted-foreground">Total Views</p>
+                <p className="text-sm font-medium text-muted-foreground">{t('analytics.totalViews')}</p>
                 <p className="text-2xl font-bold">{analytics.overview.totalViews.toLocaleString()}</p>
               </div>
               <Eye className="h-8 w-8 text-primary" />
@@ -216,7 +218,7 @@ const AnalyticsDashboard: React.FC<AnalyticsDashboardProps> = ({ listings, inqui
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-muted-foreground">Conversion Rate</p>
+                <p className="text-sm font-medium text-muted-foreground">{t('analytics.conversionRate')}</p>
                 <p className="text-2xl font-bold">{analytics.overview.conversionRate.toFixed(1)}%</p>
               </div>
               <TrendingUp className="h-8 w-8 text-success" />
@@ -228,7 +230,7 @@ const AnalyticsDashboard: React.FC<AnalyticsDashboardProps> = ({ listings, inqui
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-muted-foreground">Total Inquiries</p>
+                <p className="text-sm font-medium text-muted-foreground">{t('analytics.totalInquiries')}</p>
                 <p className="text-2xl font-bold">{analytics.overview.totalInquiries}</p>
               </div>
               <MessageSquare className="h-8 w-8 text-accent" />
@@ -240,7 +242,7 @@ const AnalyticsDashboard: React.FC<AnalyticsDashboardProps> = ({ listings, inqui
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-muted-foreground">Est. Revenue</p>
+                <p className="text-sm font-medium text-muted-foreground">{t('analytics.estimatedRevenue')}</p>
                 <p className="text-2xl font-bold">₹{analytics.overview.estimatedRevenue.toLocaleString()}</p>
               </div>
               <IndianRupee className="h-8 w-8 text-primary" />

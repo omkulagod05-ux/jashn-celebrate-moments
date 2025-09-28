@@ -4,12 +4,14 @@ import { Progress } from "@/components/ui/progress";
 import { ReviewCard } from "./ReviewCard";
 import { ReviewForm } from "./ReviewForm";
 import { useReviews } from "@/hooks/useReviews";
+import { useTranslation } from 'react-i18next';
 
 interface ReviewsSectionProps {
   listingId: string;
 }
 
 export const ReviewsSection = ({ listingId }: ReviewsSectionProps) => {
+  const { t } = useTranslation();
   const { reviews, stats, isLoading, refetch } = useReviews(listingId);
 
   if (isLoading) {
@@ -41,13 +43,13 @@ export const ReviewsSection = ({ listingId }: ReviewsSectionProps) => {
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
-        <h2 className="text-2xl font-bold">Reviews & Ratings</h2>
+        <h2 className="text-2xl font-bold">{t('reviews.title')}</h2>
       </div>
 
       {stats.totalReviews > 0 && (
         <Card>
           <CardHeader>
-            <CardTitle className="text-lg">Overall Rating</CardTitle>
+            <CardTitle className="text-lg">{t('reviews.overallRating')}</CardTitle>
           </CardHeader>
           <CardContent>
             <div className="grid md:grid-cols-2 gap-6">
@@ -59,7 +61,7 @@ export const ReviewsSection = ({ listingId }: ReviewsSectionProps) => {
                   {renderStars(stats.averageRating)}
                 </div>
                 <p className="text-muted-foreground">
-                  Based on {stats.totalReviews} review{stats.totalReviews !== 1 ? 's' : ''}
+                  {t('reviews.basedOn', { count: stats.totalReviews })}
                 </p>
               </div>
               
@@ -88,7 +90,7 @@ export const ReviewsSection = ({ listingId }: ReviewsSectionProps) => {
           {reviews.length > 0 ? (
             <div>
               <h3 className="text-lg font-semibold mb-4">
-                All Reviews ({reviews.length})
+                {t('reviews.allReviews', { count: reviews.length })}
               </h3>
               {reviews.map((review) => (
                 <ReviewCard key={review.id} review={review} />
@@ -98,7 +100,7 @@ export const ReviewsSection = ({ listingId }: ReviewsSectionProps) => {
             <Card>
               <CardContent className="p-6 text-center">
                 <p className="text-muted-foreground">
-                  No reviews yet. Be the first to share your experience!
+                  {t('reviews.noReviews')}
                 </p>
               </CardContent>
             </Card>

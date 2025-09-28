@@ -12,6 +12,7 @@ import SearchHighlight from '@/components/ui/search-highlight';
 import NoResults from '@/components/ui/no-results';
 import { SEOHelmet, generateBreadcrumbStructuredData } from '@/components/SEOHelmet';
 import { defaultSEO } from '@/hooks/useSEO';
+import { useTranslation } from 'react-i18next';
 
 interface SearchFilters {
   city: string;
@@ -41,6 +42,7 @@ interface Venue {
 }
 
 const FindVenues = () => {
+  const { t } = useTranslation();
   const [venues, setVenues] = useState<Venue[]>([]);
   const [filteredVenues, setFilteredVenues] = useState<Venue[]>([]);
   const [loading, setLoading] = useState(true);
@@ -108,8 +110,8 @@ const FindVenues = () => {
     } catch (error) {
       console.error('Error fetching venues:', error);
       toast({
-        title: "Error",
-        description: "Failed to load venues. Please try again.",
+        title: t('common.error'),
+        description: t('findVenues.loadError'),
         variant: "destructive"
       });
     } finally {
@@ -258,10 +260,10 @@ const FindVenues = () => {
         {/* Header */}
         <div className="text-center mb-8">
           <h1 className="text-4xl font-bold bg-gradient-primary bg-clip-text text-transparent mb-4">
-            Find Venues
+            {t('findVenues.title')}
           </h1>
           <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-            Discover perfect venues for your celebration across India
+            {t('findVenues.subtitle')}
           </p>
         </div>
 
@@ -272,7 +274,7 @@ const FindVenues = () => {
             onChange={setSearchTerm}
             suggestions={suggestions}
             popularSearches={popularSearches}
-            placeholder="Search venues by name, city, or area..."
+            placeholder={t('findVenues.searchPlaceholder')}
           />
         </div>
 
@@ -291,8 +293,8 @@ const FindVenues = () => {
         {/* Results Summary */}
         <div className="flex justify-between items-center mb-6">
           <span className="text-sm text-muted-foreground">
-            {filteredVenues.length} venues found
-            {searchTerm && ` for "${searchTerm}"`}
+            {t('findVenues.venuesFound', { count: filteredVenues.length })}
+            {searchTerm && ` ${t('findVenues.for')} "${searchTerm}"`}
           </span>
           <div className="flex gap-1">
             <Button
@@ -334,7 +336,7 @@ const FindVenues = () => {
                     {venue.verified_by_jashn && (
                       <Badge className="bg-primary text-primary-foreground">
                         <Star className="w-3 h-3 mr-1" />
-                        Verified
+                        {t('common.verified')}
                       </Badge>
                     )}
                     <Button variant="secondary" size="sm" className="p-2">
@@ -355,11 +357,11 @@ const FindVenues = () => {
                          </p>
                         <p className="flex items-center gap-2">
                           <Users className="w-4 h-4" />
-                          Capacity: {venue.capacity || 'Contact for details'}
+                          {t('common.capacity')}: {venue.capacity || t('findVenues.contactForDetails')}
                         </p>
                         <p className="flex items-center gap-2">
                           <DollarSign className="w-4 h-4" />
-                          Starting from ₹{venue.starting_price?.toLocaleString() || 'Contact for price'}
+                          {t('findVenues.startingFrom')} ₹{venue.starting_price?.toLocaleString() || t('findVenues.contactForPrice')}
                         </p>
                       </div>
                       {venue.description && viewMode === 'list' && (
@@ -369,13 +371,13 @@ const FindVenues = () => {
                       )}
                     </div>
                     <div className={`flex gap-2 ${viewMode === 'list' ? 'md:flex-col md:justify-center md:ml-4' : ''}`}>
-                      <Button variant="outline" size="sm" className="flex-1">
-                        View Details
-                      </Button>
-                      <Button size="sm" className="flex-1">
-                        <Phone className="w-4 h-4 mr-1" />
-                        Inquire
-                      </Button>
+                       <Button variant="outline" size="sm" className="flex-1">
+                         {t('common.viewDetails')}
+                       </Button>
+                       <Button size="sm" className="flex-1">
+                         <Phone className="w-4 h-4 mr-1" />
+                         {t('common.inquire')}
+                       </Button>
                     </div>
                   </div>
                 </CardContent>

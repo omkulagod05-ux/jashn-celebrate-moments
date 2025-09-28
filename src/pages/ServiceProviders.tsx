@@ -12,6 +12,7 @@ import SearchHighlight from '@/components/ui/search-highlight';
 import NoResults from '@/components/ui/no-results';
 import { SEOHelmet, generateBreadcrumbStructuredData } from '@/components/SEOHelmet';
 import { defaultSEO } from '@/hooks/useSEO';
+import { useTranslation } from 'react-i18next';
 
 interface SearchFilters {
   city: string;
@@ -38,6 +39,7 @@ interface ServiceProvider {
 }
 
 const ServiceProviders = () => {
+  const { t } = useTranslation();
   const [providers, setProviders] = useState<ServiceProvider[]>([]);
   const [filteredProviders, setFilteredProviders] = useState<ServiceProvider[]>([]);
   const [loading, setLoading] = useState(true);
@@ -202,7 +204,7 @@ const ServiceProviders = () => {
       <div className="min-h-screen bg-gradient-subtle flex items-center justify-center">
         <div className="text-center">
           <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary mx-auto mb-4"></div>
-          <p className="text-muted-foreground">Loading service providers...</p>
+          <p className="text-muted-foreground">{t('serviceProviders.loading')}</p>
         </div>
       </div>
     );
@@ -226,16 +228,16 @@ const ServiceProviders = () => {
         {/* Header */}
         <div className="text-center mb-8">
           <h1 className="text-4xl font-bold bg-gradient-primary bg-clip-text text-transparent mb-4">
-            Service Providers
+            {t('serviceProviders.title')}
           </h1>
           <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-            Find trusted professionals to make your celebration perfect
+            {t('serviceProviders.subtitle')}
           </p>
         </div>
 
         {/* Service Categories */}
         <div className="mb-8">
-          <h2 className="text-2xl font-semibold mb-4">Browse by Category</h2>
+          <h2 className="text-2xl font-semibold mb-4">{t('serviceProviders.browseByCategory')}</h2>
           <div className="grid grid-cols-2 md:grid-cols-5 lg:grid-cols-10 gap-4">
             {serviceCategories.map(category => {
               const IconComponent = category.icon;
@@ -260,7 +262,7 @@ const ServiceProviders = () => {
             onChange={setSearchTerm}
             suggestions={suggestions}
             popularSearches={popularSearches}
-            placeholder="Search service providers by name, city, or category..."
+            placeholder={t('serviceProviders.searchPlaceholder')}
           />
         </div>
 
@@ -279,8 +281,8 @@ const ServiceProviders = () => {
         {/* Results Summary */}
         <div className="flex justify-between items-center mb-6">
           <span className="text-sm text-muted-foreground">
-            {filteredProviders.length} service providers found
-            {searchTerm && ` for "${searchTerm}"`}
+            {t('serviceProviders.providersFound', { count: filteredProviders.length })}
+            {searchTerm && ` ${t('serviceProviders.for')} "${searchTerm}"`}
           </span>
           <div className="flex gap-1">
             <Button
@@ -346,7 +348,7 @@ const ServiceProviders = () => {
                           </p>
                           <p className="flex items-center gap-2">
                             <DollarSign className="w-4 h-4" />
-                            Starting from ₹{provider.starting_price?.toLocaleString() || 'Contact for price'}
+                            {t('serviceProviders.startingFrom')} ₹{provider.starting_price?.toLocaleString() || t('serviceProviders.contactForPrice')}
                           </p>
                         </div>
                         {provider.description && viewMode === 'list' && (
@@ -356,13 +358,13 @@ const ServiceProviders = () => {
                         )}
                       </div>
                       <div className={`flex gap-2 ${viewMode === 'list' ? 'md:flex-col md:justify-center md:ml-4' : ''}`}>
-                        <Button variant="outline" size="sm" className="flex-1">
-                          View Details
-                        </Button>
-                        <Button size="sm" className="flex-1">
-                          <Phone className="w-4 h-4 mr-1" />
-                          Contact
-                        </Button>
+                         <Button variant="outline" size="sm" className="flex-1">
+                           {t('common.viewDetails')}
+                         </Button>
+                         <Button size="sm" className="flex-1">
+                           <Phone className="w-4 h-4 mr-1" />
+                           {t('common.contact')}
+                         </Button>
                       </div>
                     </div>
                   </CardContent>
@@ -372,9 +374,9 @@ const ServiceProviders = () => {
           </div>
         ) : (
           <div className="text-center py-12">
-            <p className="text-muted-foreground text-lg mb-4">No service providers found matching your criteria</p>
+            <p className="text-muted-foreground text-lg mb-4">{t('serviceProviders.noResults')}</p>
             <Button variant="outline" onClick={clearFilters}>
-              Clear all filters
+              {t('common.clearAllFilters')}
             </Button>
           </div>
         )}
