@@ -4,21 +4,25 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { AuthProvider } from "@/hooks/useAuth";
+import { LazyLoadingSuspense } from "@/components/LazyLoadingSuspense";
 import Navbar from "@/components/Navbar";
-import Home from "./pages/Home";
-import Auth from "./pages/Auth";
-import SmartMatch from "./pages/SmartMatch";
-import FindVenues from "./pages/FindVenues";
-import ServiceProviders from "./pages/ServiceProviders";
-import ListVenue from "./pages/ListVenue";
-import ListService from "./pages/ListService";
-import Dashboard from "./pages/Dashboard";
-import VenueDetail from "./pages/VenueDetail";
-import ServiceDetail from "./pages/ServiceDetail";
-import HowItWorks from "./pages/HowItWorks";
-import ContactUs from "./pages/ContactUs";
-import Terms from "./pages/Terms";
-import NotFound from "./pages/NotFound";
+import { lazy } from "react";
+
+// Lazy load pages for better performance
+const Home = lazy(() => import("./pages/Home"));
+const Auth = lazy(() => import("./pages/Auth"));
+const SmartMatch = lazy(() => import("./pages/SmartMatch"));
+const FindVenues = lazy(() => import("./pages/FindVenues"));
+const ServiceProviders = lazy(() => import("./pages/ServiceProviders"));
+const ListVenue = lazy(() => import("./pages/ListVenue"));
+const ListService = lazy(() => import("./pages/ListService"));
+const Dashboard = lazy(() => import("./pages/Dashboard"));
+const VenueDetail = lazy(() => import("./pages/VenueDetail"));
+const ServiceDetail = lazy(() => import("./pages/ServiceDetail"));
+const HowItWorks = lazy(() => import("./pages/HowItWorks"));
+const ContactUs = lazy(() => import("./pages/ContactUs"));
+const Terms = lazy(() => import("./pages/Terms"));
+const NotFound = lazy(() => import("./pages/NotFound"));
 
 const queryClient = new QueryClient();
 
@@ -33,21 +37,77 @@ const App = () => (
             <Navbar />
             <main className="flex-1">
               <Routes>
-                <Route path="/" element={<Home />} />
-                <Route path="/auth" element={<Auth />} />
-                <Route path="/smart-match" element={<SmartMatch />} />
-                <Route path="/find-venues" element={<FindVenues />} />
-                <Route path="/service-providers" element={<ServiceProviders />} />
-                <Route path="/list-venue" element={<ListVenue />} />
-                <Route path="/list-service" element={<ListService />} />
-                <Route path="/dashboard" element={<Dashboard />} />
-                <Route path="/venue/:slug" element={<VenueDetail />} />
-                <Route path="/service/:slug" element={<ServiceDetail />} />
-                <Route path="/how-it-works" element={<HowItWorks />} />
-                <Route path="/contact-us" element={<ContactUs />} />
-                <Route path="/terms" element={<Terms />} />
+                <Route path="/" element={
+                  <LazyLoadingSuspense>
+                    <Home />
+                  </LazyLoadingSuspense>
+                } />
+                <Route path="/auth" element={
+                  <LazyLoadingSuspense>
+                    <Auth />
+                  </LazyLoadingSuspense>
+                } />
+                <Route path="/smart-match" element={
+                  <LazyLoadingSuspense>
+                    <SmartMatch />
+                  </LazyLoadingSuspense>
+                } />
+                <Route path="/find-venues" element={
+                  <LazyLoadingSuspense>
+                    <FindVenues />
+                  </LazyLoadingSuspense>
+                } />
+                <Route path="/service-providers" element={
+                  <LazyLoadingSuspense>
+                    <ServiceProviders />
+                  </LazyLoadingSuspense>
+                } />
+                <Route path="/list-venue" element={
+                  <LazyLoadingSuspense>
+                    <ListVenue />
+                  </LazyLoadingSuspense>
+                } />
+                <Route path="/list-service" element={
+                  <LazyLoadingSuspense>
+                    <ListService />
+                  </LazyLoadingSuspense>
+                } />
+                <Route path="/dashboard" element={
+                  <LazyLoadingSuspense>
+                    <Dashboard />
+                  </LazyLoadingSuspense>
+                } />
+                <Route path="/venue/:slug" element={
+                  <LazyLoadingSuspense>
+                    <VenueDetail />
+                  </LazyLoadingSuspense>
+                } />
+                <Route path="/service/:slug" element={
+                  <LazyLoadingSuspense>
+                    <ServiceDetail />
+                  </LazyLoadingSuspense>
+                } />
+                <Route path="/how-it-works" element={
+                  <LazyLoadingSuspense>
+                    <HowItWorks />
+                  </LazyLoadingSuspense>
+                } />
+                <Route path="/contact-us" element={
+                  <LazyLoadingSuspense>
+                    <ContactUs />
+                  </LazyLoadingSuspense>
+                } />
+                <Route path="/terms" element={
+                  <LazyLoadingSuspense>
+                    <Terms />
+                  </LazyLoadingSuspense>
+                } />
                 {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
-                <Route path="*" element={<NotFound />} />
+                <Route path="*" element={
+                  <LazyLoadingSuspense>
+                    <NotFound />
+                  </LazyLoadingSuspense>
+                } />
               </Routes>
             </main>
           </div>

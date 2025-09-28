@@ -167,10 +167,26 @@ const FindVenues = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-gradient-subtle flex items-center justify-center">
-        <div className="text-center">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary mx-auto mb-4"></div>
-          <p className="text-muted-foreground">Loading venues...</p>
+      <div className="min-h-screen bg-gradient-subtle">
+        <div className="container mx-auto px-4 py-8">
+          <div className="text-center mb-8">
+            <div className="animate-pulse">
+              <div className="h-10 bg-muted rounded-lg w-1/3 mx-auto mb-4"></div>
+              <div className="h-6 bg-muted rounded-lg w-1/2 mx-auto"></div>
+            </div>
+          </div>
+          <div className="grid gap-6 grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
+            {Array.from({ length: 6 }).map((_, i) => (
+              <div key={i} className="animate-pulse">
+                <div className="bg-muted rounded-lg h-48 mb-4"></div>
+                <div className="space-y-2">
+                  <div className="h-6 bg-muted rounded w-3/4"></div>
+                  <div className="h-4 bg-muted rounded w-1/2"></div>
+                  <div className="h-4 bg-muted rounded w-2/3"></div>
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     );
@@ -316,6 +332,11 @@ const FindVenues = () => {
                       src={venue.images[0]} 
                       alt={venue.title}
                       className={`w-full object-cover ${viewMode === 'grid' ? 'h-48' : 'h-64 md:h-48'}`}
+                      loading="lazy"
+                      onError={(e) => {
+                        const target = e.target as HTMLImageElement;
+                        target.src = '/placeholder.svg';
+                      }}
                     />
                   )}
                   <div className="absolute top-2 right-2 flex gap-2">
