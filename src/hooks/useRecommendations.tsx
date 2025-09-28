@@ -113,9 +113,15 @@ export const useRecommendations = () => {
       if (!allListings) return;
 
       // Score and rank listings
-      const scoredListings = allListings
+      const scoredListings: RecommendedListing[] = allListings
         .map(listing => ({
-          ...listing,
+          id: listing.id,
+          title: listing.title,
+          type: listing.type,
+          city: listing.city,
+          starting_price: listing.starting_price || 0,
+          capacity: listing.capacity || 0,
+          images: Array.isArray(listing.images) ? listing.images : [],
           score: calculateRecommendationScore(listing, preferences),
           reason: generateReason(listing, preferences)
         }))
@@ -247,9 +253,15 @@ export const useRecommendations = () => {
         .limit(6);
 
       if (similarListings) {
-        const scored = similarListings
+        const scored: RecommendedListing[] = similarListings
           .map(listing => ({
-            ...listing,
+            id: listing.id,
+            title: listing.title,
+            type: listing.type,
+            city: listing.city,
+            starting_price: listing.starting_price || 0,
+            capacity: listing.capacity || 0,
+            images: Array.isArray(listing.images) ? listing.images : [],
             score: calculateSimilarityScore(listing, currentListing),
             reason: 'Similar venue in your area'
           }))

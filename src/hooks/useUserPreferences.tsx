@@ -43,16 +43,18 @@ export const useUserPreferences = () => {
 
     const fetchPreferences = async () => {
       try {
-        const { data } = await supabase
+        const { data, error } = await supabase
           .from('user_preferences')
           .select('*')
           .eq('user_id', user.id)
           .order('created_at', { ascending: false })
           .limit(50);
 
+        if (error) throw error;
+
         if (data) {
-          setPreferences(data);
-          generateUserBehavior(data);
+          setPreferences(data as UserPreference[]);
+          generateUserBehavior(data as UserPreference[]);
         }
       } catch (error) {
         console.error('Error fetching preferences:', error);
@@ -139,12 +141,14 @@ export const useUserPreferences = () => {
     if (!user) return;
 
     try {
-      await supabase.from('user_preferences').insert([{
+      const { error } = await supabase.from('user_preferences').insert([{
         user_id: user.id,
         preference_type: type,
         data,
         weight: type === 'inquiry' ? 3 : type === 'view' ? 1 : 2
       }]);
+      
+      if (error) throw error;
     } catch (error) {
       console.error('Error tracking preference:', error);
     }

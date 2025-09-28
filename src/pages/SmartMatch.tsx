@@ -301,7 +301,10 @@ const SmartMatch = () => {
         user_id: user?.id || null,
         event_type: 'smart_match_search',
         meta: {
-          form,
+          occasion: form.occasion,
+          city: form.city,
+          budget: form.budget,
+          guests: form.guests,
           results_count: matchedResults.length,
           top_match_percentage: matchedResults[0]?.matchPercentage || 0,
           has_personalization: !!user
@@ -596,7 +599,10 @@ const SmartMatch = () => {
                 <Card 
                   key={rec.id} 
                   className="overflow-hidden hover-scale cursor-pointer"
-                  onClick={() => handleResultClick(rec)}
+                  onClick={() => {
+                    if (user) trackView(rec.id);
+                    window.open(`/venue/${rec.id}`, '_blank');
+                  }}
                 >
                   <div className="relative">
                     {rec.images[0] && (

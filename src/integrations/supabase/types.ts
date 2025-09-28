@@ -310,6 +310,33 @@ export type Database = {
           },
         ]
       }
+      user_preferences: {
+        Row: {
+          created_at: string
+          data: Json
+          id: string
+          preference_type: string
+          user_id: string
+          weight: number
+        }
+        Insert: {
+          created_at?: string
+          data?: Json
+          id?: string
+          preference_type: string
+          user_id: string
+          weight?: number
+        }
+        Update: {
+          created_at?: string
+          data?: Json
+          id?: string
+          preference_type?: string
+          user_id?: string
+          weight?: number
+        }
+        Relationships: []
+      }
       wishlists: {
         Row: {
           created_at: string
