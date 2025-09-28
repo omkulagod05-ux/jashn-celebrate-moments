@@ -8,6 +8,7 @@ import { LazyLoadingSuspense } from "@/components/LazyLoadingSuspense";
 import Navbar from "@/components/Navbar";
 import { InstallPrompt } from "@/components/InstallPrompt";
 import { OfflineIndicator } from "@/components/OfflineIndicator";
+import { ErrorBoundary } from "@/components/ErrorBoundary";
 import { lazy, useEffect, Suspense } from "react";
 import { I18nextProvider } from "react-i18next";
 import { I18nWrapper } from "@/components/I18nWrapper";
@@ -55,13 +56,14 @@ const App = () => {
       <AuthProvider>
         <TooltipProvider>
           <I18nWrapper>
-            <Toaster />
-            <Sonner />
-            <InstallPrompt />
-            <OfflineIndicator />
-            <BrowserRouter>
-              <div className="min-h-screen flex flex-col">
-                <Navbar />
+            <ErrorBoundary>
+              <Toaster />
+              <Sonner />
+              <InstallPrompt />
+              <OfflineIndicator />
+              <BrowserRouter>
+                <div className="min-h-screen flex flex-col">
+                  <Navbar />
             <main className="flex-1">
               <Routes>
                 <Route path="/" element={
@@ -147,8 +149,9 @@ const App = () => {
                 } />
               </Routes>
             </main>
-              </div>
-            </BrowserRouter>
+                </div>
+              </BrowserRouter>
+            </ErrorBoundary>
           </I18nWrapper>
         </TooltipProvider>
       </AuthProvider>

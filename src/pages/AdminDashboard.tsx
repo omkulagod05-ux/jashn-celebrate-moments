@@ -10,6 +10,8 @@ import { AdminAnalytics } from '@/components/AdminAnalytics';
 import { AdminActivityLog } from '@/components/AdminActivityLog';
 import { SecurityDashboard } from '@/components/SecurityDashboard';
 import { PerformanceDashboard } from '@/components/PerformanceDashboard';
+import { ErrorReportingDashboard } from '@/components/ErrorReportingDashboard';
+import { HealthCheck } from '@/components/HealthCheck';
 import { SEOHelmet } from '@/components/SEOHelmet';
 
 export default function AdminDashboard() {
@@ -112,13 +114,15 @@ export default function AdminDashboard() {
 
           {/* Main Dashboard Tabs */}
           <Tabs defaultValue="listings" className="space-y-4">
-            <TabsList className="grid w-full grid-cols-6">
+            <TabsList className="grid w-full grid-cols-8">
               <TabsTrigger value="listings">Listings</TabsTrigger>
               <TabsTrigger value="users">Users</TabsTrigger>
               <TabsTrigger value="analytics">Analytics</TabsTrigger>
               <TabsTrigger value="activity">Activity</TabsTrigger>
               <TabsTrigger value="security">Security</TabsTrigger>
               <TabsTrigger value="performance">Performance</TabsTrigger>
+              <TabsTrigger value="errors">Errors</TabsTrigger>
+              <TabsTrigger value="health">Health</TabsTrigger>
             </TabsList>
 
             <TabsContent value="listings">
@@ -143,6 +147,14 @@ export default function AdminDashboard() {
 
             <TabsContent value="performance">
               <PerformanceDashboard />
+            </TabsContent>
+
+            <TabsContent value="errors">
+              <ErrorReportingDashboard />
+            </TabsContent>
+
+            <TabsContent value="health">
+              <HealthCheck />
             </TabsContent>
           </Tabs>
         </div>
