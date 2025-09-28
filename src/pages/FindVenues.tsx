@@ -10,6 +10,8 @@ import SearchAutocomplete from '@/components/ui/search-autocomplete';
 import AdvancedFilters from '@/components/ui/advanced-filters';
 import SearchHighlight from '@/components/ui/search-highlight';
 import NoResults from '@/components/ui/no-results';
+import { SEOHelmet, generateBreadcrumbStructuredData } from '@/components/SEOHelmet';
+import { defaultSEO } from '@/hooks/useSEO';
 
 interface SearchFilters {
   city: string;
@@ -238,8 +240,20 @@ const FindVenues = () => {
     );
   }
 
+  const breadcrumbs = [
+    { name: 'Home', url: '/' },
+    { name: 'Find Venues', url: '/find-venues' }
+  ];
+
   return (
     <div className="min-h-screen bg-gradient-subtle">
+      <SEOHelmet 
+        {...defaultSEO.findVenues}
+        keywords={`${defaultSEO.findVenues.keywords}, ${searchTerm}, ${filters.city}`}
+        structuredData={generateBreadcrumbStructuredData(breadcrumbs)}
+        url="/find-venues"
+      />
+      
       <div className="container mx-auto px-4 py-8">
         {/* Header */}
         <div className="text-center mb-8">

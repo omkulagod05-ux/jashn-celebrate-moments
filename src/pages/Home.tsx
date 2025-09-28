@@ -5,6 +5,8 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import Footer from "@/components/Footer";
+import { SEOHelmet, generateOrganizationStructuredData } from "@/components/SEOHelmet";
+import { defaultSEO } from "@/hooks/useSEO";
 
 const features = [
   {
@@ -57,6 +59,13 @@ const cities = [
 export default function Home() {
   return (
     <div className="min-h-screen">
+      <SEOHelmet 
+        {...defaultSEO.home}
+        structuredData={generateOrganizationStructuredData()}
+        image="/jashn-logo.png"
+        url="/"
+      />
+      
       {/* Hero Section */}
       <section className="relative overflow-hidden bg-gradient-subtle py-24 md:py-32">
         <div className="container mx-auto px-4">

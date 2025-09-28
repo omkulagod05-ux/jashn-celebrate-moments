@@ -10,6 +10,8 @@ import SearchAutocomplete from '@/components/ui/search-autocomplete';
 import AdvancedFilters from '@/components/ui/advanced-filters';
 import SearchHighlight from '@/components/ui/search-highlight';
 import NoResults from '@/components/ui/no-results';
+import { SEOHelmet, generateBreadcrumbStructuredData } from '@/components/SEOHelmet';
+import { defaultSEO } from '@/hooks/useSEO';
 
 interface SearchFilters {
   city: string;
@@ -206,8 +208,20 @@ const ServiceProviders = () => {
     );
   }
 
+  const breadcrumbs = [
+    { name: 'Home', url: '/' },
+    { name: 'Service Providers', url: '/service-providers' }
+  ];
+
   return (
     <div className="min-h-screen bg-gradient-subtle">
+      <SEOHelmet 
+        {...defaultSEO.serviceProviders}
+        keywords={`${defaultSEO.serviceProviders.keywords}, ${searchTerm}, ${filters.city}`}
+        structuredData={generateBreadcrumbStructuredData(breadcrumbs)}
+        url="/service-providers"
+      />
+      
       <div className="container mx-auto px-4 py-8">
         {/* Header */}
         <div className="text-center mb-8">
