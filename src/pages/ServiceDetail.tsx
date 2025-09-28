@@ -6,10 +6,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Separator } from '@/components/ui/separator';
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
-import { Input } from '@/components/ui/input';
-import { Textarea } from '@/components/ui/textarea';
-import { Label } from '@/components/ui/label';
+import { InquiryModal } from '@/components/InquiryModal';
 import { useToast } from '@/hooks/use-toast';
 import { 
   MapPin, 
@@ -55,14 +52,6 @@ const ServiceDetail = () => {
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const [isInquiryOpen, setIsInquiryOpen] = useState(false);
   const [isWishlisted, setIsWishlisted] = useState(false);
-  
-  const [inquiryForm, setInquiryForm] = useState({
-    occasion: '',
-    date_of_event: '',
-    guest_count: '',
-    phone: '',
-    message: ''
-  });
 
   useEffect(() => {
     if (slug) {
@@ -170,56 +159,6 @@ const ServiceDetail = () => {
     }
   };
 
-  const handleInquirySubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    
-    if (!user) {
-      toast({
-        title: "Login Required",
-        description: "Please login to send inquiries"
-      });
-      return;
-    }
-
-    try {
-      await supabase.from('inquiries').insert({
-        listing_id: listing!.id,
-        customer_id: user.id,
-        occasion: inquiryForm.occasion,
-        date_of_event: inquiryForm.date_of_event || null,
-        guest_count: inquiryForm.guest_count ? parseInt(inquiryForm.guest_count) : null,
-        phone: inquiryForm.phone,
-        message: inquiryForm.message
-      });
-
-      // Track inquiry analytics
-      await supabase.from('analytics_events').insert({
-        event_type: 'inquiry_sent',
-        listing_id: listing!.id,
-        user_id: user.id
-      });
-
-      toast({
-        title: "Inquiry Sent!",
-        description: "The service provider will contact you soon."
-      });
-      
-      setIsInquiryOpen(false);
-      setInquiryForm({
-        occasion: '',
-        date_of_event: '',
-        guest_count: '',
-        phone: '',
-        message: ''
-      });
-    } catch (error) {
-      toast({
-        title: "Error",
-        description: "Failed to send inquiry",
-        variant: "destructive"
-      });
-    }
-  };
 
   const nextImage = () => {
     if (listing?.images) {
@@ -393,73 +332,13 @@ const ServiceDetail = () => {
                 </div>
 
                 <div className="space-y-3">
-                  <Dialog open={isInquiryOpen} onOpenChange={setIsInquiryOpen}>
-                    <DialogTrigger asChild>
-                      <Button className="w-full" size="lg">
-                        Get Quote
-                      </Button>
-                    </DialogTrigger>
-                    <DialogContent className="sm:max-w-md">
-                      <DialogHeader>
-                        <DialogTitle>Get Quote from {listing.title}</DialogTitle>
-                      </DialogHeader>
-                      <form onSubmit={handleInquirySubmit} className="space-y-4">
-                        <div>
-                          <Label htmlFor="occasion">Occasion</Label>
-                          <Input
-                            id="occasion"
-                            value={inquiryForm.occasion}
-                            onChange={(e) => setInquiryForm(prev => ({...prev, occasion: e.target.value}))}
-                            placeholder="Wedding, Birthday, Corporate Event..."
-                            required
-                          />
-                        </div>
-                        <div>
-                          <Label htmlFor="date">Event Date</Label>
-                          <Input
-                            id="date"
-                            type="date"
-                            value={inquiryForm.date_of_event}
-                            onChange={(e) => setInquiryForm(prev => ({...prev, date_of_event: e.target.value}))}
-                          />
-                        </div>
-                        <div>
-                          <Label htmlFor="guests">Number of Guests</Label>
-                          <Input
-                            id="guests"
-                            type="number"
-                            value={inquiryForm.guest_count}
-                            onChange={(e) => setInquiryForm(prev => ({...prev, guest_count: e.target.value}))}
-                            placeholder="100"
-                          />
-                        </div>
-                        <div>
-                          <Label htmlFor="phone">Phone Number</Label>
-                          <Input
-                            id="phone"
-                            type="tel"
-                            value={inquiryForm.phone}
-                            onChange={(e) => setInquiryForm(prev => ({...prev, phone: e.target.value}))}
-                            placeholder="+91 98765 43210"
-                            required
-                          />
-                        </div>
-                        <div>
-                          <Label htmlFor="message">Service Requirements</Label>
-                          <Textarea
-                            id="message"
-                            value={inquiryForm.message}
-                            onChange={(e) => setInquiryForm(prev => ({...prev, message: e.target.value}))}
-                            placeholder="Tell us about your requirements..."
-                            rows={3}
-                          />
-                        </div>
-                        <Button type="submit" className="w-full">
-                          Send Inquiry
-                        </Button>
-                      </form>
-                    </DialogContent>
-                  </Dialog>
+                  <Button 
+                    className="w-full" 
+                    size="lg"
+                    onClick={() => setIsInquiryOpen(true)}
+                  >
+                    Get Quote
+                  </Button>
 
                   {listing.profiles?.phone && (
                     <Button 
@@ -497,6 +376,24 @@ const ServiceDetail = () => {
           </div>
         </div>
       </div>
+
+      {/* Inquiry Modal */}
+      {listing && (
+        <InquiryModal
+          isOpen={isInquiryOpen}
+          onClose={() => setIsInquiryOpen(false)}
+          listing={{
+            id: listing.id,
+            title: listing.title,
+            type: 'service',
+            owner_id: listing.owner_id
+          }}
+          ownerProfile={{
+            name: listing.profiles?.name || 'Service Provider',
+            email: user?.email // We'll get owner email from profiles later
+          }}
+        />
+      )}
     </div>
   );
 };
