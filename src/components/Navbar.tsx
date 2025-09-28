@@ -12,6 +12,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
+import { useAdmin } from "@/hooks/useAdmin";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { NotificationCenter } from "@/components/NotificationCenter";
 import jashnLogo from "@/assets/jashn-logo.png";
@@ -40,6 +41,7 @@ const cities = [
 
 export default function Navbar() {
   const { user, profile } = useAuth();
+  const { isAdmin } = useAdmin();
   const { t } = useTranslation();
   const navigate = useNavigate();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -150,6 +152,11 @@ export default function Navbar() {
                 <DropdownMenuItem asChild>
                   <Link to="/dashboard">{t('nav.dashboard')}</Link>
                 </DropdownMenuItem>
+                {isAdmin && (
+                  <DropdownMenuItem asChild>
+                    <Link to="/admin">Admin Dashboard</Link>
+                  </DropdownMenuItem>
+                )}
                 <DropdownMenuItem onClick={handleSignOut}>
                   {t('nav.signOut')}
                 </DropdownMenuItem>
@@ -204,6 +211,18 @@ export default function Navbar() {
                         >
                           {t('nav.dashboard')}
                         </Button>
+                        {isAdmin && (
+                          <Button 
+                            variant="outline" 
+                            className="w-full" 
+                            onClick={() => {
+                              navigate("/admin");
+                              setIsMobileMenuOpen(false);
+                            }}
+                          >
+                            Admin Dashboard
+                          </Button>
+                        )}
                         <Button 
                           variant="outline" 
                           className="w-full" 

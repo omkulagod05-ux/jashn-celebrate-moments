@@ -28,6 +28,7 @@ const HowItWorks = lazy(() => import("./pages/HowItWorks"));
 const ContactUs = lazy(() => import("./pages/ContactUs"));
 const Terms = lazy(() => import("./pages/Terms"));
 const Profile = lazy(() => import("./pages/Profile"));
+const AdminDashboard = lazy(() => import("./pages/AdminDashboard"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 
 const queryClient = new QueryClient();
@@ -131,6 +132,11 @@ const App = () => {
                 <Route path="/profile" element={
                   <LazyLoadingSuspense>
                     <Profile />
+                  </LazyLoadingSuspense>
+                } />
+                <Route path="/admin" element={
+                  <LazyLoadingSuspense>
+                    <AdminDashboard />
                   </LazyLoadingSuspense>
                 } />
                 {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}

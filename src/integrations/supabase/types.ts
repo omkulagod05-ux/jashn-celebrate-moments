@@ -14,6 +14,36 @@ export type Database = {
   }
   public: {
     Tables: {
+      admin_actions: {
+        Row: {
+          action_type: string
+          admin_id: string
+          created_at: string
+          details: Json | null
+          id: string
+          target_id: string | null
+          target_type: string
+        }
+        Insert: {
+          action_type: string
+          admin_id: string
+          created_at?: string
+          details?: Json | null
+          id?: string
+          target_id?: string | null
+          target_type: string
+        }
+        Update: {
+          action_type?: string
+          admin_id?: string
+          created_at?: string
+          details?: Json | null
+          id?: string
+          target_id?: string | null
+          target_type?: string
+        }
+        Relationships: []
+      }
       amenities: {
         Row: {
           category: string | null
@@ -353,6 +383,7 @@ export type Database = {
       listings: {
         Row: {
           address: string | null
+          admin_notes: string | null
           amenities: Json | null
           analytics: Json | null
           capacity: number | null
@@ -365,6 +396,9 @@ export type Database = {
           images: Json | null
           owner_id: string
           published_at: string | null
+          rejection_reason: string | null
+          reviewed_at: string | null
+          reviewed_by: string | null
           slug: string
           starting_price: number | null
           status: Database["public"]["Enums"]["listing_status"]
@@ -376,6 +410,7 @@ export type Database = {
         }
         Insert: {
           address?: string | null
+          admin_notes?: string | null
           amenities?: Json | null
           analytics?: Json | null
           capacity?: number | null
@@ -388,6 +423,9 @@ export type Database = {
           images?: Json | null
           owner_id: string
           published_at?: string | null
+          rejection_reason?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
           slug: string
           starting_price?: number | null
           status?: Database["public"]["Enums"]["listing_status"]
@@ -399,6 +437,7 @@ export type Database = {
         }
         Update: {
           address?: string | null
+          admin_notes?: string | null
           amenities?: Json | null
           analytics?: Json | null
           capacity?: number | null
@@ -411,6 +450,9 @@ export type Database = {
           images?: Json | null
           owner_id?: string
           published_at?: string | null
+          rejection_reason?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
           slug?: string
           starting_price?: number | null
           status?: Database["public"]["Enums"]["listing_status"]
@@ -509,6 +551,45 @@ export type Database = {
           title?: string
           type?: string
           user_id?: string
+        }
+        Relationships: []
+      }
+      platform_statistics: {
+        Row: {
+          created_at: string
+          id: string
+          new_listings_today: number | null
+          new_users_today: number | null
+          pending_listings: number | null
+          published_listings: number | null
+          stat_date: string
+          total_inquiries: number | null
+          total_listings: number | null
+          total_users: number | null
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          new_listings_today?: number | null
+          new_users_today?: number | null
+          pending_listings?: number | null
+          published_listings?: number | null
+          stat_date?: string
+          total_inquiries?: number | null
+          total_listings?: number | null
+          total_users?: number | null
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          new_listings_today?: number | null
+          new_users_today?: number | null
+          pending_listings?: number | null
+          published_listings?: number | null
+          stat_date?: string
+          total_inquiries?: number | null
+          total_listings?: number | null
+          total_users?: number | null
         }
         Relationships: []
       }
@@ -787,6 +868,30 @@ export type Database = {
         }
         Relationships: []
       }
+      user_roles: {
+        Row: {
+          assigned_at: string
+          assigned_by: string | null
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Insert: {
+          assigned_at?: string
+          assigned_by?: string | null
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          assigned_at?: string
+          assigned_by?: string | null
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
       user_verifications: {
         Row: {
           created_at: string
@@ -889,6 +994,21 @@ export type Database = {
       generate_referral_code: {
         Args: Record<PropertyKey, never>
         Returns: string
+      }
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
+      is_admin: {
+        Args: { _user_id: string }
+        Returns: boolean
+      }
+      update_platform_statistics: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
       }
     }
     Enums: {
