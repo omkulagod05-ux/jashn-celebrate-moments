@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Separator } from '@/components/ui/separator';
 import { InquiryModal } from '@/components/InquiryModal';
+import { ReviewsSection } from '@/components/ReviewsSection';
 import { useToast } from '@/hooks/use-toast';
 import { 
   MapPin, 
@@ -412,6 +413,11 @@ const VenueDetail = () => {
           }}
         />
       )}
+      
+      {/* Reviews Section */}
+      <div className="mt-12">
+        <ReviewsSection listingId={listing.id} />
+      </div>
     </div>
   );
 };
