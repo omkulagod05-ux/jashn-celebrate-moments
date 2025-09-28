@@ -8,7 +8,9 @@ import { LazyLoadingSuspense } from "@/components/LazyLoadingSuspense";
 import Navbar from "@/components/Navbar";
 import { InstallPrompt } from "@/components/InstallPrompt";
 import { OfflineIndicator } from "@/components/OfflineIndicator";
-import { lazy, useEffect } from "react";
+import { lazy, useEffect, Suspense } from "react";
+import { I18nextProvider } from "react-i18next";
+import i18n from "@/i18n/index";
 
 // Lazy load pages for better performance
 const Home = lazy(() => import("./pages/Home"));
@@ -45,8 +47,9 @@ const App = () => {
   }, []);
 
   return (
-  <QueryClientProvider client={queryClient}>
-    <AuthProvider>
+  <I18nextProvider i18n={i18n}>
+    <QueryClientProvider client={queryClient}>
+      <AuthProvider>
       <TooltipProvider>
         <Toaster />
         <Sonner />
@@ -135,6 +138,7 @@ const App = () => {
       </TooltipProvider>
     </AuthProvider>
   </QueryClientProvider>
+  </I18nextProvider>
   );
 };
 
