@@ -8,6 +8,8 @@ import { AdminListingManager } from '@/components/AdminListingManager';
 import { AdminUserManager } from '@/components/AdminUserManager';
 import { AdminAnalytics } from '@/components/AdminAnalytics';
 import { AdminActivityLog } from '@/components/AdminActivityLog';
+import { SecurityDashboard } from '@/components/SecurityDashboard';
+import { PerformanceDashboard } from '@/components/PerformanceDashboard';
 import { SEOHelmet } from '@/components/SEOHelmet';
 
 export default function AdminDashboard() {
@@ -110,11 +112,13 @@ export default function AdminDashboard() {
 
           {/* Main Dashboard Tabs */}
           <Tabs defaultValue="listings" className="space-y-4">
-            <TabsList className="grid w-full grid-cols-4">
-              <TabsTrigger value="listings">Listing Management</TabsTrigger>
-              <TabsTrigger value="users">User Management</TabsTrigger>
+            <TabsList className="grid w-full grid-cols-6">
+              <TabsTrigger value="listings">Listings</TabsTrigger>
+              <TabsTrigger value="users">Users</TabsTrigger>
               <TabsTrigger value="analytics">Analytics</TabsTrigger>
-              <TabsTrigger value="activity">Activity Log</TabsTrigger>
+              <TabsTrigger value="activity">Activity</TabsTrigger>
+              <TabsTrigger value="security">Security</TabsTrigger>
+              <TabsTrigger value="performance">Performance</TabsTrigger>
             </TabsList>
 
             <TabsContent value="listings">
@@ -131,6 +135,14 @@ export default function AdminDashboard() {
 
             <TabsContent value="activity">
               <AdminActivityLog />
+            </TabsContent>
+
+            <TabsContent value="security">
+              <SecurityDashboard />
+            </TabsContent>
+
+            <TabsContent value="performance">
+              <PerformanceDashboard />
             </TabsContent>
           </Tabs>
         </div>

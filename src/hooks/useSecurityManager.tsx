@@ -6,7 +6,7 @@ import { toast } from "@/hooks/use-toast";
 interface SecurityEvent {
   id: string;
   user_id: string;
-  event_type: 'login_attempt' | 'admin_action' | 'failed_login' | 'password_change' | 'session_timeout';
+  event_type: 'login_attempt' | 'admin_action' | 'failed_login' | 'password_change' | 'session_timeout' | 'suspicious_activity' | 'admin_session_start' | 'password_change_failed' | 'slow_query';
   ip_address?: string;
   user_agent?: string;
   metadata: any;
@@ -84,7 +84,7 @@ export const useSecurityManager = () => {
     if (!user) return;
 
     try {
-      await supabase.from('security_events').insert({
+      const { error } = await supabase.from('security_events').insert({
         user_id: user.id,
         event_type: eventType,
         ip_address: metadata.ip_address,
@@ -92,6 +92,10 @@ export const useSecurityManager = () => {
         metadata,
         severity
       });
+      
+      if (error) {
+        console.error('Failed to log security event:', error);
+      }
     } catch (error) {
       console.error('Failed to log security event:', error);
     }
@@ -103,7 +107,7 @@ export const useSecurityManager = () => {
 
     try {
       // Check for multiple failed login attempts
-      const { data: failedLogins } = await supabase
+      const { data: failedLogins, error } = await supabase
         .from('security_events')
         .select('*')
         .eq('user_id', user.id)
@@ -111,7 +115,7 @@ export const useSecurityManager = () => {
         .gte('created_at', new Date(Date.now() - 15 * 60 * 1000).toISOString()) // Last 15 minutes
         .order('created_at', { ascending: false });
 
-      if (failedLogins && failedLogins.length >= 5) {
+      if (!error && failedLogins && failedLogins.length >= 5) {
         await logSecurityEvent('suspicious_activity', {
           reason: 'Multiple failed login attempts',
           attempts: failedLogins.length
@@ -174,13 +178,15 @@ export const useSecurityManager = () => {
 
     setLoading(true);
     try {
-      const { data } = await supabase
+      const { data, error } = await supabase
         .from('security_events')
         .select('*')
         .order('created_at', { ascending: false })
         .limit(100);
 
-      setSecurityEvents(data || []);
+      if (!error && data) {
+        setSecurityEvents(data as SecurityEvent[]);
+      }
     } catch (error) {
       console.error('Failed to fetch security events:', error);
     } finally {

@@ -64,7 +64,8 @@ export const usePerformanceOptimizer = () => {
     }
 
     try {
-      let query = supabase.from(table).select(select);
+      // Create typed query with any to avoid TypeScript issues with dynamic queries
+      let query = supabase.from(table as any).select(select as any) as any;
       
       // Apply filters
       Object.entries(filters).forEach(([key, value]) => {
