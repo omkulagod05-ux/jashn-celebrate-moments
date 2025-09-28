@@ -8,6 +8,7 @@ import { Badge } from '@/components/ui/badge';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useToast } from '@/hooks/use-toast';
 import { CalendarManagement } from '@/components/CalendarManagement';
+import AnalyticsDashboard from '@/components/AnalyticsDashboard';
 import { 
   Plus, 
   Eye, 
@@ -633,33 +634,7 @@ const Dashboard = () => {
           {/* Owner Analytics */}
           {!isCustomer && (
             <TabsContent value="analytics">
-              <Card>
-                <CardHeader>
-                  <CardTitle>Analytics Overview</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                    <div className="text-center">
-                      <div className="text-3xl font-bold text-primary">
-                        {listings.reduce((acc, l) => acc + (l.analytics?.views || 0), 0)}
-                      </div>
-                      <p className="text-muted-foreground">Total Views</p>
-                    </div>
-                    <div className="text-center">
-                      <div className="text-3xl font-bold text-primary">
-                        {listings.reduce((acc, l) => acc + (l.analytics?.calls || 0), 0)}
-                      </div>
-                      <p className="text-muted-foreground">Total Calls</p>
-                    </div>
-                    <div className="text-center">
-                      <div className="text-3xl font-bold text-primary">
-                        {inquiries.length}
-                      </div>
-                      <p className="text-muted-foreground">Total Inquiries</p>
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
+              <AnalyticsDashboard listings={listings} inquiries={inquiries} />
             </TabsContent>
           )}
         </Tabs>
