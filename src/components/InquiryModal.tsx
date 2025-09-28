@@ -7,7 +7,8 @@ import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Calendar } from "@/components/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import { CalendarIcon, Phone, Mail, MessageSquare } from "lucide-react";
+import { CalendarIcon, Phone, Mail, MessageSquare, AlertTriangle } from "lucide-react";
+import { AvailabilityChecker } from "@/components/AvailabilityChecker";
 import { format } from "date-fns";
 import { cn } from "@/lib/utils";
 import { supabase } from "@/integrations/supabase/client";
@@ -39,6 +40,7 @@ export function InquiryModal({ isOpen, onClose, listing, ownerProfile }: Inquiry
   const { user, profile } = useAuth();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [date, setDate] = useState<Date>();
+  const [availabilityChecked, setAvailabilityChecked] = useState(false);
   
   const [formData, setFormData] = useState({
     phone: profile?.phone || "",
@@ -61,6 +63,12 @@ export function InquiryModal({ isOpen, onClose, listing, ownerProfile }: Inquiry
 
     if (!formData.phone) {
       toast.error("Phone number is required");
+      return;
+    }
+
+    // Check if date is selected and available
+    if (date && !availabilityChecked) {
+      toast.error("Please verify the date availability first");
       return;
     }
 
@@ -230,29 +238,41 @@ export function InquiryModal({ isOpen, onClose, listing, ownerProfile }: Inquiry
 
           <div>
             <Label>Event Date</Label>
-            <Popover>
-              <PopoverTrigger asChild>
-                <Button
-                  variant="outline"
-                  className={cn(
-                    "w-full justify-start text-left font-normal",
-                    !date && "text-muted-foreground"
-                  )}
-                >
-                  <CalendarIcon className="mr-2 h-4 w-4" />
-                  {date ? format(date, "PPP") : "Pick an event date"}
-                </Button>
-              </PopoverTrigger>
-              <PopoverContent className="w-auto p-0" align="start">
-                <Calendar
-                  mode="single"
-                  selected={date}
-                  onSelect={setDate}
-                  disabled={(date) => date < new Date()}
-                  initialFocus
-                />
-              </PopoverContent>
-            </Popover>
+            <div className="space-y-3">
+              <Popover>
+                <PopoverTrigger asChild>
+                  <Button
+                    variant="outline"
+                    className={cn(
+                      "w-full justify-start text-left font-normal",
+                      !date && "text-muted-foreground"
+                    )}
+                  >
+                    <CalendarIcon className="mr-2 h-4 w-4" />
+                    {date ? format(date, "PPP") : "Pick an event date"}
+                  </Button>
+                </PopoverTrigger>
+                <PopoverContent className="w-auto p-0" align="start">
+                  <AvailabilityChecker
+                    listingId={listing.id}
+                    selectedDate={date}
+                    onDateSelect={(selectedDate) => {
+                      setDate(selectedDate);
+                      setAvailabilityChecked(!!selectedDate);
+                    }}
+                  />
+                </PopoverContent>
+              </Popover>
+              
+              {date && !availabilityChecked && (
+                <div className="flex items-center gap-2 p-2 bg-yellow-50 border border-yellow-200 rounded-md">
+                  <AlertTriangle className="h-4 w-4 text-yellow-600" />
+                  <span className="text-sm text-yellow-700">
+                    Please check availability for your selected date
+                  </span>
+                </div>
+              )}
+            </div>
           </div>
 
           <div>

@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useToast } from '@/hooks/use-toast';
+import { CalendarManagement } from '@/components/CalendarManagement';
 import { 
   Plus, 
   Eye, 
@@ -325,6 +326,7 @@ const Dashboard = () => {
               <>
                 <TabsTrigger value="listings">My Listings</TabsTrigger>
                 <TabsTrigger value="inquiries">Inquiries</TabsTrigger>
+                <TabsTrigger value="calendar">Calendar</TabsTrigger>
                 <TabsTrigger value="analytics">Analytics</TabsTrigger>
               </>
             )}
@@ -594,6 +596,36 @@ const Dashboard = () => {
                     </CardContent>
                   </Card>
                 ))
+              )}
+            </TabsContent>
+          )}
+
+          {/* Calendar Management */}
+          {!isCustomer && (
+            <TabsContent value="calendar" className="space-y-6">
+              {listings.length === 0 ? (
+                <Card>
+                  <CardContent className="p-6 text-center">
+                    <Calendar className="h-12 w-12 mx-auto mb-4 text-muted-foreground" />
+                    <h3 className="text-lg font-semibold mb-2">No listings to manage</h3>
+                    <p className="text-muted-foreground mb-4">
+                      Create your first listing to start managing availability
+                    </p>
+                    <Button onClick={() => navigate('/list-venue')}>
+                      Create Listing
+                    </Button>
+                  </CardContent>
+                </Card>
+              ) : (
+                <div className="space-y-6">
+                  {listings.map((listing) => (
+                    <CalendarManagement
+                      key={listing.id}
+                      listingId={listing.id}
+                      listingTitle={listing.title}
+                    />
+                  ))}
+                </div>
               )}
             </TabsContent>
           )}

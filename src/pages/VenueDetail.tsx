@@ -8,6 +8,7 @@ import { Badge } from '@/components/ui/badge';
 import { Separator } from '@/components/ui/separator';
 import { InquiryModal } from '@/components/InquiryModal';
 import { ReviewsSection } from '@/components/ReviewsSection';
+import { AvailabilityChecker } from '@/components/AvailabilityChecker';
 import { useToast } from '@/hooks/use-toast';
 import { 
   MapPin, 
@@ -382,6 +383,12 @@ const VenueDetail = () => {
                 </div>
               </CardContent>
             </Card>
+
+            {/* Availability */}
+            <AvailabilityChecker 
+              listingId={listing.id}
+              className="lg:sticky lg:top-4"
+            />
 
             {/* Owner Info */}
             <Card>
