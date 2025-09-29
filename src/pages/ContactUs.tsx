@@ -170,7 +170,7 @@ export default function ContactUs() {
                       </div>
                       <div>
                         <h3 className="font-semibold mb-1">{t("contact.emailUs")}</h3>
-                        <p className="text-muted-foreground">hello@jashn.com</p>
+                        <p className="text-muted-foreground">letsjashnn@gmail.com</p>
                         <p className="text-sm text-muted-foreground">{t("contact.emailResponse")}</p>
                       </div>
                     </div>
@@ -185,7 +185,7 @@ export default function ContactUs() {
                       </div>
                       <div>
                         <h3 className="font-semibold mb-1">{t("contact.callUs")}</h3>
-                        <p className="text-muted-foreground">+91 98765 43210</p>
+                        <p className="text-muted-foreground">+91 8050439798</p>
                         <p className="text-sm text-muted-foreground">{t("contact.callHours")}</p>
                       </div>
                     </div>

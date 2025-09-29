@@ -49,7 +49,8 @@ const ListVenue = () => {
   const cities = [
     'Mumbai', 'Delhi', 'Bangalore', 'Hyderabad', 'Chennai', 'Kolkata',
     'Pune', 'Ahmedabad', 'Jaipur', 'Lucknow', 'Kanpur', 'Nagpur',
-    'Indore', 'Thane', 'Bhopal', 'Visakhapatnam', 'Patna', 'Vadodara'
+    'Indore', 'Thane', 'Bhopal', 'Visakhapatnam', 'Patna', 'Vadodara',
+    'Belgaum', 'Belagavi'
   ];
 
   const categories = [
@@ -120,6 +121,12 @@ const ListVenue = () => {
     try {
       const slug = generateSlug(formData.title);
       
+      // Show progress toast
+      toast({
+        title: "Processing submission...",
+        description: "Creating your listing, please wait..."
+      });
+      
       // Check if slug already exists
       const { data: existingListing } = await supabase
         .from('listings')
@@ -138,7 +145,7 @@ const ListVenue = () => {
         return;
       }
 
-      // Create listing
+      // Create listing first
       const { data: listing, error: listingError } = await supabase
         .from('listings')
         .insert({
@@ -162,23 +169,36 @@ const ListVenue = () => {
 
       if (listingError) throw listingError;
 
-      // Upload images if any
+      // Upload images in background if any
       if (images.length > 0) {
-        const imageUrls = await uploadImages();
+        toast({
+          title: "Uploading images...",
+          description: `Processing ${images.length} image(s)`
+        });
         
-        if (imageUrls.length > 0) {
-          await supabase
-            .from('listings')
-            .update({ images: imageUrls })
-            .eq('id', listing.id);
+        try {
+          const imageUrls = await uploadImages();
+          
+          if (imageUrls.length > 0) {
+            await supabase
+              .from('listings')
+              .update({ images: imageUrls })
+              .eq('id', listing.id);
+          }
+        } catch (imageError) {
+          console.warn('Image upload failed:', imageError);
+          // Don't fail the entire submission for image upload issues
         }
       }
+
+      // Note: Role updates handled automatically by database triggers
 
       toast({
         title: "Venue Listed Successfully!",
         description: "Your venue is under review. We'll notify you once it's approved."
       });
 
+      // Navigate to dashboard - will now show venue owner dashboard
       navigate('/dashboard');
     } catch (error) {
       console.error('Error listing venue:', error);

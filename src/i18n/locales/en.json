@@ -140,7 +140,8 @@
     "telugu": "తెలుగు",
     "bengali": "বাংলা",
     "gujarati": "ગુજરાતી",
-    "marathi": "मराठी"
+    "marathi": "मराठी",
+    "kannada": "ಕನ್ನಡ"
   },
   "footer": {
     "company": "Company",
@@ -158,7 +159,7 @@
     "privacyPolicy": "Privacy Policy",
     "contactUs": "Contact Us",
     "followUs": "Follow Us",
-    "copyright": "© 2024 Jashn. All rights reserved.",
+    "copyright": "© 2025. Jashn Management Services LLP. All rights reserved.",
     "madeWith": "Made with",
     "madeWithLove": "for celebrations",
     "companyDescription": "Your trusted marketplace for finding the perfect venues and service providers for all your celebrations and events."
@@ -187,7 +188,7 @@
     "callUs": "Call Us",
     "callHours": "Mon-Fri, 9AM-6PM IST",
     "visitUs": "Visit Us",
-    "address": "123 Event Plaza\nMumbai, Maharashtra 400001\nIndia",
+    "address": "#2325, Shop no.1 Banashankari Temple, Hattiholi Galli, Shahapur, Belagavi, Karnataka - 590003",
     "faq": "Frequently Asked Questions",
     "faqDescription": "Looking for quick answers? Check out our FAQ section for common questions about venues, bookings, and our platform.",
     "viewFaq": "View FAQ"

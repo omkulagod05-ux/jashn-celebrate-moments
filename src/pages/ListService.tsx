@@ -40,7 +40,8 @@ const ListService = () => {
   const cities = [
     'Mumbai', 'Delhi', 'Bangalore', 'Hyderabad', 'Chennai', 'Kolkata',
     'Pune', 'Ahmedabad', 'Jaipur', 'Lucknow', 'Kanpur', 'Nagpur',
-    'Indore', 'Thane', 'Bhopal', 'Visakhapatnam', 'Patna', 'Vadodara'
+    'Indore', 'Thane', 'Bhopal', 'Visakhapatnam', 'Patna', 'Vadodara',
+    'Belgaum', 'Belagavi'
   ];
 
   const serviceCategories = [
@@ -104,6 +105,11 @@ const ListService = () => {
     try {
       const slug = generateSlug(formData.title);
       
+      toast({
+        title: "Processing submission...",
+        description: "Creating your service listing..."
+      });
+      
       // Check if slug already exists
       const { data: existingListing } = await supabase
         .from('listings')
@@ -146,13 +152,17 @@ const ListService = () => {
 
       // Upload images if any
       if (images.length > 0) {
-        const imageUrls = await uploadImages();
-        
-        if (imageUrls.length > 0) {
-          await supabase
-            .from('listings')
-            .update({ images: imageUrls })
-            .eq('id', listing.id);
+        try {
+          const imageUrls = await uploadImages();
+          
+          if (imageUrls.length > 0) {
+            await supabase
+              .from('listings')
+              .update({ images: imageUrls })
+              .eq('id', listing.id);
+          }
+        } catch (imageError) {
+          console.warn('Image upload failed:', imageError);
         }
       }
 

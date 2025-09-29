@@ -25,8 +25,11 @@ import {
   Clock,
   CheckCircle,
   XCircle,
-  Settings
+  Settings,
+  Edit
 } from 'lucide-react';
+import { ListingEditModal } from '@/components/ListingEditModal';
+import { ListingCard } from '@/components/ListingCard';
 
 interface Listing {
   id: string;

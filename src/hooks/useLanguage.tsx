@@ -41,7 +41,8 @@ export const useLanguage = () => {
                    currentLanguage === 'te' ? 'te-IN' :
                    currentLanguage === 'bn' ? 'bn-IN' :
                    currentLanguage === 'gu' ? 'gu-IN' :
-                   currentLanguage === 'mr' ? 'mr-IN' : 'en-IN';
+                   currentLanguage === 'mr' ? 'mr-IN' :
+                   currentLanguage === 'kn' ? 'kn-IN' : 'en-IN';
     
     return new Intl.DateTimeFormat(locale, {
       year: 'numeric',

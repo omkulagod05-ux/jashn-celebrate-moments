@@ -5,6 +5,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Users, Building, ClipboardList, BarChart3, Shield, Activity } from 'lucide-react';
 import { AdminListingManager } from '@/components/AdminListingManager';
+import { AdminPublishedListings } from '@/components/AdminPublishedListings';
 import { AdminUserManager } from '@/components/AdminUserManager';
 import { AdminAnalytics } from '@/components/AdminAnalytics';
 import { AdminActivityLog } from '@/components/AdminActivityLog';
@@ -138,6 +139,9 @@ export default function AdminDashboard() {
 
             <TabsContent value="listings">
               <AdminListingManager />
+            </TabsContent>
+            <TabsContent value="published">
+              <AdminPublishedListings />
             </TabsContent>
 
             <TabsContent value="users">

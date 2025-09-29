@@ -10,6 +10,7 @@ import te from './locales/te.json';
 import bn from './locales/bn.json';
 import gu from './locales/gu.json';
 import mr from './locales/mr.json';
+import kn from './locales/kn.json';
 
 const resources = {
   en: { translation: en },
@@ -19,6 +20,7 @@ const resources = {
   bn: { translation: bn },
   gu: { translation: gu },
   mr: { translation: mr },
+  kn: { translation: kn },
 };
 
 i18n

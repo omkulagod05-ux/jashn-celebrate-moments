@@ -234,7 +234,7 @@ export const AdminListingManager = () => {
                               />
                             </div>
 
-                            <div className="flex space-x-3">
+                            <div className="flex space-x-2">
                               <Button
                                 onClick={() => handleApprove(listing.id)}
                                 className="flex-1"

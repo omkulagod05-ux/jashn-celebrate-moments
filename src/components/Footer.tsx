@@ -64,13 +64,13 @@ export default function Footer() {
               <Link to="/terms" className="text-muted-foreground hover:text-primary transition-colors">
                 {t('footer.termsConditions')}
               </Link>
-              <a href="mailto:help@jashn.com" className="text-muted-foreground hover:text-primary transition-colors flex items-center gap-2">
+              <a href="mailto:letsjashnn@gmail.com" className="text-muted-foreground hover:text-primary transition-colors flex items-center gap-2">
                 <Mail className="h-4 w-4" />
-                help@jashn.com
+                letsjashnn@gmail.com
               </a>
-              <a href="tel:+919876543210" className="text-muted-foreground hover:text-primary transition-colors flex items-center gap-2">
+              <a href="tel:+918050439798" className="text-muted-foreground hover:text-primary transition-colors flex items-center gap-2">
                 <Phone className="h-4 w-4" />
-                +91 98765 43210
+                +91 8050439798
               </a>
             </nav>
           </div>

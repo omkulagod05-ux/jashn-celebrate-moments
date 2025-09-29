@@ -16,6 +16,7 @@ const languages = [
   { code: 'bn', name: 'Bengali', nativeName: 'বাংলা' },
   { code: 'gu', name: 'Gujarati', nativeName: 'ગુજરાતી' },
   { code: 'mr', name: 'Marathi', nativeName: 'मराठी' },
+  { code: 'kn', name: 'Kannada', nativeName: 'ಕನ್ನಡ' },
 ];
 
 interface LanguageSwitcherProps {
