@@ -10,14 +10,36 @@ import { OptimizedImage } from '@/components/ui/optimized-image';
 import { format } from 'date-fns';
 
 export const AdminListingManager = () => {
-  const { pendingListings, fetchPendingListings, approveListing, rejectListing } = useAdmin();
+  const { pendingListings, fetchPendingListings, approveListing, rejectListing, isAdmin, loading } = useAdmin();
   const [selectedListing, setSelectedListing] = useState<any>(null);
   const [adminNotes, setAdminNotes] = useState('');
   const [rejectionReason, setRejectionReason] = useState('');
 
   useEffect(() => {
-    fetchPendingListings();
-  }, []);
+    console.log('🏗️ AdminListingManager mounted');
+    console.log('📊 Current state:', { 
+      isAdmin, 
+      loading, 
+      pendingListingsCount: pendingListings.length 
+    });
+    
+    if (isAdmin && !loading) {
+      console.log('🔄 Fetching pending listings...');
+      fetchPendingListings();
+    }
+  }, [isAdmin, loading, fetchPendingListings]);
+
+  // Auto-refresh every 30 seconds to catch any missed updates
+  useEffect(() => {
+    if (!isAdmin || loading) return;
+
+    const interval = setInterval(() => {
+      console.log('⏰ Auto-refreshing pending listings');
+      fetchPendingListings();
+    }, 30000);
+
+    return () => clearInterval(interval);
+  }, [isAdmin, loading, fetchPendingListings]);
 
   const handleApprove = async (listingId: string) => {
     await approveListing(listingId, adminNotes);
@@ -33,11 +55,58 @@ export const AdminListingManager = () => {
     setSelectedListing(null);
   };
 
+  if (loading) {
+    return (
+      <div className="space-y-6">
+        <div className="flex items-center justify-between">
+          <h2 className="text-2xl font-bold text-foreground">Pending Listings</h2>
+          <Badge variant="secondary">Loading...</Badge>
+        </div>
+        <Card>
+          <CardContent className="text-center py-12">
+            <div className="animate-spin h-8 w-8 border-4 border-primary border-t-transparent rounded-full mx-auto mb-4"></div>
+            <p className="text-muted-foreground">Loading pending listings...</p>
+          </CardContent>
+        </Card>
+      </div>
+    );
+  }
+
+  if (!isAdmin) {
+    return (
+      <div className="space-y-6">
+        <div className="flex items-center justify-between">
+          <h2 className="text-2xl font-bold text-foreground">Pending Listings</h2>
+          <Badge variant="destructive">Access Denied</Badge>
+        </div>
+        <Card>
+          <CardContent className="text-center py-12">
+            <XCircle className="h-12 w-12 text-destructive mx-auto mb-4" />
+            <h3 className="text-lg font-medium text-foreground mb-2">Access Denied</h3>
+            <p className="text-muted-foreground">You don't have admin privileges to view this page.</p>
+          </CardContent>
+        </Card>
+      </div>
+    );
+  }
+
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <h2 className="text-2xl font-bold text-foreground">Pending Listings</h2>
-        <Badge variant="secondary">{pendingListings.length} pending</Badge>
+        <div className="flex items-center space-x-2">
+          <Button 
+            variant="outline" 
+            size="sm" 
+            onClick={() => {
+              console.log('🔄 Manual refresh triggered');
+              fetchPendingListings();
+            }}
+          >
+            Refresh
+          </Button>
+          <Badge variant="secondary">{pendingListings.length} pending</Badge>
+        </div>
       </div>
 
       {pendingListings.length === 0 ? (

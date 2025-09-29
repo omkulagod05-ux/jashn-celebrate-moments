@@ -18,10 +18,21 @@ export default function AdminDashboard() {
   const { isAdmin, loading, stats, fetchStats } = useAdmin();
 
   useEffect(() => {
-    if (isAdmin) {
+    if (isAdmin && !loading) {
+      console.log('🏛️ AdminDashboard: Fetching initial stats');
       fetchStats();
     }
-  }, [isAdmin]);
+  }, [isAdmin, loading]);
+
+  // Log current state for debugging
+  useEffect(() => {
+    console.log('🏛️ AdminDashboard state:', { 
+      isAdmin, 
+      loading, 
+      statsLoaded: !!stats,
+      pendingCount: stats?.pending_listings 
+    });
+  }, [isAdmin, loading, stats]);
 
   if (loading) {
     return (

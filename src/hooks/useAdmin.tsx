@@ -91,44 +91,101 @@ export const useAdmin = () => {
 
   // Fetch pending listings
   const fetchPendingListings = async () => {
-    if (!isAdmin) return;
+    console.log('🔍 fetchPendingListings called, isAdmin:', isAdmin, 'user:', user?.id);
+    
+    if (!isAdmin) {
+      console.log('❌ Not admin, skipping fetch');
+      return;
+    }
 
     try {
+      console.log('📡 Fetching pending listings from Supabase...');
+      
       const { data, error } = await supabase
         .from('listings')
-        .select(`
-          *,
-          profiles!owner_id (
-            name
-          )
-        `)
+        .select('*')
         .eq('status', 'pending')
         .order('created_at', { ascending: false });
 
-      if (error) throw error;
+      console.log('📨 Supabase response:', { data, error, count: data?.length });
 
-      // Process listings with proper typing
-      const listingsWithOwners = data.map((listing) => ({
-        id: listing.id,
-        title: listing.title,
-        description: listing.description || '',
-        type: listing.type,
-        category: listing.category || '',
-        city: listing.city,
-        capacity: listing.capacity || 0,
-        starting_price: listing.starting_price || 0,
-        images: Array.isArray(listing.images) ? listing.images as string[] : [],
-        created_at: listing.created_at,
-        owner_id: listing.owner_id,
-        owner_name: (listing.profiles as any)?.name || 'Unknown',
-        owner_email: 'Email not available',
-        admin_notes: listing.admin_notes,
-        rejection_reason: listing.rejection_reason
-      }));
+      if (error) {
+        console.error('❌ Supabase error:', error);
+        throw error;
+      }
 
+      // Process listings and fetch owner details separately
+      const listingsWithOwners = await Promise.all(
+        data.map(async (listing) => {
+          console.log('🏢 Processing listing:', listing.id, listing.title);
+          
+          // Fetch owner profile separately to avoid RLS issues
+          let ownerName = 'Unknown';
+          let ownerEmail = 'Email not available';
+          
+          try {
+            const { data: profile } = await supabase
+              .from('profiles')
+              .select('name')
+              .eq('user_id', listing.owner_id)
+              .single();
+            
+            if (profile) {
+              ownerName = profile.name || 'Unknown';
+            }
+          } catch (profileError) {
+            console.log('⚠️ Could not fetch owner profile:', profileError);
+          }
+
+          return {
+            id: listing.id,
+            title: listing.title,
+            description: listing.description || '',
+            type: listing.type,
+            category: listing.category || '',
+            city: listing.city,
+            capacity: listing.capacity || 0,
+            starting_price: listing.starting_price || 0,
+            images: Array.isArray(listing.images) ? listing.images as string[] : [],
+            created_at: listing.created_at,
+            owner_id: listing.owner_id,
+            owner_name: ownerName,
+            owner_email: ownerEmail,
+            admin_notes: listing.admin_notes,
+            rejection_reason: listing.rejection_reason
+          };
+        })
+      );
+
+      console.log('✅ Processed listings:', listingsWithOwners.length, listingsWithOwners);
       setPendingListings(listingsWithOwners);
+
+      // Set up real-time subscription for listing changes
+      const channel = supabase
+        .channel('listings-changes')
+        .on(
+          'postgres_changes',
+          {
+            event: '*',
+            schema: 'public',
+            table: 'listings',
+            filter: 'status=eq.pending'
+          },
+          (payload) => {
+            console.log('🔄 Real-time listing update:', payload);
+            // Refresh pending listings when changes occur
+            fetchPendingListings();
+          }
+        )
+        .subscribe();
+
+      // Return cleanup function
+      return () => {
+        supabase.removeChannel(channel);
+      };
+
     } catch (error) {
-      console.error('Error fetching pending listings:', error);
+      console.error('❌ Error fetching pending listings:', error);
       toast({
         title: "Error",
         description: "Failed to fetch pending listings",
