@@ -24,7 +24,7 @@ export const AdminPublishedListings = () => {
         .from('listings')
         .select(`
           *,
-          profiles!listings_owner_id_fkey (name, phone)
+          profiles!inner(name, phone)
         `)
         .eq('status', 'published')
         .order('published_at', { ascending: false });
