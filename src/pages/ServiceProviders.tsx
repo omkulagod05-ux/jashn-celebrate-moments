@@ -13,6 +13,8 @@ import NoResults from '@/components/ui/no-results';
 import { SEOHelmet, generateBreadcrumbStructuredData } from '@/components/SEOHelmet';
 import { defaultSEO } from '@/hooks/useSEO';
 import { useTranslation } from 'react-i18next';
+import { useNavigate } from 'react-router-dom';
+import { InquiryModal } from '@/components/InquiryModal';
 
 interface SearchFilters {
   city: string;
@@ -33,13 +35,15 @@ interface ServiceProvider {
   starting_price: number;
   images: any[];
   verified_by_jashn: boolean;
-  type: string;
+  type: 'service';
   description: string;
   category: string;
+  owner_id: string;
 }
 
 const ServiceProviders = () => {
   const { t } = useTranslation();
+  const navigate = useNavigate();
   const [providers, setProviders] = useState<ServiceProvider[]>([]);
   const [filteredProviders, setFilteredProviders] = useState<ServiceProvider[]>([]);
   const [loading, setLoading] = useState(true);
@@ -49,6 +53,8 @@ const ServiceProviders = () => {
     budget: '',
     category: ''
   });
+  const [isInquiryOpen, setIsInquiryOpen] = useState(false);
+  const [selectedProvider, setSelectedProvider] = useState<ServiceProvider | null>(null);
   const { toast } = useToast();
 
   // Advanced search hook
@@ -107,6 +113,7 @@ const ServiceProviders = () => {
       if (error) throw error;
       setProviders((data || []).map(item => ({
         ...item,
+        type: 'service' as const,
         images: Array.isArray(item.images) ? item.images : []
       })));
     } catch (error) {
@@ -197,6 +204,15 @@ const ServiceProviders = () => {
   const getCategoryIcon = (categoryId: string) => {
     const category = serviceCategories.find(cat => cat.id === categoryId);
     return category ? category.icon : Users;
+  };
+
+  const handleViewDetails = (provider: ServiceProvider) => {
+    navigate(`/service/${provider.slug}`);
+  };
+
+  const handleSendInquiry = (provider: ServiceProvider) => {
+    setSelectedProvider(provider);
+    setIsInquiryOpen(true);
   };
 
   if (loading) {
@@ -357,15 +373,15 @@ const ServiceProviders = () => {
                           </p>
                         )}
                       </div>
-                      <div className={`flex gap-2 ${viewMode === 'list' ? 'md:flex-col md:justify-center md:ml-4' : ''}`}>
-                         <Button variant="outline" size="sm" className="flex-1">
-                           {t('common.viewDetails')}
-                         </Button>
-                         <Button size="sm" className="flex-1">
-                           <Phone className="w-4 h-4 mr-1" />
-                           {t('common.contact')}
-                         </Button>
-                      </div>
+                       <div className={`flex gap-2 ${viewMode === 'list' ? 'md:flex-col md:justify-center md:ml-4' : ''}`}>
+                          <Button variant="outline" size="sm" className="flex-1" onClick={() => handleViewDetails(provider)}>
+                            {t('common.viewDetails')}
+                          </Button>
+                          <Button size="sm" className="flex-1" onClick={() => handleSendInquiry(provider)}>
+                            <Phone className="w-4 h-4 mr-1" />
+                            {t('common.contact')}
+                          </Button>
+                       </div>
                     </div>
                   </CardContent>
                 </Card>
@@ -379,6 +395,16 @@ const ServiceProviders = () => {
               {t('common.clearAllFilters')}
             </Button>
           </div>
+        )}
+
+        {/* Inquiry Modal */}
+        {selectedProvider && (
+          <InquiryModal
+            isOpen={isInquiryOpen}
+            onClose={() => setIsInquiryOpen(false)}
+            listing={selectedProvider}
+            ownerProfile={null}
+          />
         )}
       </div>
     </div>

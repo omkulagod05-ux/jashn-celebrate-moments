@@ -17,6 +17,8 @@ import { SEOHelmet, generateBreadcrumbStructuredData } from '@/components/SEOHel
 import { defaultSEO } from '@/hooks/useSEO';
 import { useTranslation } from 'react-i18next';
 import { useAIRecommendations } from '@/hooks/useAIRecommendations';
+import { useNavigate } from 'react-router-dom';
+import { InquiryModal } from '@/components/InquiryModal';
 
 interface SearchFilters {
   city: string;
@@ -41,12 +43,14 @@ interface Venue {
   images: any[];
   amenities: any[];
   verified_by_jashn: boolean;
-  type: string;
+  type: 'venue';
   description: string;
+  owner_id: string;
 }
 
 const FindVenues = () => {
   const { t } = useTranslation();
+  const navigate = useNavigate();
   const [venues, setVenues] = useState<Venue[]>([]);
   const [filteredVenues, setFilteredVenues] = useState<Venue[]>([]);
   const [loading, setLoading] = useState(true);
@@ -60,6 +64,8 @@ const FindVenues = () => {
   });
   const [showAIRecommendations, setShowAIRecommendations] = useState(false);
   const [userLocation, setUserLocation] = useState<{lat: number; lng: number; radius: number} | null>(null);
+  const [isInquiryOpen, setIsInquiryOpen] = useState(false);
+  const [selectedVenue, setSelectedVenue] = useState<Venue | null>(null);
   const { toast } = useToast();
 
   // AI-powered recommendations
@@ -121,6 +127,7 @@ const FindVenues = () => {
       if (error) throw error;
       setVenues((data || []).map(item => ({
         ...item,
+        type: 'venue' as const,
         images: Array.isArray(item.images) ? item.images : [],
         amenities: Array.isArray(item.amenities) ? item.amenities : []
       })));
@@ -264,6 +271,15 @@ const FindVenues = () => {
       title: 'Voice Search',
       description: `Searching for: "${query}"`,
     });
+  };
+
+  const handleViewDetails = (venue: Venue) => {
+    navigate(`/venue/${venue.slug}`);
+  };
+
+  const handleSendInquiry = (venue: Venue) => {
+    setSelectedVenue(venue);
+    setIsInquiryOpen(true);
   };
 
   if (loading) {
@@ -434,15 +450,15 @@ const FindVenues = () => {
                         </p>
                       )}
                     </div>
-                    <div className={`flex gap-2 ${viewMode === 'list' ? 'md:flex-col md:justify-center md:ml-4' : ''}`}>
-                       <Button variant="outline" size="sm" className="flex-1">
-                         {t('common.viewDetails')}
-                       </Button>
-                       <Button size="sm" className="flex-1">
-                         <Phone className="w-4 h-4 mr-1" />
-                         {t('common.inquire')}
-                       </Button>
-                    </div>
+                     <div className={`flex gap-2 ${viewMode === 'list' ? 'md:flex-col md:justify-center md:ml-4' : ''}`}>
+                        <Button variant="outline" size="sm" className="flex-1" onClick={() => handleViewDetails(venue)}>
+                          {t('common.viewDetails')}
+                        </Button>
+                        <Button size="sm" className="flex-1" onClick={() => handleSendInquiry(venue)}>
+                          <Phone className="w-4 h-4 mr-1" />
+                          {t('common.inquire')}
+                        </Button>
+                     </div>
                   </div>
                 </CardContent>
               </Card>
@@ -508,6 +524,16 @@ const FindVenues = () => {
         
         {/* AI Chatbot */}
         <AIChatbot />
+
+        {/* Inquiry Modal */}
+        {selectedVenue && (
+          <InquiryModal
+            isOpen={isInquiryOpen}
+            onClose={() => setIsInquiryOpen(false)}
+            listing={selectedVenue}
+            ownerProfile={null}
+          />
+        )}
       </div>
     </div>
   );
