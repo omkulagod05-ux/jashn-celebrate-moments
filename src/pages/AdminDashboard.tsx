@@ -125,10 +125,10 @@ export default function AdminDashboard() {
           )}
 
           {/* Main Dashboard Tabs */}
-          <Tabs defaultValue="listings" className="space-y-4">
+          <Tabs defaultValue="published" className="space-y-4">
             <TabsList className="grid w-full grid-cols-8">
               <TabsTrigger value="listings">Pending</TabsTrigger>
-              <TabsTrigger value="published">Published</TabsTrigger>
+              <TabsTrigger value="published" className="text-destructive font-medium">Published (De-list)</TabsTrigger>
               <TabsTrigger value="users">Users</TabsTrigger>
               <TabsTrigger value="analytics">Analytics</TabsTrigger>
               <TabsTrigger value="activity">Activity</TabsTrigger>
