@@ -5,22 +5,23 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-smooth focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-sm font-medium ring-offset-background transition-elegant focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
   {
     variants: {
       variant: {
-        default: "bg-primary text-primary-foreground hover:bg-primary/90 shadow-soft hover:shadow-medium",
+        default: "bg-primary text-primary-foreground hover:bg-primary/90 shadow-soft hover:shadow-medium hover:-translate-y-0.5",
         destructive:
-          "bg-destructive text-destructive-foreground hover:bg-destructive/90 shadow-soft",
+          "bg-destructive text-destructive-foreground hover:bg-destructive/90 shadow-soft hover:shadow-medium",
         outline:
-          "border border-input bg-background hover:bg-accent hover:text-accent-foreground shadow-soft",
+          "border-2 border-input bg-background/50 backdrop-blur-sm hover:bg-accent hover:text-accent-foreground hover:border-accent shadow-soft hover:shadow-medium",
         secondary:
-          "bg-secondary text-secondary-foreground hover:bg-secondary/80 shadow-soft",
-        ghost: "hover:bg-accent hover:text-accent-foreground",
+          "bg-secondary text-secondary-foreground hover:bg-secondary/80 shadow-soft hover:shadow-medium",
+        ghost: "hover:bg-accent/50 hover:text-accent-foreground transition-smooth",
         link: "text-primary underline-offset-4 hover:underline",
-        gradient: "bg-gradient-primary text-white hover:opacity-90 shadow-medium hover:shadow-large",
-        hero: "bg-gradient-primary text-white px-8 py-4 text-lg font-semibold rounded-lg shadow-large hover:shadow-glow hover:scale-105 transition-bounce",
-        cta: "bg-accent text-accent-foreground hover:bg-accent/90 shadow-medium hover:shadow-large border border-accent/20",
+        gradient: "bg-gradient-primary text-white hover:opacity-90 shadow-medium hover:shadow-large hover:-translate-y-0.5",
+        hero: "bg-gradient-hero text-white px-8 py-4 text-lg font-semibold rounded-xl shadow-large hover:shadow-glow hover:scale-105 transition-bounce",
+        cta: "bg-accent text-accent-foreground hover:bg-accent/90 shadow-medium hover:shadow-premium border border-accent/20 hover:-translate-y-0.5",
+        premium: "bg-gradient-warm text-foreground hover:shadow-premium shadow-medium border border-border/50 hover:-translate-y-0.5",
       },
       size: {
         default: "h-10 px-4 py-2",

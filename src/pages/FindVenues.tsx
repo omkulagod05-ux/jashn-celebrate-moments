@@ -315,7 +315,7 @@ const FindVenues = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-subtle">
+    <div className="min-h-screen bg-background">
       <SEOHelmet 
         {...defaultSEO.findVenues}
         keywords={`${defaultSEO.findVenues.keywords}, ${searchTerm}, ${filters.city}`}
@@ -325,11 +325,11 @@ const FindVenues = () => {
       
       <div className="container mx-auto px-4 py-8">
         {/* Header */}
-        <div className="text-center mb-8">
-          <h1 className="text-4xl font-bold bg-gradient-primary bg-clip-text text-transparent mb-4">
+        <div className="text-center mb-12 animate-fade-in">
+          <h1 className="text-5xl md:text-6xl font-display font-bold text-gradient-primary mb-4">
             {t('findVenues.title')}
           </h1>
-          <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
+          <p className="text-muted-foreground text-xl max-w-3xl mx-auto">
             {t('findVenues.subtitle')}
           </p>
         </div>
@@ -398,13 +398,13 @@ const FindVenues = () => {
         {filteredVenues.length > 0 ? (
           <div className={`grid gap-6 ${viewMode === 'grid' ? 'grid-cols-1 md:grid-cols-2 lg:grid-cols-3' : 'grid-cols-1'}`}>
             {filteredVenues.map(venue => (
-              <Card key={venue.id} className="overflow-hidden hover-scale">
+              <Card key={venue.id} className="overflow-hidden card-hover group">
                 <div className="relative">
                   {venue.images[0] && (
                     <img 
                       src={venue.images[0]} 
                       alt={venue.title}
-                      className={`w-full object-cover ${viewMode === 'grid' ? 'h-48' : 'h-64 md:h-48'}`}
+                      className={`w-full object-cover transition-elegant group-hover:scale-110 ${viewMode === 'grid' ? 'h-56' : 'h-64 md:h-48'}`}
                       loading="lazy"
                       onError={(e) => {
                         const target = e.target as HTMLImageElement;
@@ -412,36 +412,36 @@ const FindVenues = () => {
                       }}
                     />
                   )}
-                  <div className="absolute top-2 right-2 flex gap-2">
+                  <div className="absolute top-3 right-3 flex gap-2">
                     {venue.verified_by_jashn && (
-                      <Badge className="bg-primary text-primary-foreground">
+                      <Badge className="bg-gradient-primary text-white shadow-medium">
                         <Star className="w-3 h-3 mr-1" />
                         {t('common.verified')}
                       </Badge>
                     )}
-                    <Button variant="secondary" size="sm" className="p-2">
+                    <Button variant="secondary" size="sm" className="p-2 transition-elegant hover:scale-110">
                       <Heart className="w-4 h-4" />
                     </Button>
                   </div>
                 </div>
-                 <CardContent className="p-4">
+                 <CardContent className="p-6">
                    <div className={`${viewMode === 'list' ? 'md:flex md:justify-between' : ''}`}>
                      <div className={`${viewMode === 'list' ? 'md:flex-1' : ''}`}>
-                       <h3 className="font-semibold text-lg mb-2">
+                       <h3 className="font-display font-semibold text-xl mb-3 group-hover:text-primary transition-elegant">
                          <SearchHighlight text={venue.title} searchTerm={searchTerm} />
                        </h3>
-                      <div className="space-y-2 text-sm text-muted-foreground mb-3">
+                      <div className="space-y-2 text-sm text-muted-foreground mb-4">
                          <p className="flex items-center gap-2">
-                           <MapPin className="w-4 h-4" />
+                           <MapPin className="w-4 h-4 text-primary" />
                            <SearchHighlight text={venue.city} searchTerm={searchTerm} />
                          </p>
                         <p className="flex items-center gap-2">
-                          <Users className="w-4 h-4" />
-                          {t('common.capacity')}: {venue.capacity || t('findVenues.contactForDetails')}
+                          <Users className="w-4 h-4 text-primary" />
+                          {t('common.capacity')}: <span className="font-medium">{venue.capacity || t('findVenues.contactForDetails')}</span>
                         </p>
                         <p className="flex items-center gap-2">
-                          <DollarSign className="w-4 h-4" />
-                          {t('findVenues.startingFrom')} ₹{venue.starting_price?.toLocaleString() || t('findVenues.contactForPrice')}
+                          <DollarSign className="w-4 h-4 text-primary" />
+                          {t('findVenues.startingFrom')} <span className="font-display font-bold text-primary">₹{venue.starting_price?.toLocaleString() || t('findVenues.contactForPrice')}</span>
                         </p>
                       </div>
                       {venue.description && viewMode === 'list' && (
@@ -451,10 +451,10 @@ const FindVenues = () => {
                       )}
                     </div>
                      <div className={`flex gap-2 ${viewMode === 'list' ? 'md:flex-col md:justify-center md:ml-4' : ''}`}>
-                        <Button variant="outline" size="sm" className="flex-1" onClick={() => handleViewDetails(venue)}>
+                        <Button variant="outline" size="sm" className="flex-1 transition-elegant hover:-translate-y-0.5" onClick={() => handleViewDetails(venue)}>
                           {t('common.viewDetails')}
                         </Button>
-                        <Button size="sm" className="flex-1" onClick={() => handleSendInquiry(venue)}>
+                        <Button size="sm" className="flex-1 transition-elegant hover:-translate-y-0.5" onClick={() => handleSendInquiry(venue)}>
                           <Phone className="w-4 h-4 mr-1" />
                           {t('common.inquire')}
                         </Button>
@@ -474,27 +474,27 @@ const FindVenues = () => {
                 </h3>
                 <div className="grid gap-6 grid-cols-1 md:grid-cols-2 lg:grid-cols-3 mb-6">
                   {aiRecommendations.map(venue => (
-                    <Card 
-                      key={venue.id} 
-                      className="overflow-hidden hover-scale border-primary/20"
-                      onClick={() => trackRecommendationInteraction(venue.id, 'click')}
-                    >
-                      <div className="relative">
-                        {venue.images[0] && (
-                          <img 
-                            src={venue.images[0]} 
-                            alt={venue.title}
-                            className="w-full h-48 object-cover"
-                            loading="lazy"
-                          />
-                        )}
-                        <Badge className="absolute top-2 left-2 bg-primary">
-                          AI Match: {Math.round(venue.recommendation_score * 100)}%
-                        </Badge>
-                      </div>
-                      <CardContent className="p-4">
-                        <h3 className="font-semibold text-lg mb-2">{venue.title}</h3>
-                        <p className="text-sm text-muted-foreground mb-2">{venue.recommendation_reason}</p>
+                  <Card 
+                    key={venue.id} 
+                    className="overflow-hidden card-hover border-primary/20 bg-gradient-warm"
+                    onClick={() => trackRecommendationInteraction(venue.id, 'click')}
+                  >
+                    <div className="relative">
+                      {venue.images[0] && (
+                        <img 
+                          src={venue.images[0]} 
+                          alt={venue.title}
+                          className="w-full h-56 object-cover"
+                          loading="lazy"
+                        />
+                      )}
+                      <Badge className="absolute top-3 left-3 bg-gradient-primary shadow-medium">
+                        AI Match: {Math.round(venue.recommendation_score * 100)}%
+                      </Badge>
+                    </div>
+                    <CardContent className="p-6">
+                      <h3 className="font-display font-semibold text-xl mb-2">{venue.title}</h3>
+                      <p className="text-sm text-muted-foreground mb-3 italic">{venue.recommendation_reason}</p>
                         <div className="space-y-1 text-sm text-muted-foreground">
                           <p className="flex items-center gap-2">
                             <MapPin className="w-4 h-4" />

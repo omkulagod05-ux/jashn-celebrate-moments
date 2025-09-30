@@ -15,11 +15,11 @@ export const ListingCard = ({ listing, onUpdate }: ListingCardProps) => {
 
   return (
     <>
-      <Card className="hover:shadow-md transition-shadow">
+      <Card className="card-hover overflow-hidden">
         <CardContent className="p-6">
           <div className="flex justify-between items-start mb-4">
             <div>
-              <h3 className="font-semibold mb-2">{listing.title}</h3>
+              <h3 className="font-display font-semibold text-lg mb-2">{listing.title}</h3>
               <div className="flex items-center text-muted-foreground mb-2">
                 <MapPin className="h-4 w-4 mr-1" />
                 <span className="text-sm">{listing.city}</span>
@@ -58,7 +58,7 @@ export const ListingCard = ({ listing, onUpdate }: ListingCardProps) => {
           </div>
 
           <div className="flex gap-2">
-            <Button size="sm" variant="outline" className="flex-1">
+            <Button size="sm" variant="outline" className="flex-1 transition-elegant hover:-translate-y-0.5">
               <Eye className="h-4 w-4 mr-1" />
               View
             </Button>
@@ -66,14 +66,14 @@ export const ListingCard = ({ listing, onUpdate }: ListingCardProps) => {
               <Button 
                 size="sm" 
                 variant="outline" 
-                className="flex-1"
+                className="flex-1 transition-elegant hover:-translate-y-0.5"
                 onClick={() => setShowEditModal(true)}
               >
                 <Edit className="h-4 w-4 mr-1" />
                 Edit
               </Button>
             )}
-            <Button size="sm" variant="outline" className="flex-1">
+            <Button size="sm" variant="outline" className="flex-1 transition-elegant hover:-translate-y-0.5">
               <BarChart3 className="h-4 w-4 mr-1" />
               Analytics
             </Button>

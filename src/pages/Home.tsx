@@ -70,30 +70,33 @@ export default function Home() {
       />
       
       {/* Hero Section */}
-      <section className="relative overflow-hidden bg-gradient-subtle py-24 md:py-32">
-        <div className="container mx-auto px-4">
-          <div className="max-w-4xl mx-auto text-center animate-fade-in">
-            <h1 className="text-4xl md:text-6xl font-bold text-balance mb-6">
+      <section className="relative overflow-hidden bg-gradient-hero py-32 md:py-40">
+        {/* Decorative gradient overlay */}
+        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-background/80"></div>
+        
+        <div className="container mx-auto px-4 relative z-10">
+          <div className="max-w-5xl mx-auto text-center animate-fade-in">
+            <h1 className="text-5xl md:text-7xl lg:text-8xl font-display font-bold text-white text-balance mb-6 leading-tight">
               {t('home.title')}
             </h1>
-            <p className="text-xl md:text-2xl text-muted-foreground mb-8 text-balance">
+            <p className="text-xl md:text-2xl lg:text-3xl text-white/90 mb-12 text-balance font-light">
               {t('home.subtitle')}
             </p>
             
-            <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-12">
-              <Button variant="hero" size="xl" asChild>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-16">
+              <Button variant="premium" size="xl" asChild className="min-w-[200px]">
                 <Link to="/smart-match">
                   <Heart className="h-5 w-5" />
                   {t('nav.smartMatch')}
                 </Link>
               </Button>
-              <Button variant="cta" size="xl" asChild>
+              <Button variant="outline" size="xl" asChild className="min-w-[200px] bg-white/10 border-white/30 text-white hover:bg-white/20 hover:border-white/40">
                 <Link to="/find-venues">
                   <Search className="h-5 w-5" />
                   {t('nav.findVenues')}
                 </Link>
               </Button>
-              <Button variant="gradient" size="xl" asChild>
+              <Button variant="outline" size="xl" asChild className="min-w-[200px] bg-white/10 border-white/30 text-white hover:bg-white/20 hover:border-white/40">
                 <Link to="/list-venue">
                   <MapPin className="h-5 w-5" />
                   {t('nav.listVenue')}
@@ -102,18 +105,18 @@ export default function Home() {
             </div>
             
             {/* Quick Stats */}
-            <div className="flex flex-wrap justify-center gap-8 text-center">
-              <div>
-                <div className="text-3xl font-bold text-primary">1000+</div>
-                <div className="text-muted-foreground">{t('home.featuredVenues')}</div>
+            <div className="flex flex-wrap justify-center gap-12 text-center">
+              <div className="glass-card px-8 py-6 rounded-xl">
+                <div className="text-4xl md:text-5xl font-display font-bold text-white mb-2">1000+</div>
+                <div className="text-white/80 font-light">{t('home.featuredVenues')}</div>
               </div>
-              <div>
-                <div className="text-3xl font-bold text-primary">500+</div>
-                <div className="text-muted-foreground">{t('home.featuredServices')}</div>
+              <div className="glass-card px-8 py-6 rounded-xl">
+                <div className="text-4xl md:text-5xl font-display font-bold text-white mb-2">500+</div>
+                <div className="text-white/80 font-light">{t('home.featuredServices')}</div>
               </div>
-              <div>
-                <div className="text-3xl font-bold text-primary">10,000+</div>
-                <div className="text-muted-foreground">{t('home.happyCelebrations')}</div>
+              <div className="glass-card px-8 py-6 rounded-xl">
+                <div className="text-4xl md:text-5xl font-display font-bold text-white mb-2">10,000+</div>
+                <div className="text-white/80 font-light">{t('home.happyCelebrations')}</div>
               </div>
             </div>
           </div>
@@ -123,24 +126,24 @@ export default function Home() {
       {/* Features Section */}
       <section className="py-24 bg-background">
         <div className="container mx-auto px-4">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">
+          <div className="text-center mb-16 animate-fade-in">
+            <h2 className="text-4xl md:text-5xl font-display font-bold mb-4">
               {t('home.whyChooseUs')} <span className="text-gradient-primary">Jashn</span>?
             </h2>
-            <p className="text-xl text-muted-foreground text-balance">
+            <p className="text-xl text-muted-foreground text-balance max-w-2xl mx-auto">
               Everything you need to plan the perfect celebration
             </p>
           </div>
           
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 animate-slide-up">
             {features.map((feature, index) => (
-              <Card key={index} className="text-center shadow-soft hover:shadow-medium transition-smooth">
+              <Card key={index} className="text-center card-hover group">
                 <CardContent className="p-8">
-                  <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-primary rounded-lg mb-6">
-                    <feature.icon className="h-8 w-8 text-white" />
+                  <div className="inline-flex items-center justify-center w-20 h-20 bg-gradient-primary rounded-2xl mb-6 shadow-medium group-hover:shadow-large transition-elegant">
+                    <feature.icon className="h-10 w-10 text-white" />
                   </div>
-                  <h3 className="text-xl font-semibold mb-3">{feature.title}</h3>
-                  <p className="text-muted-foreground">{feature.description}</p>
+                  <h3 className="text-xl font-display font-semibold mb-3">{feature.title}</h3>
+                  <p className="text-muted-foreground leading-relaxed">{feature.description}</p>
                 </CardContent>
               </Card>
             ))}
@@ -149,37 +152,37 @@ export default function Home() {
       </section>
 
       {/* How It Works Section */}
-      <section className="py-24 bg-secondary/50">
+      <section className="py-24 bg-gradient-warm">
         <div className="container mx-auto px-4">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">{t('home.howItWorksTitle')}</h2>
+          <div className="text-center mb-16 animate-fade-in">
+            <h2 className="text-4xl md:text-5xl font-display font-bold mb-4">{t('home.howItWorksTitle')}</h2>
             <p className="text-xl text-muted-foreground">Simple steps to your perfect celebration</p>
           </div>
           
-          <div className="max-w-4xl mx-auto">
+          <div className="max-w-5xl mx-auto">
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              <div className="text-center">
-                <div className="inline-flex items-center justify-center w-12 h-12 bg-gradient-primary rounded-full text-white text-xl font-bold mb-6">
+              <div className="text-center group">
+                <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-primary rounded-2xl text-white text-2xl font-display font-bold mb-6 shadow-medium group-hover:shadow-large transition-elegant">
                   1
                 </div>
-                <h3 className="text-xl font-semibold mb-3">{t('home.step1Title')}</h3>
-                <p className="text-muted-foreground">{t('home.step1Desc')}</p>
+                <h3 className="text-2xl font-display font-semibold mb-3">{t('home.step1Title')}</h3>
+                <p className="text-muted-foreground leading-relaxed">{t('home.step1Desc')}</p>
               </div>
               
-              <div className="text-center">
-                <div className="inline-flex items-center justify-center w-12 h-12 bg-gradient-primary rounded-full text-white text-xl font-bold mb-6">
+              <div className="text-center group">
+                <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-primary rounded-2xl text-white text-2xl font-display font-bold mb-6 shadow-medium group-hover:shadow-large transition-elegant">
                   2
                 </div>
-                <h3 className="text-xl font-semibold mb-3">{t('home.step2Title')}</h3>
-                <p className="text-muted-foreground">{t('home.step2Desc')}</p>
+                <h3 className="text-2xl font-display font-semibold mb-3">{t('home.step2Title')}</h3>
+                <p className="text-muted-foreground leading-relaxed">{t('home.step2Desc')}</p>
               </div>
               
-              <div className="text-center">
-                <div className="inline-flex items-center justify-center w-12 h-12 bg-gradient-primary rounded-full text-white text-xl font-bold mb-6">
+              <div className="text-center group">
+                <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-primary rounded-2xl text-white text-2xl font-display font-bold mb-6 shadow-medium group-hover:shadow-large transition-elegant">
                   3
                 </div>
-                <h3 className="text-xl font-semibold mb-3">{t('home.step3Title')}</h3>
-                <p className="text-muted-foreground">{t('home.step3Desc')}</p>
+                <h3 className="text-2xl font-display font-semibold mb-3">{t('home.step3Title')}</h3>
+                <p className="text-muted-foreground leading-relaxed">{t('home.step3Desc')}</p>
               </div>
             </div>
           </div>
@@ -189,17 +192,17 @@ export default function Home() {
       {/* Cities Section */}
       <section className="py-24 bg-background">
         <div className="container mx-auto px-4">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">Available Cities</h2>
+          <div className="text-center mb-16 animate-fade-in">
+            <h2 className="text-4xl md:text-5xl font-display font-bold mb-4">Available Cities</h2>
             <p className="text-xl text-muted-foreground">Find venues and services in these cities</p>
           </div>
           
-          <div className="flex flex-wrap justify-center gap-4">
+          <div className="flex flex-wrap justify-center gap-3">
             {cities.map((city) => (
               <Link key={city} to={`/find-venues?city=${encodeURIComponent(city)}`}>
                 <Badge 
                   variant="outline" 
-                  className="text-lg py-2 px-4 hover:bg-primary hover:text-primary-foreground transition-smooth cursor-pointer"
+                  className="text-base py-3 px-6 rounded-full hover:bg-primary hover:text-primary-foreground transition-elegant cursor-pointer shadow-soft hover:shadow-medium font-medium"
                 >
                   {city}
                 </Badge>
@@ -210,25 +213,25 @@ export default function Home() {
       </section>
 
       {/* Testimonials Section */}
-      <section className="py-24 bg-secondary/50">
+      <section className="py-24 bg-gradient-subtle">
         <div className="container mx-auto px-4">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">What Our Users Say</h2>
+          <div className="text-center mb-16 animate-fade-in">
+            <h2 className="text-4xl md:text-5xl font-display font-bold mb-4">What Our Users Say</h2>
             <p className="text-xl text-muted-foreground">Real stories from real celebrations</p>
           </div>
           
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-6xl mx-auto">
             {testimonials.map((testimonial, index) => (
-              <Card key={index} className="shadow-soft hover:shadow-medium transition-smooth">
+              <Card key={index} className="card-hover">
                 <CardContent className="p-8">
-                  <div className="flex items-center gap-1 mb-4">
+                  <div className="flex items-center gap-1 mb-6">
                     {Array.from({ length: testimonial.rating }).map((_, i) => (
-                      <Star key={i} className="h-5 w-5 fill-yellow-400 text-yellow-400" />
+                      <Star key={i} className="h-5 w-5 fill-amber-400 text-amber-400" />
                     ))}
                   </div>
-                  <p className="text-muted-foreground mb-6">"{testimonial.content}"</p>
+                  <p className="text-muted-foreground mb-6 leading-relaxed italic">"{testimonial.content}"</p>
                   <div>
-                    <div className="font-semibold">{testimonial.name}</div>
+                    <div className="font-display font-semibold text-lg">{testimonial.name}</div>
                     <div className="text-sm text-muted-foreground">{testimonial.role}</div>
                   </div>
                 </CardContent>
@@ -239,20 +242,21 @@ export default function Home() {
       </section>
 
       {/* CTA Section */}
-      <section className="py-24 bg-gradient-primary text-white">
-        <div className="container mx-auto px-4 text-center">
-          <h2 className="text-3xl md:text-4xl font-bold mb-6">Ready to Start Planning?</h2>
-          <p className="text-xl opacity-90 mb-8 text-balance">
+      <section className="py-32 bg-gradient-hero text-white relative overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
+        <div className="container mx-auto px-4 text-center relative z-10">
+          <h2 className="text-4xl md:text-6xl font-display font-bold mb-6">Ready to Start Planning?</h2>
+          <p className="text-xl md:text-2xl opacity-90 mb-12 text-balance max-w-3xl mx-auto font-light">
             Join thousands of happy customers who found their perfect celebration setup
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button variant="secondary" size="xl" asChild>
+            <Button variant="premium" size="xl" asChild className="min-w-[220px]">
               <Link to="/smart-match">
                 <Heart className="h-5 w-5" />
                 Get Smart Match
               </Link>
             </Button>
-            <Button variant="outline" size="xl" className="bg-white/10 border-white/20 text-white hover:bg-white/20" asChild>
+            <Button variant="outline" size="xl" className="min-w-[220px] bg-white/10 border-white/30 text-white hover:bg-white/20 hover:border-white/40" asChild>
               <Link to="/find-venues">
                 <Search className="h-5 w-5" />
                 Browse Venues
