@@ -475,46 +475,11 @@ const Dashboard = () => {
               ) : (
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   {listings.map((listing) => (
-                    <Card key={listing.id}>
-                      <CardContent className="p-6">
-                        <div className="flex justify-between items-start mb-4">
-                          <div>
-                            <h3 className="font-semibold">{listing.title}</h3>
-                            <p className="text-sm text-muted-foreground">{listing.city}</p>
-                          </div>
-                          <Badge 
-                            variant={
-                              listing.status === 'published' ? 'default' :
-                              listing.status === 'pending' ? 'secondary' : 'destructive'
-                            }
-                          >
-                            {listing.status}
-                          </Badge>
-                        </div>
-                        
-                        <div className="grid grid-cols-2 gap-4 text-sm mb-4">
-                          <div>
-                            <p className="text-muted-foreground">Type</p>
-                            <p className="capitalize">{listing.type}</p>
-                          </div>
-                          <div>
-                            <p className="text-muted-foreground">Price</p>
-                            <p>₹{listing.starting_price?.toLocaleString()}</p>
-                          </div>
-                        </div>
-
-                        <div className="flex items-center gap-4 text-sm text-muted-foreground">
-                          <div className="flex items-center gap-1">
-                            <Eye className="h-4 w-4" />
-                            <span>{listing.analytics?.views || 0} views</span>
-                          </div>
-                          <div className="flex items-center gap-1">
-                            <Phone className="h-4 w-4" />
-                            <span>{listing.analytics?.calls || 0} calls</span>
-                          </div>
-                        </div>
-                      </CardContent>
-                    </Card>
+                    <ListingCard 
+                      key={listing.id} 
+                      listing={listing}
+                      onUpdate={fetchDashboardData}
+                    />
                   ))}
                 </div>
               )}

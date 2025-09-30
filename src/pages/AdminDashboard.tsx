@@ -127,13 +127,13 @@ export default function AdminDashboard() {
           {/* Main Dashboard Tabs */}
           <Tabs defaultValue="listings" className="space-y-4">
             <TabsList className="grid w-full grid-cols-8">
-              <TabsTrigger value="listings">Listings</TabsTrigger>
+              <TabsTrigger value="listings">Pending</TabsTrigger>
+              <TabsTrigger value="published">Published</TabsTrigger>
               <TabsTrigger value="users">Users</TabsTrigger>
               <TabsTrigger value="analytics">Analytics</TabsTrigger>
               <TabsTrigger value="activity">Activity</TabsTrigger>
               <TabsTrigger value="security">Security</TabsTrigger>
               <TabsTrigger value="performance">Performance</TabsTrigger>
-              <TabsTrigger value="errors">Errors</TabsTrigger>
               <TabsTrigger value="health">Health</TabsTrigger>
             </TabsList>
 
