@@ -71,37 +71,51 @@ export default function Home() {
       
       {/* Hero Section */}
       <section className="relative overflow-hidden bg-gradient-hero py-32 md:py-40">
-        {/* Decorative gradient overlay */}
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-background/80"></div>
+        {/* Warm overlay for text readability */}
+        <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-black/30 to-background"></div>
         
         <div className="container mx-auto px-4 relative z-10">
           <div className="max-w-5xl mx-auto text-center animate-fade-in">
             <h1 className="text-5xl md:text-7xl lg:text-8xl font-display font-bold text-white text-balance mb-6 leading-tight">
-              {t('home.title')}
+              Celebrate Without Stress — <span className="text-accent">Discover Venues</span> You'll Love
             </h1>
             <p className="text-xl md:text-2xl lg:text-3xl text-white/90 mb-12 text-balance font-light">
-              {t('home.subtitle')}
+              Find your perfect <em className="font-serif">jagah</em> for magical moments ✨
             </p>
             
-            <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-16">
-              <Button variant="premium" size="xl" asChild className="min-w-[200px]">
-                <Link to="/smart-match">
-                  <Heart className="h-5 w-5" />
-                  {t('nav.smartMatch')}
-                </Link>
-              </Button>
-              <Button variant="outline" size="xl" asChild className="min-w-[200px] bg-white/10 border-white/30 text-white hover:bg-white/20 hover:border-white/40">
-                <Link to="/find-venues">
-                  <Search className="h-5 w-5" />
-                  {t('nav.findVenues')}
-                </Link>
-              </Button>
-              <Button variant="outline" size="xl" asChild className="min-w-[200px] bg-white/10 border-white/30 text-white hover:bg-white/20 hover:border-white/40">
-                <Link to="/list-venue">
-                  <MapPin className="h-5 w-5" />
-                  {t('nav.listVenue')}
-                </Link>
-              </Button>
+            {/* Search Card - Glassmorphic */}
+            <div className="max-w-2xl mx-auto mb-16">
+              <Card className="glass-card border-white/20 shadow-large">
+                <CardContent className="p-8">
+                  <h2 className="text-2xl font-display font-semibold text-foreground mb-6 text-center">
+                    ✨ Start Your Perfect Celebration ✨
+                  </h2>
+                  <div className="space-y-4">
+                    <div className="flex gap-3">
+                      <Button variant="gradient" size="lg" asChild className="flex-1">
+                        <Link to="/find-venues">
+                          <Search className="h-5 w-5" />
+                          Find Perfect Venues
+                        </Link>
+                      </Button>
+                    </div>
+                    <div className="flex gap-3">
+                      <Button variant="outline" size="lg" asChild className="flex-1">
+                        <Link to="/smart-match">
+                          <Heart className="h-5 w-5" />
+                          Smart Match
+                        </Link>
+                      </Button>
+                      <Button variant="outline" size="lg" asChild className="flex-1">
+                        <Link to="/list-venue">
+                          <MapPin className="h-5 w-5" />
+                          List Venue
+                        </Link>
+                      </Button>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
             </div>
             
             {/* Quick Stats */}

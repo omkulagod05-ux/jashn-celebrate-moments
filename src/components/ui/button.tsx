@@ -18,10 +18,10 @@ const buttonVariants = cva(
           "bg-secondary text-secondary-foreground hover:bg-secondary/80 shadow-soft hover:shadow-medium",
         ghost: "hover:bg-accent/50 hover:text-accent-foreground transition-smooth",
         link: "text-primary underline-offset-4 hover:underline",
-        gradient: "bg-gradient-primary text-white hover:opacity-90 shadow-medium hover:shadow-large hover:-translate-y-0.5",
+        gradient: "bg-gradient-primary text-white hover:opacity-90 shadow-large hover:shadow-glow hover:-translate-y-0.5",
         hero: "bg-gradient-hero text-white px-8 py-4 text-lg font-semibold rounded-xl shadow-large hover:shadow-glow hover:scale-105 transition-bounce",
-        cta: "bg-accent text-accent-foreground hover:bg-accent/90 shadow-medium hover:shadow-premium border border-accent/20 hover:-translate-y-0.5",
-        premium: "bg-gradient-warm text-foreground hover:shadow-premium shadow-medium border border-border/50 hover:-translate-y-0.5",
+        cta: "bg-accent text-white hover:bg-accent/90 shadow-medium hover:shadow-premium hover:-translate-y-0.5",
+        premium: "bg-secondary text-secondary-foreground hover:bg-secondary/80 hover:shadow-medium shadow-soft border border-border/50 hover:-translate-y-0.5",
       },
       size: {
         default: "h-10 px-4 py-2",

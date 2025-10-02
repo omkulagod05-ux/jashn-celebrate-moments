@@ -8,23 +8,23 @@ All colors MUST be HSL.
 
 @layer base {
   :root {
-    /* Premium Jashn Brand Colors */
-    --jashn-maroon: 343 69% 35%;           /* Deep maroon from logo */
-    --jashn-maroon-dark: 343 69% 25%;      /* Darker maroon */
-    --jashn-orange: 24 95% 53%;            /* Warm orange */
-    --jashn-orange-light: 24 95% 65%;      /* Light orange */
-    --jashn-cream: 40 40% 97%;             /* Softer cream */
+    /* Premium Jashn Brand Colors - Matching letsjashn.com */
+    --jashn-maroon: 343 62% 32%;           /* Deep maroon #6B1F3F */
+    --jashn-maroon-dark: 343 62% 22%;      /* Darker maroon */
+    --jashn-orange: 15 100% 60%;           /* Warm coral-orange #FF6B35 */
+    --jashn-orange-light: 28 98% 55%;      /* Light orange #F7931E */
+    --jashn-cream: 40 40% 96%;             /* Off-white cream #F5F5F0 */
     --jashn-gold: 45 93% 47%;              /* Rich gold */
-    --jashn-rose: 350 100% 88%;            /* Soft rose */
+    --jashn-brown: 25 15% 52%;             /* Warm gray-brown #8B7D77 */
     --jashn-champagne: 43 51% 91%;         /* Elegant champagne */
     --jashn-burgundy: 343 75% 30%;         /* Deep burgundy */
     
     /* Premium Gradient definitions */
     --gradient-primary: linear-gradient(135deg, hsl(var(--jashn-maroon)) 0%, hsl(var(--jashn-orange)) 100%);
-    --gradient-secondary: linear-gradient(135deg, hsl(var(--jashn-orange)) 0%, hsl(var(--jashn-gold)) 100%);
+    --gradient-secondary: linear-gradient(135deg, hsl(var(--jashn-orange)) 0%, hsl(var(--jashn-orange-light)) 100%);
     --gradient-subtle: linear-gradient(180deg, hsl(var(--jashn-cream)) 0%, hsl(var(--background)) 100%);
-    --gradient-warm: linear-gradient(135deg, hsl(var(--jashn-rose)) 0%, hsl(var(--jashn-champagne)) 100%);
-    --gradient-hero: linear-gradient(135deg, hsl(var(--jashn-burgundy)) 0%, hsl(var(--jashn-maroon)) 50%, hsl(var(--jashn-orange)) 100%);
+    --gradient-warm: linear-gradient(135deg, hsl(var(--jashn-cream)) 0%, hsl(var(--background)) 100%);
+    --gradient-hero: linear-gradient(135deg, hsl(var(--jashn-maroon)) 0%, hsl(var(--jashn-maroon-dark)) 100%);
     
     /* Glassmorphism effects */
     --glass-bg: hsla(0, 0%, 100%, 0.7);
@@ -32,25 +32,25 @@ All colors MUST be HSL.
     --glass-shadow: 0 8px 32px 0 rgba(139, 38, 53, 0.1);
     
     /* Semantic tokens */
-    --background: 40 40% 99%;
-    --foreground: 343 69% 15%;
+    --background: 40 40% 98%;
+    --foreground: 343 62% 20%;
     
-    --card: 0 0% 100%;
-    --card-foreground: 343 69% 15%;
+    --card: 40 40% 99%;
+    --card-foreground: 343 62% 20%;
     
     --popover: 0 0% 100%;
-    --popover-foreground: 343 69% 15%;
+    --popover-foreground: 343 62% 20%;
     
-    --primary: 343 69% 35%;                /* Jashn maroon */
+    --primary: 343 62% 32%;                /* Jashn maroon #6B1F3F */
     --primary-foreground: 0 0% 100%;
     
-    --secondary: 45 100% 97%;              /* Jashn cream */
-    --secondary-foreground: 343 69% 35%;
+    --secondary: 40 40% 96%;               /* Jashn cream #F5F5F0 */
+    --secondary-foreground: 343 62% 32%;
     
     --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
+    --muted-foreground: 25 15% 52%;        /* Warm gray-brown */
     
-    --accent: 24 95% 53%;                  /* Jashn orange */
+    --accent: 15 100% 60%;                 /* Jashn orange #FF6B35 */
     --accent-foreground: 0 0% 100%;
     
     --destructive: 0 84.2% 60.2%;

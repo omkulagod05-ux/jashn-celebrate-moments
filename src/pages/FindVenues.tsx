@@ -326,11 +326,11 @@ const FindVenues = () => {
       <div className="container mx-auto px-4 py-8">
         {/* Header */}
         <div className="text-center mb-12 animate-fade-in">
-          <h1 className="text-5xl md:text-6xl font-display font-bold text-gradient-primary mb-4">
-            {t('findVenues.title')}
+          <h1 className="text-5xl md:text-6xl font-display font-bold mb-4">
+            Find Your Perfect <span className="text-accent">Venue</span>
           </h1>
           <p className="text-muted-foreground text-xl max-w-3xl mx-auto">
-            {t('findVenues.subtitle')}
+            Discover amazing venues for your special celebration ✨
           </p>
         </div>
 
@@ -414,13 +414,13 @@ const FindVenues = () => {
                   )}
                   <div className="absolute top-3 right-3 flex gap-2">
                     {venue.verified_by_jashn && (
-                      <Badge className="bg-gradient-primary text-white shadow-medium">
-                        <Star className="w-3 h-3 mr-1" />
+                      <Badge className="bg-accent text-white shadow-medium border-0">
+                        <Star className="w-3 h-3 mr-1 fill-current" />
                         {t('common.verified')}
                       </Badge>
                     )}
-                    <Button variant="secondary" size="sm" className="p-2 transition-elegant hover:scale-110">
-                      <Heart className="w-4 h-4" />
+                    <Button variant="secondary" size="sm" className="p-2 bg-white/90 backdrop-blur-sm transition-elegant hover:scale-110 hover:bg-white">
+                      <Heart className="w-4 h-4 text-primary" />
                     </Button>
                   </div>
                 </div>
@@ -439,10 +439,10 @@ const FindVenues = () => {
                           <Users className="w-4 h-4 text-primary" />
                           {t('common.capacity')}: <span className="font-medium">{venue.capacity || t('findVenues.contactForDetails')}</span>
                         </p>
-                        <p className="flex items-center gap-2">
-                          <DollarSign className="w-4 h-4 text-primary" />
-                          {t('findVenues.startingFrom')} <span className="font-display font-bold text-primary">₹{venue.starting_price?.toLocaleString() || t('findVenues.contactForPrice')}</span>
-                        </p>
+                         <p className="flex items-center gap-2">
+                           <DollarSign className="w-4 h-4 text-accent" />
+                           {t('findVenues.startingFrom')} <span className="font-display font-bold text-accent text-lg">₹{venue.starting_price?.toLocaleString() || t('findVenues.contactForPrice')}</span>
+                         </p>
                       </div>
                       {venue.description && viewMode === 'list' && (
                         <p className="text-sm text-muted-foreground mb-3 line-clamp-2">
@@ -450,11 +450,11 @@ const FindVenues = () => {
                         </p>
                       )}
                     </div>
-                     <div className={`flex gap-2 ${viewMode === 'list' ? 'md:flex-col md:justify-center md:ml-4' : ''}`}>
-                        <Button variant="outline" size="sm" className="flex-1 transition-elegant hover:-translate-y-0.5" onClick={() => handleViewDetails(venue)}>
+                      <div className={`flex gap-2 ${viewMode === 'list' ? 'md:flex-col md:justify-center md:ml-4' : ''}`}>
+                        <Button variant="outline" size="sm" className="flex-1 transition-elegant hover:-translate-y-0.5 hover:border-primary" onClick={() => handleViewDetails(venue)}>
                           {t('common.viewDetails')}
                         </Button>
-                        <Button size="sm" className="flex-1 transition-elegant hover:-translate-y-0.5" onClick={() => handleSendInquiry(venue)}>
+                        <Button variant="gradient" size="sm" className="flex-1 transition-elegant hover:-translate-y-0.5" onClick={() => handleSendInquiry(venue)}>
                           <Phone className="w-4 h-4 mr-1" />
                           {t('common.inquire')}
                         </Button>
