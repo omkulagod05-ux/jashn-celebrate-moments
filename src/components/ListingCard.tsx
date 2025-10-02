@@ -15,50 +15,50 @@ export const ListingCard = ({ listing, onUpdate }: ListingCardProps) => {
 
   return (
     <>
-      <Card className="card-hover overflow-hidden">
-        <CardContent className="p-6">
+      <Card className="overflow-hidden transition-elegant hover:-translate-y-1 hover:shadow-warm bg-cream/30">
+        <CardContent className="p-6 bg-cream/50">
           <div className="flex justify-between items-start mb-4">
             <div>
-              <h3 className="font-display font-semibold text-lg mb-2">{listing.title}</h3>
-              <div className="flex items-center text-muted-foreground mb-2">
+              <h3 className="font-display font-semibold text-lg mb-2 text-warm-maroon">{listing.title}</h3>
+              <div className="flex items-center text-warm-gray mb-2">
                 <MapPin className="h-4 w-4 mr-1" />
                 <span className="text-sm">{listing.city}</span>
               </div>
             </div>
             <Badge 
-              variant={
-                listing.status === 'published' ? 'default' :
-                listing.status === 'pending' ? 'secondary' : 'destructive'
+              className={
+                listing.status === 'published' ? 'bg-gradient-warm text-white' :
+                listing.status === 'pending' ? 'bg-warm-orange/20 text-warm-orange' : 'bg-red-500/20 text-red-600'
               }
             >
-              {listing.status === 'published' ? 'Published' :
-               listing.status === 'pending' ? 'Under Review' : 'Rejected'}
+              {listing.status === 'published' ? '✨ Published' :
+               listing.status === 'pending' ? '⏳ Under Review' : '❌ Rejected'}
             </Badge>
           </div>
 
-          <div className="space-y-2 text-sm text-muted-foreground mb-4">
+          <div className="space-y-2 text-sm text-warm-gray mb-4">
             <div className="flex items-center justify-between">
               <span>Type:</span>
-              <span className="capitalize">{listing.type}</span>
+              <span className="capitalize font-medium text-warm-maroon">{listing.type}</span>
             </div>
             {listing.capacity && (
               <div className="flex items-center justify-between">
                 <span>Capacity:</span>
-                <span>{listing.capacity} guests</span>
+                <span className="font-medium text-warm-maroon">{listing.capacity} guests</span>
               </div>
             )}
             <div className="flex items-center justify-between">
               <span>Starting Price:</span>
-              <span>₹{listing.starting_price?.toLocaleString()}</span>
+              <span className="font-semibold text-warm-orange">₹{listing.starting_price?.toLocaleString()}</span>
             </div>
             <div className="flex items-center justify-between">
               <span>Views:</span>
-              <span>{listing.analytics?.views || 0}</span>
+              <span className="font-medium text-warm-maroon">{listing.analytics?.views || 0}</span>
             </div>
           </div>
 
           <div className="flex gap-2">
-            <Button size="sm" variant="outline" className="flex-1 transition-elegant hover:-translate-y-0.5">
+            <Button size="sm" variant="outline" className="flex-1 transition-elegant hover:-translate-y-0.5 border-warm-maroon/20 text-warm-maroon hover:bg-warm-maroon/5">
               <Eye className="h-4 w-4 mr-1" />
               View
             </Button>
@@ -66,14 +66,14 @@ export const ListingCard = ({ listing, onUpdate }: ListingCardProps) => {
               <Button 
                 size="sm" 
                 variant="outline" 
-                className="flex-1 transition-elegant hover:-translate-y-0.5"
+                className="flex-1 transition-elegant hover:-translate-y-0.5 border-warm-orange/30 text-warm-orange hover:bg-warm-orange/10"
                 onClick={() => setShowEditModal(true)}
               >
                 <Edit className="h-4 w-4 mr-1" />
                 Edit
               </Button>
             )}
-            <Button size="sm" variant="outline" className="flex-1 transition-elegant hover:-translate-y-0.5">
+            <Button size="sm" variant="gradient" className="flex-1 transition-elegant hover:-translate-y-0.5">
               <BarChart3 className="h-4 w-4 mr-1" />
               Analytics
             </Button>

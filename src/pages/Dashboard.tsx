@@ -198,26 +198,26 @@ const Dashboard = () => {
   const newInquiries = inquiries.filter(i => !i.owner_seen).length;
 
   return (
-    <div className="min-h-screen bg-background py-8">
+    <div className="min-h-screen bg-gradient-subtle py-8">
       <div className="container mx-auto px-4">
         {/* Header */}
         <div className="flex justify-between items-start mb-8">
           <div>
-            <h1 className="text-3xl font-bold">
-              {t('dashboard.welcomeBack', { name: profile?.name || t('dashboard.user') })}
+            <h1 className="font-display text-4xl font-bold text-warm-maroon">
+              {t('dashboard.welcomeBack', { name: profile?.name || t('dashboard.user') })} ✨
             </h1>
-            <p className="text-muted-foreground mt-1">
+            <p className="text-warm-gray mt-1 text-lg">
               {isCustomer ? t('dashboard.customerDescription') : t('dashboard.ownerDescription')}
             </p>
           </div>
           
           {!isCustomer && (
             <div className="flex gap-2">
-              <Button onClick={() => navigate('/list-venue')}>
+              <Button variant="gradient" onClick={() => navigate('/list-venue')}>
                 <Plus className="h-4 w-4 mr-2" />
                 List Venue
               </Button>
-              <Button variant="outline" onClick={() => navigate('/list-service')}>
+              <Button variant="outline" className="border-warm-maroon/20 text-warm-maroon hover:bg-warm-maroon/5" onClick={() => navigate('/list-service')}>
                 <Plus className="h-4 w-4 mr-2" />
                 List Service
               </Button>
@@ -229,37 +229,37 @@ const Dashboard = () => {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
           {isCustomer ? (
             <>
-              <Card>
+              <Card className="bg-cream/30">
                 <CardContent className="p-6">
                   <div className="flex items-center">
-                    <Phone className="h-8 w-8 text-primary" />
+                    <Phone className="h-8 w-8 text-warm-orange" />
                     <div className="ml-4">
-                      <p className="text-sm font-medium text-muted-foreground">Total Inquiries</p>
-                      <p className="text-2xl font-bold">{inquiries.length}</p>
+                      <p className="text-sm font-medium text-warm-gray">Total Inquiries</p>
+                      <p className="text-2xl font-bold text-warm-maroon">{inquiries.length}</p>
                     </div>
                   </div>
                 </CardContent>
               </Card>
 
-              <Card>
+              <Card className="bg-cream/30">
                 <CardContent className="p-6">
                   <div className="flex items-center">
-                    <Heart className="h-8 w-8 text-primary" />
+                    <Heart className="h-8 w-8 text-warm-orange" />
                     <div className="ml-4">
-                      <p className="text-sm font-medium text-muted-foreground">Saved Items</p>
-                      <p className="text-2xl font-bold">{wishlist.length}</p>
+                      <p className="text-sm font-medium text-warm-gray">Saved Items</p>
+                      <p className="text-2xl font-bold text-warm-maroon">{wishlist.length}</p>
                     </div>
                   </div>
                 </CardContent>
               </Card>
 
-              <Card>
+              <Card className="bg-cream/30">
                 <CardContent className="p-6">
                   <div className="flex items-center">
-                    <Clock className="h-8 w-8 text-primary" />
+                    <Clock className="h-8 w-8 text-warm-orange" />
                     <div className="ml-4">
-                      <p className="text-sm font-medium text-muted-foreground">Pending Responses</p>
-                      <p className="text-2xl font-bold">
+                      <p className="text-sm font-medium text-warm-gray">Pending Responses</p>
+                      <p className="text-2xl font-bold text-warm-maroon">
                         {inquiries.filter(i => i.status === 'new').length}
                       </p>
                     </div>
@@ -269,49 +269,49 @@ const Dashboard = () => {
             </>
           ) : (
             <>
-              <Card>
+              <Card className="bg-cream/30">
                 <CardContent className="p-6">
                   <div className="flex items-center">
-                    <MapPin className="h-8 w-8 text-primary" />
+                    <MapPin className="h-8 w-8 text-warm-orange" />
                     <div className="ml-4">
-                      <p className="text-sm font-medium text-muted-foreground">Total Listings</p>
-                      <p className="text-2xl font-bold">{listings.length}</p>
+                      <p className="text-sm font-medium text-warm-gray">Total Listings</p>
+                      <p className="text-2xl font-bold text-warm-maroon">{listings.length}</p>
                     </div>
                   </div>
                 </CardContent>
               </Card>
 
-              <Card>
+              <Card className="bg-cream/30">
                 <CardContent className="p-6">
                   <div className="flex items-center">
-                    <Phone className="h-8 w-8 text-primary" />
+                    <Phone className="h-8 w-8 text-warm-orange" />
                     <div className="ml-4">
-                      <p className="text-sm font-medium text-muted-foreground">New Inquiries</p>
-                      <p className="text-2xl font-bold">{newInquiries}</p>
+                      <p className="text-sm font-medium text-warm-gray">New Inquiries</p>
+                      <p className="text-2xl font-bold text-warm-maroon">{newInquiries}</p>
                     </div>
                   </div>
                 </CardContent>
               </Card>
 
-              <Card>
+              <Card className="bg-cream/30">
                 <CardContent className="p-6">
                   <div className="flex items-center">
-                    <Clock className="h-8 w-8 text-primary" />
+                    <Clock className="h-8 w-8 text-warm-orange" />
                     <div className="ml-4">
-                      <p className="text-sm font-medium text-muted-foreground">Pending Approval</p>
-                      <p className="text-2xl font-bold">{pendingListings}</p>
+                      <p className="text-sm font-medium text-warm-gray">Pending Approval</p>
+                      <p className="text-2xl font-bold text-warm-maroon">{pendingListings}</p>
                     </div>
                   </div>
                 </CardContent>
               </Card>
 
-              <Card>
+              <Card className="bg-cream/30">
                 <CardContent className="p-6">
                   <div className="flex items-center">
-                    <Eye className="h-8 w-8 text-primary" />
+                    <Eye className="h-8 w-8 text-warm-orange" />
                     <div className="ml-4">
-                      <p className="text-sm font-medium text-muted-foreground">Total Views</p>
-                      <p className="text-2xl font-bold">
+                      <p className="text-sm font-medium text-warm-gray">Total Views</p>
+                      <p className="text-2xl font-bold text-warm-maroon">
                         {listings.reduce((acc, l) => acc + (l.analytics?.views || 0), 0)}
                       </p>
                     </div>

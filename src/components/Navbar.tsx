@@ -55,7 +55,7 @@ export default function Navbar() {
     <>
       <Link 
         to="/smart-match" 
-        className="flex items-center gap-2 text-foreground hover:text-primary transition-smooth"
+        className="flex items-center gap-2 text-warm-maroon hover:text-warm-orange transition-smooth font-medium"
         onClick={onLinkClick}
       >
         <Heart className="h-4 w-4" />
@@ -64,7 +64,7 @@ export default function Navbar() {
       
       <Link 
         to="/find-venues" 
-        className="flex items-center gap-2 text-foreground hover:text-primary transition-smooth"
+        className="flex items-center gap-2 text-warm-maroon hover:text-warm-orange transition-smooth font-medium"
         onClick={onLinkClick}
       >
         <MapPin className="h-4 w-4" />
@@ -72,13 +72,13 @@ export default function Navbar() {
       </Link>
       
       <DropdownMenu>
-        <DropdownMenuTrigger className="flex items-center gap-2 text-foreground hover:text-primary transition-smooth">
+        <DropdownMenuTrigger className="flex items-center gap-2 text-warm-maroon hover:text-warm-orange transition-smooth font-medium">
           <Users className="h-4 w-4" />
           {t('nav.serviceProviders')}
         </DropdownMenuTrigger>
-        <DropdownMenuContent align="start" className="w-48">
+        <DropdownMenuContent align="start" className="w-48 bg-cream/95 backdrop-blur-lg border-warm-orange/20">
           {serviceCategories.map((category) => (
-            <DropdownMenuItem key={category} asChild>
+            <DropdownMenuItem key={category} asChild className="text-warm-maroon hover:text-warm-orange hover:bg-warm-orange/10">
               <Link to={`/service-providers?category=${encodeURIComponent(category)}`}>
                 {category}
               </Link>
@@ -89,19 +89,19 @@ export default function Navbar() {
       
       <Link 
         to="/how-it-works" 
-        className="text-foreground hover:text-primary transition-smooth"
+        className="text-warm-maroon hover:text-warm-orange transition-smooth font-medium"
         onClick={onLinkClick}
       >
         {t('nav.howItWorks')}
       </Link>
       
       <DropdownMenu>
-        <DropdownMenuTrigger className="text-foreground hover:text-primary transition-smooth">
+        <DropdownMenuTrigger className="text-warm-maroon hover:text-warm-orange transition-smooth font-medium">
           {t('nav.cities')}
         </DropdownMenuTrigger>
-        <DropdownMenuContent align="start" className="w-40">
+        <DropdownMenuContent align="start" className="w-40 bg-cream/95 backdrop-blur-lg border-warm-orange/20">
           {cities.map((city) => (
-            <DropdownMenuItem key={city} asChild>
+            <DropdownMenuItem key={city} asChild className="text-warm-maroon hover:text-warm-orange hover:bg-warm-orange/10">
               <Link to={`/find-venues?city=${encodeURIComponent(city)}`}>
                 {city}
               </Link>
@@ -112,7 +112,7 @@ export default function Navbar() {
       
       <Link 
         to="/contact-us" 
-        className="text-foreground hover:text-primary transition-smooth"
+        className="text-warm-maroon hover:text-warm-orange transition-smooth font-medium"
         onClick={onLinkClick}
       >
         {t('nav.contactUs')}
@@ -121,11 +121,11 @@ export default function Navbar() {
   );
 
   return (
-    <nav className="sticky top-0 z-50 w-full border-b border-border/50 glass-nav shadow-soft">
+    <nav className="sticky top-0 z-50 w-full border-b border-warm-orange/10 glass-nav shadow-soft backdrop-blur-lg bg-cream/80">
       <div className="container mx-auto px-4">
         <div className="flex h-18 items-center justify-between">
           {/* Logo */}
-          <Link to="/" className="flex items-center space-x-2 transition-elegant hover:opacity-80">
+          <Link to="/" className="flex items-center space-x-2 transition-elegant hover:opacity-80 hover:scale-105">
             <img src={jashnLogo} alt="Jashn" className="h-12 w-auto" />
           </Link>
 

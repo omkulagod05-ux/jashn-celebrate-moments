@@ -242,12 +242,12 @@ const ServiceProviders = () => {
       
       <div className="container mx-auto px-4 py-8">
         {/* Header */}
-        <div className="text-center mb-8">
-          <h1 className="text-4xl font-bold bg-gradient-primary bg-clip-text text-transparent mb-4">
-            {t('serviceProviders.title')}
+        <div className="text-center mb-12">
+          <h1 className="font-display text-5xl md:text-6xl font-bold mb-4">
+            Find Your Perfect <span className="text-gradient-warm">Service Providers</span> ✨
           </h1>
-          <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-            {t('serviceProviders.subtitle')}
+          <p className="text-warm-gray text-lg md:text-xl max-w-2xl mx-auto">
+            Connect with trusted professionals who make your celebrations truly magical
           </p>
         </div>
 
@@ -260,11 +260,11 @@ const ServiceProviders = () => {
               return (
                 <Card 
                   key={category.id} 
-                  className={`cursor-pointer hover-scale text-center p-4 ${filters.category === category.id ? 'ring-2 ring-primary' : ''}`}
+                  className={`cursor-pointer transition-elegant hover:-translate-y-1 text-center p-4 bg-cream/50 ${filters.category === category.id ? 'ring-2 ring-warm-orange shadow-warm' : ''}`}
                   onClick={() => handleFilterChange('category', filters.category === category.id ? '' : category.id)}
                 >
-                  <IconComponent className="w-8 h-8 mx-auto mb-2 text-primary" />
-                  <p className="text-xs font-medium">{category.label}</p>
+                  <IconComponent className="w-8 h-8 mx-auto mb-2 text-warm-orange" />
+                  <p className="text-xs font-medium text-warm-maroon">{category.label}</p>
                 </Card>
               );
             })}
@@ -324,7 +324,7 @@ const ServiceProviders = () => {
             {filteredProviders.map(provider => {
               const CategoryIcon = getCategoryIcon(provider.category);
               return (
-                <Card key={provider.id} className="overflow-hidden hover-scale">
+                <Card key={provider.id} className="overflow-hidden transition-elegant hover:-translate-y-1 hover:shadow-warm bg-cream/30">
                   <div className="relative">
                     {provider.images[0] && (
                       <img 
@@ -335,49 +335,49 @@ const ServiceProviders = () => {
                     )}
                     <div className="absolute top-2 right-2 flex gap-2">
                       {provider.verified_by_jashn && (
-                        <Badge className="bg-primary text-primary-foreground">
-                          <Star className="w-3 h-3 mr-1" />
+                        <Badge className="bg-gradient-warm text-white shadow-warm">
+                          <Star className="w-3 h-3 mr-1 fill-current" />
                           Verified
                         </Badge>
                       )}
-                      <Button variant="secondary" size="sm" className="p-2">
-                        <Heart className="w-4 h-4" />
+                      <Button variant="secondary" size="sm" className="p-2 bg-white/90 hover:bg-white">
+                        <Heart className="w-4 h-4 text-warm-orange" />
                       </Button>
                     </div>
                     {provider.category && (
                       <div className="absolute bottom-2 left-2">
-                        <Badge variant="secondary" className="bg-white/90 text-gray-800">
+                        <Badge className="bg-cream/95 text-warm-maroon border-warm-orange/20">
                           <CategoryIcon className="w-3 h-3 mr-1" />
                           {serviceCategories.find(cat => cat.id === provider.category)?.label || provider.category}
                         </Badge>
                       </div>
                     )}
                   </div>
-                  <CardContent className="p-4">
+                  <CardContent className="p-6 bg-cream/50">
                     <div className={`${viewMode === 'list' ? 'md:flex md:justify-between' : ''}`}>
                       <div className={`${viewMode === 'list' ? 'md:flex-1' : ''}`}>
-                        <h3 className="font-semibold text-lg mb-2">{provider.title}</h3>
-                        <div className="space-y-2 text-sm text-muted-foreground mb-3">
+                        <h3 className="font-display font-semibold text-lg mb-2 text-warm-maroon">{provider.title}</h3>
+                        <div className="space-y-2 text-sm text-warm-gray mb-3">
                           <p className="flex items-center gap-2">
                             <MapPin className="w-4 h-4" />
                             {provider.city}
                           </p>
-                          <p className="flex items-center gap-2">
+                          <p className="flex items-center gap-2 font-semibold text-warm-orange">
                             <DollarSign className="w-4 h-4" />
                             {t('serviceProviders.startingFrom')} ₹{provider.starting_price?.toLocaleString() || t('serviceProviders.contactForPrice')}
                           </p>
                         </div>
                         {provider.description && viewMode === 'list' && (
-                          <p className="text-sm text-muted-foreground mb-3 line-clamp-2">
+                          <p className="text-sm text-warm-gray mb-3 line-clamp-2">
                             {provider.description}
                           </p>
                         )}
                       </div>
                        <div className={`flex gap-2 ${viewMode === 'list' ? 'md:flex-col md:justify-center md:ml-4' : ''}`}>
-                          <Button variant="outline" size="sm" className="flex-1" onClick={() => handleViewDetails(provider)}>
+                          <Button variant="outline" size="sm" className="flex-1 transition-elegant hover:-translate-y-0.5 border-warm-maroon/20 text-warm-maroon hover:bg-warm-maroon/5" onClick={() => handleViewDetails(provider)}>
                             {t('common.viewDetails')}
                           </Button>
-                          <Button size="sm" className="flex-1" onClick={() => handleSendInquiry(provider)}>
+                          <Button variant="gradient" size="sm" className="flex-1 transition-elegant hover:-translate-y-0.5" onClick={() => handleSendInquiry(provider)}>
                             <Phone className="w-4 h-4 mr-1" />
                             {t('common.contact')}
                           </Button>
