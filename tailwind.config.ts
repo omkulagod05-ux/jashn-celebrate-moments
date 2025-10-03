@@ -16,7 +16,7 @@ export default {
       fontFamily: {
         sans: ['Inter', 'system-ui', 'sans-serif'],
         serif: ['Crimson Text', 'Playfair Display', 'Georgia', 'serif'],
-        display: ['Crimson Text', 'Playfair Display', 'Georgia', 'serif'],
+        display: ['Montserrat', 'Inter', 'system-ui', 'sans-serif'],
       },
       colors: {
         border: "hsl(var(--border))",
