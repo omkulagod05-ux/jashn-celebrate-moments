@@ -1,292 +1,139 @@
-import { useState } from "react";
-import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { Search, MapPin, Calendar, Users, Star, CheckCircle, ArrowRight, Heart } from "lucide-react";
+import { Link } from "react-router-dom";
+import { Search, MapPin, Phone, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
 import Footer from "@/components/Footer";
-import { SEOHelmet, generateOrganizationStructuredData } from "@/components/SEOHelmet";
-import { defaultSEO } from "@/hooks/useSEO";
-
-const features = [
-  {
-    icon: Heart,
-    title: "Smart Match",
-    description: "AI-powered matching for your perfect celebration setup",
-  },
-  {
-    icon: CheckCircle,
-    title: "Verified Listings",
-    description: "All venues and services verified by Jashn for quality assurance",
-  },
-  {
-    icon: Users,
-    title: "Owner Dashboards",
-    description: "Comprehensive analytics and booking management for providers",
-  },
-  {
-    icon: MapPin,
-    title: "Easy DIY Listing",
-    description: "List your venue or service in minutes with our simple process",
-  },
-];
-
-const testimonials = [
-  {
-    name: "Priya Sharma",
-    role: "Wedding Planner",
-    content: "Jashn helped me find the perfect venue for my client's dream wedding. The verification process gives me confidence in every booking.",
-    rating: 5,
-  },
-  {
-    name: "Rahul Gupta",
-    role: "Event Manager",
-    content: "As a service provider, Jashn's platform has significantly increased my bookings. The dashboard analytics are incredibly helpful.",
-    rating: 5,
-  },
-  {
-    name: "Anisha Patel",
-    role: "Birthday Party Host",
-    content: "Found an amazing venue for my daughter's birthday party through Smart Match. The whole process was seamless!",
-    rating: 5,
-  },
-];
+import HomeSearchCard from "@/components/HomeSearchCard";
+import FeaturedVenuesCarousel from "@/components/FeaturedVenuesCarousel";
+import FeaturedServicesCarousel from "@/components/FeaturedServicesCarousel";
+import { SEOHelmet } from "@/components/SEOHelmet";
 
 const cities = [
-  "Mumbai", "Delhi", "Bangalore", "Hyderabad", "Chennai", "Kolkata", "Pune", "Ahmedabad"
+  "Mumbai", "Delhi", "Bangalore", "Hyderabad", "Chennai", 
+  "Kolkata", "Pune", "Ahmedabad", "Jaipur", "Lucknow", "Indore"
 ];
 
 export default function Home() {
   const { t } = useTranslation();
-  
+
   return (
-    <div className="min-h-screen">
+    <>
       <SEOHelmet 
-        {...defaultSEO.home}
-        structuredData={generateOrganizationStructuredData()}
-        image="/jashn-logo.png"
-        url="/"
+        title="Find Perfect Wedding Venues & Event Spaces in India - Jashn"
+        description="Discover and book the perfect wedding venues, party halls, and event spaces across India. Browse verified venues with real-time availability, detailed amenities, and instant booking."
       />
-      
-      {/* Hero Section */}
-      <section className="relative overflow-hidden py-32 md:py-40">
-        {/* Background Image - Mobile Optimized */}
-        <div 
-          className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+
+      <div className="min-h-screen bg-background">
+        {/* Hero Section */}
+        <section 
+          className="relative min-h-[85vh] md:min-h-[90vh] flex items-center justify-center bg-cover bg-center bg-no-repeat overflow-hidden py-20 md:py-28"
           style={{ backgroundImage: 'url(/images/hero-wedding-chandelier.jpg)' }}
-        />
-        
-        {/* Warm overlay for text readability */}
-        <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/50 to-background"></div>
-        
-        <div className="container mx-auto px-4 md:px-6 relative z-10">
-          <div className="max-w-5xl mx-auto text-center animate-fade-in">
-            <h1 className="text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-display font-black text-white text-balance mb-6 leading-tight tracking-tight">
-              Celebrate Without Stress — <span className="text-gradient-secondary">Discover Venues</span> You'll Love
-            </h1>
-            <p className="text-lg sm:text-xl md:text-2xl lg:text-3xl text-white/90 mb-8 md:mb-12 text-balance font-light">
-              Find your perfect <em className="font-serif">jagah</em> for magical moments ✨
-            </p>
-            
-            {/* Search Card - Glassmorphic */}
-            <div className="max-w-2xl mx-auto mb-12 md:mb-16">
-              <Card className="glass-card border-white/20 shadow-large">
-                <CardContent className="p-6 md:p-8">
-                  <h2 className="text-xl md:text-2xl font-display font-semibold text-foreground mb-6 text-center">
-                    ✨ Start Your Perfect Celebration ✨
-                  </h2>
-                  <div className="space-y-3 md:space-y-4">
-                    <div className="flex gap-3">
-                      <Button variant="gradient" size="lg" asChild className="flex-1 h-12 touch-target text-base">
-                        <Link to="/find-venues">
-                          <Search className="h-5 w-5 mr-2" />
-                          Find Venues
-                        </Link>
-                      </Button>
-                    </div>
-                    <div className="flex flex-col sm:flex-row gap-3">
-                      <Button variant="outline" size="lg" asChild className="flex-1 h-12 touch-target text-base">
-                        <Link to="/smart-match">
-                          <Heart className="h-5 w-5 mr-2" />
-                          Smart Match
-                        </Link>
-                      </Button>
-                      <Button variant="outline" size="lg" asChild className="flex-1 h-12 touch-target text-base">
-                        <Link to="/list-venue">
-                          <MapPin className="h-5 w-5 mr-2" />
-                          List Venue
-                        </Link>
-                      </Button>
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
+        >
+          <div className="absolute inset-0 bg-gradient-to-b from-warm-maroon/80 via-warm-maroon/70 to-warm-maroon/90"></div>
+          
+          <div className="container mx-auto px-4 md:px-6 relative z-10">
+            <div className="max-w-5xl mx-auto text-center animate-fade-in">
+              <h1 className="text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-display font-black text-white text-balance mb-6 leading-tight tracking-tight">
+                Celebrate Without Stress — <span className="text-gradient-animated">Discover Venues</span> You'll Love
+              </h1>
+              <p className="text-lg sm:text-xl md:text-2xl lg:text-3xl text-white/90 mb-8 md:mb-12 text-balance font-light">
+                Find your perfect <em className="font-serif">jagah</em> for magical moments ✨
+              </p>
             </div>
-            
-            {/* Quick Stats */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 md:gap-8 max-w-4xl mx-auto">
-              <div className="glass-card px-6 py-5 md:px-8 md:py-6 rounded-xl">
-                <div className="text-3xl md:text-4xl lg:text-5xl font-display font-bold text-white mb-2">1000+</div>
-                <div className="text-white/80 font-light text-sm md:text-base">{t('home.featuredVenues')}</div>
-              </div>
-              <div className="glass-card px-6 py-5 md:px-8 md:py-6 rounded-xl">
-                <div className="text-3xl md:text-4xl lg:text-5xl font-display font-bold text-white mb-2">500+</div>
-                <div className="text-white/80 font-light text-sm md:text-base">{t('home.featuredServices')}</div>
-              </div>
-              <div className="glass-card px-6 py-5 md:px-8 md:py-6 rounded-xl">
-                <div className="text-3xl md:text-4xl lg:text-5xl font-display font-bold text-white mb-2">10,000+</div>
-                <div className="text-white/80 font-light text-sm md:text-base">{t('home.happyCelebrations')}</div>
-              </div>
+
+            <div className="animate-slide-up" style={{ animationDelay: '0.2s' }}>
+              <HomeSearchCard />
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* Features Section */}
-      <section className="py-24 bg-background">
-        <div className="container mx-auto px-4">
-          <div className="text-center mb-16 animate-fade-in">
-            <h2 className="text-4xl md:text-5xl font-display font-bold mb-4">
-              {t('home.whyChooseUs')} <span className="text-gradient-primary">Jashn</span>?
-            </h2>
-            <p className="text-xl text-muted-foreground text-balance max-w-2xl mx-auto">
-              Everything you need to plan the perfect celebration
-            </p>
-          </div>
-          
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 animate-slide-up">
-            {features.map((feature, index) => (
-              <Card key={index} className="text-center card-hover group">
-                <CardContent className="p-8">
-                  <div className="inline-flex items-center justify-center w-20 h-20 bg-gradient-primary rounded-2xl mb-6 shadow-medium group-hover:shadow-large transition-elegant">
-                    <feature.icon className="h-10 w-10 text-white" />
+        <FeaturedVenuesCarousel />
+        <FeaturedServicesCarousel />
+
+        {/* How It Works */}
+        <section className="py-16 md:py-24 bg-warm-cream/50">
+          <div className="container mx-auto px-4 md:px-6">
+            <div className="max-w-4xl mx-auto text-center mb-12 md:mb-16">
+              <h2 className="text-3xl md:text-4xl lg:text-5xl font-display font-bold text-warm-maroon mb-4">How It Works</h2>
+              <p className="text-base md:text-lg lg:text-xl text-warm-gray">From dream to reality in just three simple steps. We've made venue booking as easy as ordering your favorite meal.</p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 max-w-6xl mx-auto">
+              <div className="relative bg-white rounded-3xl p-6 md:p-8 shadow-soft hover:shadow-medium transition-elegant">
+                <div className="absolute -top-4 -right-4 w-12 h-12 rounded-full bg-warm-maroon text-white flex items-center justify-center font-bold text-lg shadow-medium">1</div>
+                <div className="flex justify-center mb-6">
+                  <div className="w-20 h-20 rounded-full bg-warm-maroon/10 flex items-center justify-center">
+                    <Search className="h-10 w-10 text-warm-maroon" />
                   </div>
-                  <h3 className="text-xl font-display font-semibold mb-3">{feature.title}</h3>
-                  <p className="text-muted-foreground leading-relaxed">{feature.description}</p>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-        </div>
-      </section>
+                </div>
+                <h3 className="text-xl md:text-2xl font-display font-bold text-warm-maroon mb-3 text-center">Select Date, Budget & Type</h3>
+                <p className="text-warm-gray text-center">Tell us your celebration date, preferred budget range, and type of function. Our smart filters will show you the best matches.</p>
+              </div>
 
-      {/* How It Works Section */}
-      <section className="py-24 bg-gradient-warm">
-        <div className="container mx-auto px-4">
-          <div className="text-center mb-16 animate-fade-in">
-            <h2 className="text-4xl md:text-5xl font-display font-bold mb-4">{t('home.howItWorksTitle')}</h2>
-            <p className="text-xl text-muted-foreground">Simple steps to your perfect celebration</p>
-          </div>
-          
-          <div className="max-w-5xl mx-auto">
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              <div className="text-center group">
-                <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-primary rounded-2xl text-white text-2xl font-display font-bold mb-6 shadow-medium group-hover:shadow-large transition-elegant">
-                  1
+              <div className="relative bg-white rounded-3xl p-6 md:p-8 shadow-soft hover:shadow-medium transition-elegant">
+                <div className="absolute -top-4 -right-4 w-12 h-12 rounded-full bg-warm-orange text-white flex items-center justify-center font-bold text-lg shadow-medium">2</div>
+                <div className="flex justify-center mb-6">
+                  <div className="w-20 h-20 rounded-full bg-warm-orange/10 flex items-center justify-center">
+                    <MapPin className="h-10 w-10 text-warm-orange" />
+                  </div>
                 </div>
-                <h3 className="text-2xl font-display font-semibold mb-3">{t('home.step1Title')}</h3>
-                <p className="text-muted-foreground leading-relaxed">{t('home.step1Desc')}</p>
+                <h3 className="text-xl md:text-2xl font-display font-bold text-warm-maroon mb-3 text-center">Explore Venues with Real-Time Availability</h3>
+                <p className="text-warm-gray text-center">Browse through verified venues with real photos, detailed amenities, and live availability for your chosen date.</p>
               </div>
-              
-              <div className="text-center group">
-                <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-primary rounded-2xl text-white text-2xl font-display font-bold mb-6 shadow-medium group-hover:shadow-large transition-elegant">
-                  2
+
+              <div className="relative bg-white rounded-3xl p-6 md:p-8 shadow-soft hover:shadow-medium transition-elegant">
+                <div className="absolute -top-4 -right-4 w-12 h-12 rounded-full bg-warm-maroon text-white flex items-center justify-center font-bold text-lg shadow-medium">3</div>
+                <div className="flex justify-center mb-6">
+                  <div className="w-20 h-20 rounded-full bg-warm-maroon/10 flex items-center justify-center">
+                    <Phone className="h-10 w-10 text-warm-maroon" />
+                  </div>
                 </div>
-                <h3 className="text-2xl font-display font-semibold mb-3">{t('home.step2Title')}</h3>
-                <p className="text-muted-foreground leading-relaxed">{t('home.step2Desc')}</p>
-              </div>
-              
-              <div className="text-center group">
-                <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-primary rounded-2xl text-white text-2xl font-display font-bold mb-6 shadow-medium group-hover:shadow-large transition-elegant">
-                  3
-                </div>
-                <h3 className="text-2xl font-display font-semibold mb-3">{t('home.step3Title')}</h3>
-                <p className="text-muted-foreground leading-relaxed">{t('home.step3Desc')}</p>
+                <h3 className="text-xl md:text-2xl font-display font-bold text-warm-maroon mb-3 text-center">Book or Contact Instantly</h3>
+                <p className="text-warm-gray text-center">Connect directly with venue owners, ask questions, or make instant bookings. No hidden fees, no stress.</p>
               </div>
             </div>
-          </div>
-        </div>
-      </section>
 
-      {/* Cities Section */}
-      <section className="py-24 bg-background">
-        <div className="container mx-auto px-4">
-          <div className="text-center mb-16 animate-fade-in">
-            <h2 className="text-4xl md:text-5xl font-display font-bold mb-4">Available Cities</h2>
-            <p className="text-xl text-muted-foreground">Find venues and services in these cities</p>
+            <div className="flex justify-center items-center gap-3 mt-12">
+              <div className="w-3 h-3 rounded-full bg-warm-cream"></div>
+              <div className="w-3 h-3 rounded-full bg-pink-400"></div>
+              <div className="w-3 h-3 rounded-full bg-warm-cream"></div>
+            </div>
           </div>
-          
-          <div className="flex flex-wrap justify-center gap-3">
-            {cities.map((city) => (
-              <Link key={city} to={`/find-venues?city=${encodeURIComponent(city)}`}>
-                <Badge 
-                  variant="outline" 
-                  className="text-base py-3 px-6 rounded-full hover:bg-primary hover:text-primary-foreground transition-elegant cursor-pointer shadow-soft hover:shadow-medium font-medium"
-                >
-                  {city}
-                </Badge>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
+        </section>
 
-      {/* Testimonials Section */}
-      <section className="py-24 bg-gradient-subtle">
-        <div className="container mx-auto px-4">
-          <div className="text-center mb-16 animate-fade-in">
-            <h2 className="text-4xl md:text-5xl font-display font-bold mb-4">What Our Users Say</h2>
-            <p className="text-xl text-muted-foreground">Real stories from real celebrations</p>
+        {/* Cities */}
+        <section className="py-16 md:py-24 bg-background">
+          <div className="container mx-auto px-4 md:px-6">
+            <h2 className="text-3xl md:text-4xl lg:text-5xl font-display font-bold text-center mb-12 text-warm-maroon">Available Cities</h2>
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4 max-w-6xl mx-auto">
+              {cities.map((city) => (
+                <Link key={city} to={`/find-venues?city=${city}`} className="group bg-white rounded-2xl p-4 md:p-6 shadow-soft hover:shadow-medium transition-elegant text-center">
+                  <MapPin className="h-8 w-8 mx-auto mb-2 text-warm-orange group-hover:scale-110 transition-transform" />
+                  <p className="font-medium text-warm-maroon group-hover:text-warm-orange transition-colors">{city}</p>
+                </Link>
+              ))}
+            </div>
           </div>
-          
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-6xl mx-auto">
-            {testimonials.map((testimonial, index) => (
-              <Card key={index} className="card-hover">
-                <CardContent className="p-8">
-                  <div className="flex items-center gap-1 mb-6">
-                    {Array.from({ length: testimonial.rating }).map((_, i) => (
-                      <Star key={i} className="h-5 w-5 fill-amber-400 text-amber-400" />
-                    ))}
-                  </div>
-                  <p className="text-muted-foreground mb-6 leading-relaxed italic">"{testimonial.content}"</p>
-                  <div>
-                    <div className="font-display font-semibold text-lg">{testimonial.name}</div>
-                    <div className="text-sm text-muted-foreground">{testimonial.role}</div>
-                  </div>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-        </div>
-      </section>
+        </section>
 
-      {/* CTA Section */}
-      <section className="py-32 bg-gradient-hero text-white relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
-        <div className="container mx-auto px-4 text-center relative z-10">
-          <h2 className="text-4xl md:text-6xl font-display font-bold mb-6">Ready to Start Planning?</h2>
-          <p className="text-xl md:text-2xl opacity-90 mb-12 text-balance max-w-3xl mx-auto font-light">
-            Join thousands of happy customers who found their perfect celebration setup
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button variant="premium" size="xl" asChild className="min-w-[220px]">
-              <Link to="/smart-match">
-                <Heart className="h-5 w-5" />
-                Get Smart Match
-              </Link>
-            </Button>
-            <Button variant="outline" size="xl" className="min-w-[220px] bg-white/10 border-white/30 text-white hover:bg-white/20 hover:border-white/40" asChild>
-              <Link to="/find-venues">
-                <Search className="h-5 w-5" />
-                Browse Venues
-              </Link>
-            </Button>
+        {/* CTA */}
+        <section className="py-16 md:py-24 bg-gradient-primary text-white">
+          <div className="container mx-auto px-4 md:px-6 text-center">
+            <h2 className="text-3xl md:text-4xl lg:text-5xl font-display font-bold mb-6">Ready to Start Planning?</h2>
+            <p className="text-lg md:text-xl mb-8 md:mb-12 max-w-2xl mx-auto text-white/90">Let us help you find the perfect venue for your celebration</p>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
+              <Button size="lg" variant="secondary" className="w-full sm:w-auto h-14 px-8 text-lg font-semibold bg-white text-warm-maroon hover:bg-warm-cream transition-elegant shadow-large" asChild>
+                <Link to="/smart-match"><Sparkles className="mr-2 h-5 w-5" />Smart Match</Link>
+              </Button>
+              <Button size="lg" variant="outline" className="w-full sm:w-auto h-14 px-8 text-lg font-semibold border-2 border-white text-white hover:bg-white/10 transition-elegant" asChild>
+                <Link to="/find-venues"><Search className="mr-2 h-5 w-5" />Browse Venues</Link>
+              </Button>
+            </div>
           </div>
-        </div>
-      </section>
-      
-      <Footer />
-    </div>
+        </section>
+
+        <Footer />
+      </div>
+    </>
   );
 }

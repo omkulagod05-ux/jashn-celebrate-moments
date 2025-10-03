@@ -219,6 +219,25 @@ All colors MUST be HSL.
     -webkit-text-fill-color: transparent;
   }
   
+  .text-gradient-animated {
+    background: linear-gradient(90deg, 
+      hsl(var(--jashn-orange)) 0%, 
+      hsl(var(--jashn-gold)) 25%,
+      hsl(var(--jashn-orange)) 50%,
+      hsl(var(--jashn-gold)) 75%,
+      hsl(var(--jashn-orange)) 100%
+    );
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: gradient-flow 3s linear infinite;
+  }
+  
+  .bg-gradient-footer {
+    background: linear-gradient(135deg, hsl(var(--jashn-maroon)) 0%, hsl(var(--jashn-orange)) 100%);
+  }
+  
   /* Premium animations */
   .animate-fade-in {
     animation: fadeIn 0.6s ease-out;
@@ -338,6 +357,15 @@ All colors MUST be HSL.
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+@keyframes gradient-flow {
+  0% {
+    background-position: 0% center;
+  }
+  100% {
+    background-position: 200% center;
   }
 }
 

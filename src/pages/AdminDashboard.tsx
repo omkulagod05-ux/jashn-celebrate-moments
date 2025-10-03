@@ -69,7 +69,7 @@ export default function AdminDashboard() {
 
           {/* Stats Overview */}
           {stats && (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
               <Card>
                 <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
                   <CardTitle className="text-sm font-medium">Total Users</CardTitle>
@@ -126,16 +126,18 @@ export default function AdminDashboard() {
 
           {/* Main Dashboard Tabs */}
           <Tabs defaultValue="published" className="space-y-4">
-            <TabsList className="grid w-full grid-cols-8">
-              <TabsTrigger value="listings">Pending</TabsTrigger>
-              <TabsTrigger value="published" className="text-destructive font-medium">Published (De-list)</TabsTrigger>
-              <TabsTrigger value="users">Users</TabsTrigger>
-              <TabsTrigger value="analytics">Analytics</TabsTrigger>
-              <TabsTrigger value="activity">Activity</TabsTrigger>
-              <TabsTrigger value="security">Security</TabsTrigger>
-              <TabsTrigger value="performance">Performance</TabsTrigger>
-              <TabsTrigger value="health">Health</TabsTrigger>
-            </TabsList>
+            <div className="overflow-x-auto pb-2">
+              <TabsList className="inline-flex min-w-full md:grid md:grid-cols-8 w-auto md:w-full h-auto gap-1">
+                <TabsTrigger value="listings" className="min-h-[44px] px-4 whitespace-nowrap">Pending</TabsTrigger>
+                <TabsTrigger value="published" className="text-destructive font-medium min-h-[44px] px-4 whitespace-nowrap">Published</TabsTrigger>
+                <TabsTrigger value="users" className="min-h-[44px] px-4 whitespace-nowrap">Users</TabsTrigger>
+                <TabsTrigger value="analytics" className="min-h-[44px] px-4 whitespace-nowrap">Analytics</TabsTrigger>
+                <TabsTrigger value="activity" className="min-h-[44px] px-4 whitespace-nowrap">Activity</TabsTrigger>
+                <TabsTrigger value="security" className="min-h-[44px] px-4 whitespace-nowrap">Security</TabsTrigger>
+                <TabsTrigger value="performance" className="min-h-[44px] px-4 whitespace-nowrap">Performance</TabsTrigger>
+                <TabsTrigger value="health" className="min-h-[44px] px-4 whitespace-nowrap">Health</TabsTrigger>
+              </TabsList>
+            </div>
 
             <TabsContent value="listings">
               <AdminListingManager />
