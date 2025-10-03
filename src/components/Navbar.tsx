@@ -122,8 +122,8 @@ export default function Navbar() {
 
   return (
     <nav className="sticky top-0 z-50 w-full border-b border-warm-orange/10 glass-nav shadow-soft backdrop-blur-lg bg-cream/80">
-      <div className="container mx-auto px-4">
-        <div className="flex h-18 items-center justify-between">
+      <div className="container mx-auto px-4 md:px-6">
+        <div className="flex h-20 items-center justify-between py-3">
           {/* Logo */}
           <Link to="/" className="flex items-center space-x-2 transition-elegant hover:opacity-80 hover:scale-105">
             <img src={jashnLogo} alt="Jashn" className="h-12 w-auto" />
@@ -185,8 +185,8 @@ export default function Navbar() {
                   <Menu className="h-6 w-6" />
                 </Button>
               </SheetTrigger>
-              <SheetContent side="right" className="w-80">
-                <div className="flex flex-col space-y-6 mt-6">
+              <SheetContent side="right" className="w-80 overflow-y-auto">
+                <div className="flex flex-col space-y-8 mt-6 pb-safe">
                   <NavLinks isMobile onLinkClick={() => setIsMobileMenuOpen(false)} />
                   
                   <div className="border-t pt-6 space-y-3">

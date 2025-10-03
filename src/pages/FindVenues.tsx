@@ -325,11 +325,11 @@ const FindVenues = () => {
       
       <div className="container mx-auto px-4 py-8">
         {/* Header */}
-        <div className="text-center mb-12 animate-fade-in">
-          <h1 className="text-5xl md:text-6xl font-display font-bold mb-4">
+        <div className="text-center mb-8 md:mb-12 animate-fade-in px-4">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-display font-bold mb-4">
             Find Your Perfect <span className="text-accent">Venue</span>
           </h1>
-          <p className="text-muted-foreground text-xl max-w-3xl mx-auto">
+          <p className="text-muted-foreground text-base md:text-lg lg:text-xl max-w-3xl mx-auto">
             Discover amazing venues for your special celebration ✨
           </p>
         </div>

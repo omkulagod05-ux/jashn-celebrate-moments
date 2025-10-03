@@ -16,7 +16,7 @@ export const ListingCard = ({ listing, onUpdate }: ListingCardProps) => {
   return (
     <>
       <Card className="overflow-hidden transition-elegant hover:-translate-y-1 hover:shadow-warm bg-cream/30">
-        <CardContent className="p-6 bg-cream/50">
+        <CardContent className="p-4 md:p-6 bg-cream/50">
           <div className="flex justify-between items-start mb-4">
             <div>
               <h3 className="font-display font-semibold text-lg mb-2 text-warm-maroon">{listing.title}</h3>
@@ -57,8 +57,8 @@ export const ListingCard = ({ listing, onUpdate }: ListingCardProps) => {
             </div>
           </div>
 
-          <div className="flex gap-2">
-            <Button size="sm" variant="outline" className="flex-1 transition-elegant hover:-translate-y-0.5 border-warm-maroon/20 text-warm-maroon hover:bg-warm-maroon/5">
+          <div className="flex flex-col sm:flex-row gap-2">
+            <Button size="sm" variant="outline" className="flex-1 h-11 touch-target transition-elegant hover:-translate-y-0.5 border-warm-maroon/20 text-warm-maroon hover:bg-warm-maroon/5">
               <Eye className="h-4 w-4 mr-1" />
               View
             </Button>
@@ -66,14 +66,14 @@ export const ListingCard = ({ listing, onUpdate }: ListingCardProps) => {
               <Button 
                 size="sm" 
                 variant="outline" 
-                className="flex-1 transition-elegant hover:-translate-y-0.5 border-warm-orange/30 text-warm-orange hover:bg-warm-orange/10"
+                className="flex-1 h-11 touch-target transition-elegant hover:-translate-y-0.5 border-warm-orange/30 text-warm-orange hover:bg-warm-orange/10"
                 onClick={() => setShowEditModal(true)}
               >
                 <Edit className="h-4 w-4 mr-1" />
                 Edit
               </Button>
             )}
-            <Button size="sm" variant="gradient" className="flex-1 transition-elegant hover:-translate-y-0.5">
+            <Button size="sm" variant="gradient" className="flex-1 h-11 touch-target transition-elegant hover:-translate-y-0.5">
               <BarChart3 className="h-4 w-4 mr-1" />
               Analytics
             </Button>

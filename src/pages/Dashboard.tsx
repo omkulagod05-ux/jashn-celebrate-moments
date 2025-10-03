@@ -226,40 +226,40 @@ const Dashboard = () => {
         </div>
 
         {/* Stats Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 mb-8">
           {isCustomer ? (
             <>
               <Card className="bg-cream/30">
-                <CardContent className="p-6">
-                  <div className="flex items-center">
-                    <Phone className="h-8 w-8 text-warm-orange" />
-                    <div className="ml-4">
-                      <p className="text-sm font-medium text-warm-gray">Total Inquiries</p>
-                      <p className="text-2xl font-bold text-warm-maroon">{inquiries.length}</p>
+                <CardContent className="p-4 md:p-6">
+                  <div className="flex flex-col sm:flex-row items-center">
+                    <Phone className="h-8 w-8 text-warm-orange mb-2 sm:mb-0" />
+                    <div className="sm:ml-4 text-center sm:text-left">
+                      <p className="text-xs md:text-sm font-medium text-warm-gray">Total Inquiries</p>
+                      <p className="text-xl md:text-2xl font-bold text-warm-maroon">{inquiries.length}</p>
                     </div>
                   </div>
                 </CardContent>
               </Card>
 
               <Card className="bg-cream/30">
-                <CardContent className="p-6">
-                  <div className="flex items-center">
-                    <Heart className="h-8 w-8 text-warm-orange" />
-                    <div className="ml-4">
-                      <p className="text-sm font-medium text-warm-gray">Saved Items</p>
-                      <p className="text-2xl font-bold text-warm-maroon">{wishlist.length}</p>
+                <CardContent className="p-4 md:p-6">
+                  <div className="flex flex-col sm:flex-row items-center">
+                    <Heart className="h-8 w-8 text-warm-orange mb-2 sm:mb-0" />
+                    <div className="sm:ml-4 text-center sm:text-left">
+                      <p className="text-xs md:text-sm font-medium text-warm-gray">Saved Items</p>
+                      <p className="text-xl md:text-2xl font-bold text-warm-maroon">{wishlist.length}</p>
                     </div>
                   </div>
                 </CardContent>
               </Card>
 
               <Card className="bg-cream/30">
-                <CardContent className="p-6">
-                  <div className="flex items-center">
-                    <Clock className="h-8 w-8 text-warm-orange" />
-                    <div className="ml-4">
-                      <p className="text-sm font-medium text-warm-gray">Pending Responses</p>
-                      <p className="text-2xl font-bold text-warm-maroon">
+                <CardContent className="p-4 md:p-6">
+                  <div className="flex flex-col sm:flex-row items-center">
+                    <Clock className="h-8 w-8 text-warm-orange mb-2 sm:mb-0" />
+                    <div className="sm:ml-4 text-center sm:text-left">
+                      <p className="text-xs md:text-sm font-medium text-warm-gray">Pending Responses</p>
+                      <p className="text-xl md:text-2xl font-bold text-warm-maroon">
                         {inquiries.filter(i => i.status === 'new').length}
                       </p>
                     </div>
@@ -270,48 +270,48 @@ const Dashboard = () => {
           ) : (
             <>
               <Card className="bg-cream/30">
-                <CardContent className="p-6">
-                  <div className="flex items-center">
-                    <MapPin className="h-8 w-8 text-warm-orange" />
-                    <div className="ml-4">
-                      <p className="text-sm font-medium text-warm-gray">Total Listings</p>
-                      <p className="text-2xl font-bold text-warm-maroon">{listings.length}</p>
+                <CardContent className="p-4 md:p-6">
+                  <div className="flex flex-col sm:flex-row items-center">
+                    <MapPin className="h-8 w-8 text-warm-orange mb-2 sm:mb-0" />
+                    <div className="sm:ml-4 text-center sm:text-left">
+                      <p className="text-xs md:text-sm font-medium text-warm-gray">Total Listings</p>
+                      <p className="text-xl md:text-2xl font-bold text-warm-maroon">{listings.length}</p>
                     </div>
                   </div>
                 </CardContent>
               </Card>
 
               <Card className="bg-cream/30">
-                <CardContent className="p-6">
-                  <div className="flex items-center">
-                    <Phone className="h-8 w-8 text-warm-orange" />
-                    <div className="ml-4">
-                      <p className="text-sm font-medium text-warm-gray">New Inquiries</p>
-                      <p className="text-2xl font-bold text-warm-maroon">{newInquiries}</p>
+                <CardContent className="p-4 md:p-6">
+                  <div className="flex flex-col sm:flex-row items-center">
+                    <Phone className="h-8 w-8 text-warm-orange mb-2 sm:mb-0" />
+                    <div className="sm:ml-4 text-center sm:text-left">
+                      <p className="text-xs md:text-sm font-medium text-warm-gray">New Inquiries</p>
+                      <p className="text-xl md:text-2xl font-bold text-warm-maroon">{newInquiries}</p>
                     </div>
                   </div>
                 </CardContent>
               </Card>
 
               <Card className="bg-cream/30">
-                <CardContent className="p-6">
-                  <div className="flex items-center">
-                    <Clock className="h-8 w-8 text-warm-orange" />
-                    <div className="ml-4">
-                      <p className="text-sm font-medium text-warm-gray">Pending Approval</p>
-                      <p className="text-2xl font-bold text-warm-maroon">{pendingListings}</p>
+                <CardContent className="p-4 md:p-6">
+                  <div className="flex flex-col sm:flex-row items-center">
+                    <Clock className="h-8 w-8 text-warm-orange mb-2 sm:mb-0" />
+                    <div className="sm:ml-4 text-center sm:text-left">
+                      <p className="text-xs md:text-sm font-medium text-warm-gray">Pending Approval</p>
+                      <p className="text-xl md:text-2xl font-bold text-warm-maroon">{pendingListings}</p>
                     </div>
                   </div>
                 </CardContent>
               </Card>
 
               <Card className="bg-cream/30">
-                <CardContent className="p-6">
-                  <div className="flex items-center">
-                    <Eye className="h-8 w-8 text-warm-orange" />
-                    <div className="ml-4">
-                      <p className="text-sm font-medium text-warm-gray">Total Views</p>
-                      <p className="text-2xl font-bold text-warm-maroon">
+                <CardContent className="p-4 md:p-6">
+                  <div className="flex flex-col sm:flex-row items-center">
+                    <Eye className="h-8 w-8 text-warm-orange mb-2 sm:mb-0" />
+                    <div className="sm:ml-4 text-center sm:text-left">
+                      <p className="text-xs md:text-sm font-medium text-warm-gray">Total Views</p>
+                      <p className="text-xl md:text-2xl font-bold text-warm-maroon">
                         {listings.reduce((acc, l) => acc + (l.analytics?.views || 0), 0)}
                       </p>
                     </div>
@@ -324,7 +324,7 @@ const Dashboard = () => {
 
         {/* Main Content */}
         <Tabs defaultValue={isCustomer ? "inquiries" : "listings"} className="space-y-6">
-          <TabsList>
+          <TabsList className="w-full flex-wrap h-auto gap-2 justify-start overflow-x-auto">
             {isCustomer ? (
               <>
                 <TabsTrigger value="inquiries">My Inquiries</TabsTrigger>

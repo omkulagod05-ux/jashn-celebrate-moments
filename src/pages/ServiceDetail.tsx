@@ -200,9 +200,9 @@ const ServiceDetail = () => {
   }
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-background pb-20 lg:pb-0">
       {/* Image Gallery */}
-      <div className="relative h-96 bg-muted">
+      <div className="relative h-64 sm:h-80 md:h-96 bg-muted">
         {listing.images && listing.images.length > 0 ? (
           <>
             <img
@@ -249,14 +249,14 @@ const ServiceDetail = () => {
         )}
       </div>
 
-      <div className="container mx-auto px-4 py-8">
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      <div className="container mx-auto px-4 md:px-6 py-6 md:py-8">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 md:gap-8">
           {/* Main Content */}
           <div className="lg:col-span-2 space-y-6">
             {/* Header */}
             <div>
-              <div className="flex items-center gap-2 mb-2">
-                <h1 className="text-3xl font-bold">{listing.title}</h1>
+              <div className="flex items-start flex-col sm:flex-row sm:items-center gap-2 mb-2">
+                <h1 className="text-2xl md:text-3xl font-bold">{listing.title}</h1>
                 {listing.verified_by_jashn && (
                   <Badge variant="secondary" className="flex items-center gap-1">
                     <Verified className="h-3 w-3" />
@@ -297,8 +297,8 @@ const ServiceDetail = () => {
 
             {/* Description */}
             <div>
-              <h2 className="text-xl font-semibold mb-3">About This Service</h2>
-              <p className="text-muted-foreground leading-relaxed">
+              <h2 className="text-xl md:text-2xl font-semibold mb-3">About This Service</h2>
+              <p className="text-muted-foreground leading-relaxed text-base md:text-lg">
                 {listing.description || 'No description available.'}
               </p>
             </div>
@@ -404,8 +404,38 @@ const ServiceDetail = () => {
       )}
       
       {/* Reviews Section */}
-      <div className="mt-12">
+      <div className="container mx-auto px-4 md:px-6 mt-12">
         <ReviewsSection listingId={listing.id} />
+      </div>
+
+      {/* Mobile Sticky CTA */}
+      <div className="lg:hidden fixed bottom-0 left-0 right-0 z-50 bg-background/95 backdrop-blur-lg border-t border-border shadow-large pb-safe">
+        <div className="container mx-auto px-4 py-3">
+          <div className="flex gap-2">
+            <div className="flex-1">
+              <div className="text-sm text-muted-foreground mb-1">Starting from</div>
+              <div className="text-xl font-bold text-primary">
+                ₹{listing.starting_price?.toLocaleString()}
+              </div>
+            </div>
+            <Button 
+              className="flex-1 h-12 touch-target" 
+              onClick={() => setIsInquiryOpen(true)}
+            >
+              Get Quote
+            </Button>
+            {listing.profiles?.phone && (
+              <Button 
+                variant="outline" 
+                size="icon"
+                className="h-12 w-12 touch-target"
+                onClick={handleCallNow}
+              >
+                <Phone className="h-5 w-5" />
+              </Button>
+            )}
+          </div>
+        </div>
       </div>
     </div>
   );

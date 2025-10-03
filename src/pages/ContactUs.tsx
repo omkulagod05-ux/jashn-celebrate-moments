@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Mail, Phone, MapPin, MessageSquare } from "lucide-react";
+import { Mail, Phone, MapPin, MessageSquare, Instagram } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { useTranslation } from "react-i18next";
 
@@ -81,7 +81,7 @@ export default function ContactUs() {
                 </CardHeader>
                 <CardContent>
                   <form onSubmit={handleSubmit} className="space-y-6">
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div className="grid grid-cols-1 gap-4">
                       <div>
                         <label htmlFor="name" className="block text-sm font-medium mb-2">
                           {t("contact.name")} *
@@ -202,6 +202,30 @@ export default function ContactUs() {
                         <h3 className="font-semibold mb-1">{t("contact.visitUs")}</h3>
                         <p className="text-muted-foreground">
                           {t("contact.address")}
+                        </p>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card>
+                  <CardContent className="p-6">
+                    <div className="flex items-start gap-4">
+                      <div className="w-12 h-12 bg-gradient-to-br from-purple-500 via-pink-500 to-orange-500 rounded-xl flex items-center justify-center">
+                        <Instagram className="w-6 h-6 text-white" />
+                      </div>
+                      <div>
+                        <h3 className="font-semibold mb-1">Follow Us on Instagram</h3>
+                        <a 
+                          href="https://instagram.com/letsjashnn" 
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-warm-orange hover:text-warm-maroon transition-smooth font-medium"
+                        >
+                          @letsjashnn
+                        </a>
+                        <p className="text-sm text-muted-foreground mt-1">
+                          Get inspired by real celebrations
                         </p>
                       </div>
                     </div>

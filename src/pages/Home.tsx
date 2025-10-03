@@ -74,41 +74,41 @@ export default function Home() {
         {/* Warm overlay for text readability */}
         <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-black/30 to-background"></div>
         
-        <div className="container mx-auto px-4 relative z-10">
+        <div className="container mx-auto px-4 md:px-6 relative z-10">
           <div className="max-w-5xl mx-auto text-center animate-fade-in">
-            <h1 className="text-5xl md:text-7xl lg:text-8xl font-display font-black text-white text-balance mb-6 leading-tight tracking-tight">
+            <h1 className="text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-display font-black text-white text-balance mb-6 leading-tight tracking-tight">
               Celebrate Without Stress — <span className="text-accent">Discover Venues</span> You'll Love
             </h1>
-            <p className="text-xl md:text-2xl lg:text-3xl text-white/90 mb-12 text-balance font-light">
+            <p className="text-lg sm:text-xl md:text-2xl lg:text-3xl text-white/90 mb-8 md:mb-12 text-balance font-light">
               Find your perfect <em className="font-serif">jagah</em> for magical moments ✨
             </p>
             
             {/* Search Card - Glassmorphic */}
-            <div className="max-w-2xl mx-auto mb-16">
+            <div className="max-w-2xl mx-auto mb-12 md:mb-16">
               <Card className="glass-card border-white/20 shadow-large">
-                <CardContent className="p-8">
-                  <h2 className="text-2xl font-display font-semibold text-foreground mb-6 text-center">
+                <CardContent className="p-6 md:p-8">
+                  <h2 className="text-xl md:text-2xl font-display font-semibold text-foreground mb-6 text-center">
                     ✨ Start Your Perfect Celebration ✨
                   </h2>
-                  <div className="space-y-4">
+                  <div className="space-y-3 md:space-y-4">
                     <div className="flex gap-3">
-                      <Button variant="gradient" size="lg" asChild className="flex-1">
+                      <Button variant="gradient" size="lg" asChild className="flex-1 h-12 touch-target text-base">
                         <Link to="/find-venues">
-                          <Search className="h-5 w-5" />
-                          Find Perfect Venues
+                          <Search className="h-5 w-5 mr-2" />
+                          Find Venues
                         </Link>
                       </Button>
                     </div>
-                    <div className="flex gap-3">
-                      <Button variant="outline" size="lg" asChild className="flex-1">
+                    <div className="flex flex-col sm:flex-row gap-3">
+                      <Button variant="outline" size="lg" asChild className="flex-1 h-12 touch-target text-base">
                         <Link to="/smart-match">
-                          <Heart className="h-5 w-5" />
+                          <Heart className="h-5 w-5 mr-2" />
                           Smart Match
                         </Link>
                       </Button>
-                      <Button variant="outline" size="lg" asChild className="flex-1">
+                      <Button variant="outline" size="lg" asChild className="flex-1 h-12 touch-target text-base">
                         <Link to="/list-venue">
-                          <MapPin className="h-5 w-5" />
+                          <MapPin className="h-5 w-5 mr-2" />
                           List Venue
                         </Link>
                       </Button>
@@ -119,18 +119,18 @@ export default function Home() {
             </div>
             
             {/* Quick Stats */}
-            <div className="flex flex-wrap justify-center gap-12 text-center">
-              <div className="glass-card px-8 py-6 rounded-xl">
-                <div className="text-4xl md:text-5xl font-display font-bold text-white mb-2">1000+</div>
-                <div className="text-white/80 font-light">{t('home.featuredVenues')}</div>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 md:gap-8 max-w-4xl mx-auto">
+              <div className="glass-card px-6 py-5 md:px-8 md:py-6 rounded-xl">
+                <div className="text-3xl md:text-4xl lg:text-5xl font-display font-bold text-white mb-2">1000+</div>
+                <div className="text-white/80 font-light text-sm md:text-base">{t('home.featuredVenues')}</div>
               </div>
-              <div className="glass-card px-8 py-6 rounded-xl">
-                <div className="text-4xl md:text-5xl font-display font-bold text-white mb-2">500+</div>
-                <div className="text-white/80 font-light">{t('home.featuredServices')}</div>
+              <div className="glass-card px-6 py-5 md:px-8 md:py-6 rounded-xl">
+                <div className="text-3xl md:text-4xl lg:text-5xl font-display font-bold text-white mb-2">500+</div>
+                <div className="text-white/80 font-light text-sm md:text-base">{t('home.featuredServices')}</div>
               </div>
-              <div className="glass-card px-8 py-6 rounded-xl">
-                <div className="text-4xl md:text-5xl font-display font-bold text-white mb-2">10,000+</div>
-                <div className="text-white/80 font-light">{t('home.happyCelebrations')}</div>
+              <div className="glass-card px-6 py-5 md:px-8 md:py-6 rounded-xl">
+                <div className="text-3xl md:text-4xl lg:text-5xl font-display font-bold text-white mb-2">10,000+</div>
+                <div className="text-white/80 font-light text-sm md:text-base">{t('home.happyCelebrations')}</div>
               </div>
             </div>
           </div>
