@@ -74,7 +74,7 @@ export default function Home() {
         {/* Background Image - Mobile Optimized */}
         <div 
           className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-          style={{ backgroundImage: 'url(/images/hero-wedding.jpg)' }}
+          style={{ backgroundImage: 'url(/images/hero-wedding-chandelier.jpg)' }}
         />
         
         {/* Warm overlay for text readability */}
