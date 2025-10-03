@@ -11,8 +11,10 @@ export default function Footer() {
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8 md:gap-8">
           {/* Company Info */}
           <div className="space-y-4">
-            <Link to="/" className="flex items-center space-x-2 transition-elegant hover:scale-105">
-              <img src={jashnLogo} alt="Jashn" className="h-8 w-auto" />
+            <Link to="/" className="inline-block transition-elegant hover:scale-105">
+              <div className="inline-block bg-white rounded-xl p-3 shadow-soft">
+                <img src={jashnLogo} alt="Jashn" className="h-8 w-auto" />
+              </div>
             </Link>
             <p className="text-white/80 text-sm">
               {t('footer.companyDescription')}
