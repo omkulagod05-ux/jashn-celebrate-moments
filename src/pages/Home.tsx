@@ -70,9 +70,15 @@ export default function Home() {
       />
       
       {/* Hero Section */}
-      <section className="relative overflow-hidden bg-gradient-hero py-32 md:py-40">
+      <section className="relative overflow-hidden py-32 md:py-40">
+        {/* Background Image - Mobile Optimized */}
+        <div 
+          className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+          style={{ backgroundImage: 'url(/images/hero-wedding.jpg)' }}
+        />
+        
         {/* Warm overlay for text readability */}
-        <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-black/30 to-background"></div>
+        <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/50 to-background"></div>
         
         <div className="container mx-auto px-4 md:px-6 relative z-10">
           <div className="max-w-5xl mx-auto text-center animate-fade-in">
