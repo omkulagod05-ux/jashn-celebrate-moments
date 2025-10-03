@@ -122,7 +122,7 @@ export default function Home() {
             <h2 className="text-3xl md:text-4xl lg:text-5xl font-display font-bold mb-6">Ready to Start Planning?</h2>
             <p className="text-lg md:text-xl mb-8 md:mb-12 max-w-2xl mx-auto text-white/90">Let us help you find the perfect venue for your celebration</p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-              <Button size="lg" variant="secondary" className="w-full sm:w-auto h-14 px-8 text-lg font-bold bg-white text-warm-maroon hover:bg-warm-cream transition-elegant shadow-large" asChild>
+              <Button size="lg" className="w-full sm:w-auto h-14 px-8 text-lg font-bold bg-warm-orange text-white hover:bg-warm-orange/90 transition-elegant shadow-lg" asChild>
                 <Link to="/smart-match"><Sparkles className="mr-2 h-5 w-5" />Smart Match</Link>
               </Button>
               <Button size="lg" variant="outline" className="w-full sm:w-auto h-14 px-8 text-lg font-bold bg-white/20 backdrop-blur-sm border-2 border-white text-white hover:bg-white hover:text-warm-maroon transition-elegant shadow-lg" asChild>
