@@ -83,7 +83,7 @@ export default function Home() {
         <div className="container mx-auto px-4 md:px-6 relative z-10">
           <div className="max-w-5xl mx-auto text-center animate-fade-in">
             <h1 className="text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-display font-black text-white text-balance mb-6 leading-tight tracking-tight">
-              Celebrate Without Stress — <span className="text-accent">Discover Venues</span> You'll Love
+              Celebrate Without Stress — <span className="text-gradient-secondary">Discover Venues</span> You'll Love
             </h1>
             <p className="text-lg sm:text-xl md:text-2xl lg:text-3xl text-white/90 mb-8 md:mb-12 text-balance font-light">
               Find your perfect <em className="font-serif">jagah</em> for magical moments ✨
