@@ -125,7 +125,7 @@ export default function Home() {
               <Button size="lg" variant="secondary" className="w-full sm:w-auto h-14 px-8 text-lg font-bold bg-white text-warm-maroon hover:bg-warm-cream transition-elegant shadow-large" asChild>
                 <Link to="/smart-match"><Sparkles className="mr-2 h-5 w-5" />Smart Match</Link>
               </Button>
-              <Button size="lg" variant="outline" className="w-full sm:w-auto h-14 px-8 text-lg font-bold border-2 border-white text-white hover:bg-white hover:text-warm-maroon transition-elegant" asChild>
+              <Button size="lg" variant="outline" className="w-full sm:w-auto h-14 px-8 text-lg font-bold bg-white/20 backdrop-blur-sm border-2 border-white text-white hover:bg-white hover:text-warm-maroon transition-elegant shadow-lg" asChild>
                 <Link to="/find-venues"><Search className="mr-2 h-5 w-5" />Browse Venues</Link>
               </Button>
             </div>

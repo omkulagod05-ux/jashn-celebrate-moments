@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { MapPin, Users, Heart, Phone } from "lucide-react";
+import { MapPin, Users, Heart, Phone, Eye } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/hooks/useAuth";
@@ -139,7 +139,7 @@ export default function VenueServiceCard({ listing, onInquiryClick }: VenueServi
             className="flex-1 border-warm-maroon text-warm-maroon hover:bg-warm-maroon hover:text-white touch-target"
             onClick={() => navigate(detailPath)}
           >
-            <Phone className="h-4 w-4 mr-2" />
+            <Eye className="h-4 w-4 mr-2" />
             View Details
           </Button>
           <Button
