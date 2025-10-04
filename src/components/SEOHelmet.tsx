@@ -96,7 +96,7 @@ export const generateBreadcrumbStructuredData = (breadcrumbs: Array<{name: strin
       "@type": "ListItem",
       "position": index + 1,
       "name": item.name,
-      "item": `${window.location.origin}${item.url}`
+      "item": `https://letsjashn.com${item.url}`
     }))
   };
 };
@@ -108,8 +108,8 @@ export const generateOrganizationStructuredData = () => {
     "@type": "Organization",
     "name": "Jashn",
     "description": "India's leading platform for finding venues and celebration services",
-    "url": window.location.origin,
-    "logo": `${window.location.origin}/jashn-logo.png`,
+    "url": "https://letsjashn.com",
+    "logo": "https://letsjashn.com/favicon.png",
     "sameAs": [
       // Add social media URLs here when available
     ],

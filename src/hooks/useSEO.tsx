@@ -28,7 +28,7 @@ export const useSEO = (seoData: SEOData) => {
     updateMetaTag('og:title', seoData.title, 'property');
     updateMetaTag('og:description', seoData.description, 'property');
     updateMetaTag('og:type', seoData.type || 'website', 'property');
-    updateMetaTag('og:url', `${window.location.origin}${seoData.url || location.pathname}`, 'property');
+    updateMetaTag('og:url', `https://letsjashn.com${seoData.url || location.pathname}`, 'property');
     updateMetaTag('og:image', seoData.image, 'property');
     
     // Update Twitter Card tags
@@ -38,7 +38,7 @@ export const useSEO = (seoData: SEOData) => {
     updateMetaTag('twitter:image', seoData.image, 'name');
     
     // Update canonical URL
-    updateCanonicalUrl(`${window.location.origin}${seoData.url || location.pathname}`);
+    updateCanonicalUrl(`https://letsjashn.com${seoData.url || location.pathname}`);
     
     // Add structured data
     if (seoData.structuredData) {

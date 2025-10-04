@@ -11,7 +11,7 @@ export interface SEOData {
 }
 
 export const generateSitemap = async (): Promise<string> => {
-  const baseUrl = window.location.origin;
+  const baseUrl = 'https://letsjashn.com';
   const now = new Date().toISOString();
   
   try {
@@ -58,7 +58,7 @@ ${allPages.map(page => `  <url>
 };
 
 export const generateRobotsTxt = (): string => {
-  const baseUrl = window.location.origin;
+  const baseUrl = 'https://letsjashn.com';
   
   return `User-agent: *
 Allow: /
@@ -98,8 +98,8 @@ export const generateVenueStructuredData = (venue: any) => {
       "addressLocality": venue.city,
       "addressCountry": "IN"
     } : undefined,
-    "url": `${window.location.origin}/venue/${venue.slug}`,
-    "image": venue.images?.[0] ? `${window.location.origin}${venue.images[0]}` : undefined,
+    "url": `https://letsjashn.com/venue/${venue.slug}`,
+    "image": venue.images?.[0] ? `https://letsjashn.com${venue.images[0]}` : undefined,
     "maximumAttendeeCapacity": venue.capacity,
     "amenityFeature": venue.amenities?.map((amenity: string) => ({
       "@type": "LocationFeatureSpecification",
@@ -126,8 +126,8 @@ export const generateServiceStructuredData = (service: any) => {
       "addressLocality": service.city,
       "addressCountry": "IN"
     } : undefined,
-    "url": `${window.location.origin}/service/${service.slug}`,
-    "image": service.images?.[0] ? `${window.location.origin}${service.images[0]}` : undefined,
+    "url": `https://letsjashn.com/service/${service.slug}`,
+    "image": service.images?.[0] ? `https://letsjashn.com${service.images[0]}` : undefined,
     "priceRange": service.starting_price ? `₹${service.starting_price}+` : undefined,
     "serviceType": service.category,
     "aggregateRating": service.averageRating ? {
@@ -150,7 +150,7 @@ export const generateBreadcrumbStructuredData = (breadcrumbs: Array<{name: strin
       "@type": "ListItem",
       "position": index + 1,
       "name": crumb.name,
-      "item": `${window.location.origin}${crumb.url}`
+      "item": `https://letsjashn.com${crumb.url}`
     }))
   };
 };
@@ -161,8 +161,8 @@ export const generateOrganizationStructuredData = () => {
     "@type": "Organization",
     "name": "Jashn",
     "description": "India's premier event venue and service provider marketplace",
-    "url": window.location.origin,
-    "logo": `${window.location.origin}/jashn-logo.png`,
+    "url": "https://letsjashn.com",
+    "logo": "https://letsjashn.com/favicon.png",
     "contactPoint": {
       "@type": "ContactPoint",
       "contactType": "customer service",
@@ -170,10 +170,7 @@ export const generateOrganizationStructuredData = () => {
       "availableLanguage": ["en", "hi", "bn", "gu", "mr", "ta", "te"]
     },
     "sameAs": [
-      "https://www.facebook.com/jashn",
-      "https://www.instagram.com/jashn",
-      "https://twitter.com/jashn",
-      "https://www.linkedin.com/company/jashn"
+      "https://www.instagram.com/lets.jashn"
     ]
   };
 };

@@ -2,7 +2,7 @@ User-agent: *
 Allow: /
 
 # Sitemaps
-Sitemap: https://lovable.dev/sitemap.xml
+Sitemap: https://letsjashn.com/sitemap.xml
 
 # Crawl-delay for respectful crawling
 Crawl-delay: 1
