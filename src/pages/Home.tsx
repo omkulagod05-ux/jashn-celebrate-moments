@@ -27,9 +27,9 @@ export default function Home() {
         {/* Hero Section */}
         <section 
           className="relative min-h-[85vh] md:min-h-[90vh] flex items-center justify-center bg-cover bg-center bg-no-repeat overflow-hidden py-20 md:py-28"
-          style={{ backgroundImage: 'url(/images/hero-wedding-chandelier.jpg)' }}
+          style={{ backgroundImage: 'url(/images/hero-celebration.jpg)' }}
         >
-          <div className="absolute inset-0 bg-gradient-to-b from-warm-maroon/85 via-warm-maroon/80 to-warm-maroon/95 brightness-90"></div>
+          <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/50 to-black/70"></div>
           
           <div className="container mx-auto px-4 md:px-6 relative z-10">
             <div className="max-w-5xl mx-auto text-center animate-fade-in">
