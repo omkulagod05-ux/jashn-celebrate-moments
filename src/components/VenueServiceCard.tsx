@@ -137,7 +137,7 @@ export default function VenueServiceCard({ listing, onInquiryClick }: VenueServi
           <Button
             variant="outline"
             className="flex-1 border-warm-maroon text-warm-maroon hover:bg-warm-maroon hover:text-white touch-target"
-            onClick={() => navigate(detailPath)}
+            onClick={() => navigate(`/venue/${listing.slug}`)}
           >
             <Eye className="h-4 w-4 mr-2" />
             View Details
