@@ -96,7 +96,7 @@ export default function Navbar() {
       </Link>
       
       <DropdownMenu>
-        <DropdownMenuTrigger className="text-warm-maroon hover:text-warm-orange transition-smooth font-medium">
+        <DropdownMenuTrigger className=" text-start text-warm-maroon hover:text-warm-orange transition-smooth font-medium">
           {t('nav.cities')}
         </DropdownMenuTrigger>
         <DropdownMenuContent align="start" className="w-40 bg-cream/95 backdrop-blur-lg border-warm-orange/20">
