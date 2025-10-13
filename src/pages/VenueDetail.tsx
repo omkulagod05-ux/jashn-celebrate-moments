@@ -10,18 +10,19 @@ import { InquiryModal } from '@/components/InquiryModal';
 import { ReviewsSection } from '@/components/ReviewsSection';
 import { AvailabilityChecker } from '@/components/AvailabilityChecker';
 import { useToast } from '@/hooks/use-toast';
-import { 
-  MapPin, 
-  Users, 
-  Star, 
-  Phone, 
-  Globe, 
+import {
+  MapPin,
+  Users,
+  Star,
+  Phone,
+  Globe,
   Calendar,
   Heart,
   Share2,
   ChevronLeft,
   ChevronRight,
-  Verified
+  Verified,
+  PhoneCall
 } from 'lucide-react';
 
 interface Listing {
@@ -49,7 +50,7 @@ const VenueDetail = () => {
   const navigate = useNavigate();
   const { user } = useAuth();
   const { toast } = useToast();
-  
+
   const [listing, setListing] = useState<Listing | null>(null);
   const [loading, setLoading] = useState(true);
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
@@ -76,7 +77,7 @@ const VenueDetail = () => {
 
       if (error) throw error;
       setListing(data);
-      
+
       // Track view analytics
       if (data) {
         await supabase.from('analytics_events').insert({
@@ -100,14 +101,14 @@ const VenueDetail = () => {
 
   const checkWishlistStatus = async () => {
     if (!user || !listing) return;
-    
+
     const { data } = await supabase
       .from('wishlists')
       .select('id')
       .eq('user_id', user.id)
       .eq('listing_id', listing.id)
       .maybeSingle();
-      
+
     setIsWishlisted(!!data);
   };
 
@@ -156,7 +157,7 @@ const VenueDetail = () => {
         listing_id: listing.id,
         user_id: user?.id || null
       });
-      
+
       window.open(`tel:${listing.profiles.phone}`, '_self');
     }
   };
@@ -164,7 +165,7 @@ const VenueDetail = () => {
 
   const nextImage = () => {
     if (listing?.images) {
-      setCurrentImageIndex((prev) => 
+      setCurrentImageIndex((prev) =>
         prev === listing.images.length - 1 ? 0 : prev + 1
       );
     }
@@ -172,7 +173,7 @@ const VenueDetail = () => {
 
   const prevImage = () => {
     if (listing?.images) {
-      setCurrentImageIndex((prev) => 
+      setCurrentImageIndex((prev) =>
         prev === 0 ? listing.images.length - 1 : prev - 1
       );
     }
@@ -234,9 +235,8 @@ const VenueDetail = () => {
               {listing.images.map((_, index) => (
                 <button
                   key={index}
-                  className={`w-2 h-2 rounded-full ${
-                    index === currentImageIndex ? 'bg-white' : 'bg-white/50'
-                  }`}
+                  className={`w-2 h-2 rounded-full ${index === currentImageIndex ? 'bg-white' : 'bg-white/50'
+                    }`}
                   onClick={() => setCurrentImageIndex(index)}
                 />
               ))}
@@ -264,11 +264,18 @@ const VenueDetail = () => {
                   </Badge>
                 )}
               </div>
-              
-              <div className="flex items-center gap-4 text-muted-foreground mb-4">
+
+              <div className="flex flex-col md:flex-row items-start md:gap-4 gap-2 text-muted-foreground mb-4">
                 <div className="flex items-center gap-1">
                   <MapPin className="h-4 w-4" />
-                  <span>{listing.city}</span>
+                  <a
+                    href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(listing.city + " HSR layout Sarjapur Signals")}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="line-clamp-1 underline-offset-1 underline hover:text-blue-600 transition-colors"
+                  >
+                    {listing.city} HSR layout Sarjapur Signals
+                  </a>
                 </div>
                 {listing.capacity && (
                   <div className="flex items-center gap-1">
@@ -326,7 +333,7 @@ const VenueDetail = () => {
             )}
 
             {/* Location */}
-            <div>
+            {/* <div>
               <h2 className="text-xl font-semibold mb-3">Location</h2>
               <p className="text-muted-foreground mb-3">{listing.address}</p>
               {listing.google_map_url && (
@@ -337,7 +344,7 @@ const VenueDetail = () => {
                   </a>
                 </Button>
               )}
-            </div>
+            </div> */}
           </div>
 
           {/* Sidebar */}
@@ -346,14 +353,14 @@ const VenueDetail = () => {
               <CardContent className="p-6">
                 <div className="text-center mb-6">
                   <div className="text-2xl font-bold">
-                    ₹{listing.starting_price?.toLocaleString()} 
+                    ₹{listing.starting_price?.toLocaleString()}
                     <span className="text-sm font-normal text-muted-foreground">onwards</span>
                   </div>
                 </div>
 
                 <div className="space-y-3">
-                  <Button 
-                    className="w-full h-12 touch-target" 
+                  <Button
+                    className="w-full h-12 touch-target"
                     size="lg"
                     onClick={() => setIsInquiryOpen(true)}
                   >
@@ -361,9 +368,9 @@ const VenueDetail = () => {
                   </Button>
 
                   {listing.profiles?.phone && (
-                    <Button 
-                      variant="outline" 
-                      className="w-full h-12 touch-target" 
+                    <Button
+                      variant="outline"
+                      className="w-full h-12 touch-target"
                       size="lg"
                       onClick={handleCallNow}
                     >
@@ -385,7 +392,7 @@ const VenueDetail = () => {
             </Card>
 
             {/* Availability */}
-            <AvailabilityChecker 
+            <AvailabilityChecker
               listingId={listing.id}
               className="lg:sticky lg:top-4"
             />
@@ -420,7 +427,7 @@ const VenueDetail = () => {
           }}
         />
       )}
-      
+
       {/* Reviews Section */}
       <div className="container mx-auto px-4 md:px-6 mt-12">
         <ReviewsSection listingId={listing.id} />
@@ -436,22 +443,22 @@ const VenueDetail = () => {
                 ₹{listing.starting_price?.toLocaleString()}
               </div>
             </div>
-            <Button 
-              className="flex-1 h-12 touch-target" 
+            <Button
+              className="flex-1 h-12 touch-target"
               onClick={() => setIsInquiryOpen(true)}
             >
               Send Inquiry
             </Button>
-            {listing.profiles?.phone && (
-              <Button 
-                variant="outline" 
-                size="icon"
-                className="h-12 w-12 touch-target"
-                onClick={handleCallNow}
-              >
+            <Button
+              variant="outline"
+              size="icon"
+              className="h-12 w-12 touch-target"
+            >
+              <a href={`tel:${listing?.profiles?.phone || 7406935847}`}>
                 <Phone className="h-5 w-5" />
-              </Button>
-            )}
+              </a>
+            </Button>
+
           </div>
         </div>
       </div>

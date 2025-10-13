@@ -30,8 +30,8 @@ export default function VenueServiceCard({ listing, onInquiryClick }: VenueServi
     ? listing.images[0]
     : "/placeholder.svg";
 
-  const detailPath = listing.type === "venue" 
-    ? `/venue-detail/${listing.slug}` 
+  const detailPath = listing.type === "venue"
+    ? `/venue-detail/${listing.slug}`
     : `/service-detail/${listing.slug}`;
 
   const handleWishlistToggle = async (e: React.MouseEvent) => {
@@ -93,9 +93,8 @@ export default function VenueServiceCard({ listing, onInquiryClick }: VenueServi
             aria-label={isWishlisted ? "Remove from wishlist" : "Add to wishlist"}
           >
             <Heart
-              className={`h-5 w-5 transition-colors ${
-                isWishlisted ? "fill-red-500 text-red-500" : "text-warm-maroon"
-              }`}
+              className={`h-5 w-5 transition-colors ${isWishlisted ? "fill-red-500 text-red-500" : "text-warm-maroon"
+                }`}
             />
           </button>
         </div>
@@ -112,7 +111,14 @@ export default function VenueServiceCard({ listing, onInquiryClick }: VenueServi
         <div className="space-y-1.5 mb-4 flex-1">
           <div className="flex items-center gap-2 text-muted-foreground text-sm">
             <MapPin className="h-4 w-4 flex-shrink-0" />
-            <span className="line-clamp-1">{listing.city}</span>
+            <a
+              href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(listing.city + " HSR layout Sarjapur Signals")}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="line-clamp-1 underline-offset-1 underline hover:text-blue-600 transition-colors"
+            >
+              {listing.city} HSR layout Sarjapur Signals
+            </a>
           </div>
 
           {listing.capacity && (
