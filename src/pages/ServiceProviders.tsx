@@ -15,6 +15,8 @@ import { defaultSEO } from '@/hooks/useSEO';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 import { InquiryModal } from '@/components/InquiryModal';
+import MaggicalHeader from '@/components/ui/MagicalHeader';
+import {motion} from "framer-motion"
 
 interface SearchFilters {
   city: string;
@@ -233,42 +235,75 @@ const ServiceProviders = () => {
 
   return (
     <div className="min-h-screen bg-gradient-subtle">
-      <SEOHelmet 
+      <SEOHelmet
         {...defaultSEO.serviceProviders}
         keywords={`${defaultSEO.serviceProviders.keywords}, ${searchTerm}, ${filters.city}`}
         structuredData={generateBreadcrumbStructuredData(breadcrumbs)}
         url="/service-providers"
       />
-      
+
       <div className="container mx-auto px-4 py-8">
-        {/* Header */}
-        <div className="text-center mb-12">
-          <h1 className="font-display text-5xl md:text-6xl font-bold mb-4">
-            Find Your Perfect <span className="text-gradient-warm">Service Providers</span> ✨
-          </h1>
-          <p className="text-warm-gray text-lg md:text-xl max-w-2xl mx-auto">
-            Connect with trusted professionals who make your celebrations truly magical
-          </p>
-        </div>
+
+        <MaggicalHeader star={true} className='font-bold bg-gradient-primary bg-clip-text text-transparent mb-4 text-3xl' title='Find Your Perfect Service Providers ' subtitle='Connect with trusted professionals who make your celebrations truly magical' />
+
 
         {/* Service Categories */}
         <div className="mb-8">
-          <h2 className="text-2xl font-semibold mb-4">{t('serviceProviders.browseByCategory')}</h2>
-          <div className="grid grid-cols-2 md:grid-cols-5 lg:grid-cols-10 gap-4">
-            {serviceCategories.map(category => {
+          <motion.h2
+            className="text-2xl font-semibold mb-4"
+            initial={{ opacity: 0, y: -20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, ease: "easeOut" }}
+            viewport={{ once: true }}
+          >
+            {t('serviceProviders.browseByCategory')}
+          </motion.h2>
+
+          <motion.div
+            className="grid grid-cols-2 md:grid-cols-5 lg:grid-cols-10 gap-4"
+            initial="hidden"
+            whileInView="visible"
+            variants={{
+              hidden: {},
+              visible: { transition: { staggerChildren: 0.05 } },
+            }}
+            viewport={{ once: true }}
+          >
+            {serviceCategories.map((category, index) => {
               const IconComponent = category.icon;
               return (
-                <Card 
-                  key={category.id} 
-                  className={`cursor-pointer transition-elegant hover:-translate-y-1 text-center p-4 bg-cream/50 ${filters.category === category.id ? 'ring-2 ring-warm-orange shadow-warm' : ''}`}
-                  onClick={() => handleFilterChange('category', filters.category === category.id ? '' : category.id)}
+                <motion.div
+                  key={category.id}
+                  variants={{
+                    hidden: { opacity: 0, x: index % 2 === 0 ? -40 : 40 },
+                    visible: {
+                      opacity: 1,
+                      x: 0,
+                      transition: { duration: 0.5, ease: "easeOut" },
+                    },
+                  }}
                 >
-                  <IconComponent className="w-8 h-8 mx-auto mb-2 text-warm-orange" />
-                  <p className="text-xs font-medium text-warm-maroon">{category.label}</p>
-                </Card>
+                  <Card
+                    className={`cursor-pointer transition-elegant hover:-translate-y-1 text-center p-4 bg-cream/50 ${filters.category === category.id
+                        ? 'ring-2 ring-warm-orange shadow-warm'
+                        : ''
+                      }`}
+                    onClick={() =>
+                      handleFilterChange(
+                        'category',
+                        filters.category === category.id ? '' : category.id
+                      )
+                    }
+                  >
+                    <IconComponent className="w-8 h-8 mx-auto mb-2 text-warm-orange" />
+                    <p className="text-xs font-medium text-warm-maroon">
+                      {category.label}
+                    </p>
+                  </Card>
+                </motion.div>
               );
             })}
-          </div>
+          </motion.div>
         </div>
 
         {/* Advanced Search */}
@@ -327,10 +362,10 @@ const ServiceProviders = () => {
                 <Card key={provider.id} className="overflow-hidden transition-elegant hover:-translate-y-1 hover:shadow-warm bg-cream/30">
                   <div className="relative">
                     {provider.images[0] && (
-                      <img 
-                        src={provider.images[0]} 
+                      <img
+                        src={provider.images[0]}
                         alt={provider.title}
-                        className={`w-full object-cover ${viewMode === 'grid' ? 'h-48' : 'h-64 md:h-48'}`}
+                        className={`w-full object-cover ${viewMode === 'grid' ? 'h-56' : 'h-64 md:h-56'}`}
                       />
                     )}
                     <div className="absolute top-2 right-2 flex gap-2">
@@ -346,7 +381,7 @@ const ServiceProviders = () => {
                     </div>
                     {provider.category && (
                       <div className="absolute bottom-2 left-2">
-                        <Badge className="bg-cream/95 text-warm-maroon border-warm-orange/20">
+                        <Badge className="bg-cream/95 text-white border-warm-orange/20">
                           <CategoryIcon className="w-3 h-3 mr-1" />
                           {serviceCategories.find(cat => cat.id === provider.category)?.label || provider.category}
                         </Badge>
@@ -373,15 +408,15 @@ const ServiceProviders = () => {
                           </p>
                         )}
                       </div>
-                       <div className={`flex gap-2 ${viewMode === 'list' ? 'md:flex-col md:justify-center md:ml-4' : ''}`}>
-                          <Button variant="outline" size="sm" className="flex-1 transition-elegant hover:-translate-y-0.5 border-warm-maroon/20 text-warm-maroon hover:bg-warm-maroon/5" onClick={() => handleViewDetails(provider)}>
-                            {t('common.viewDetails')}
-                          </Button>
-                          <Button variant="gradient" size="sm" className="flex-1 transition-elegant hover:-translate-y-0.5" onClick={() => handleSendInquiry(provider)}>
-                            <Phone className="w-4 h-4 mr-1" />
-                            {t('common.contact')}
-                          </Button>
-                       </div>
+                      <div className={`flex gap-2 ${viewMode === 'list' ? 'md:flex-col md:justify-center md:ml-4' : ''}`}>
+                        <Button variant="outline" size="sm" className="flex-1 transition-elegant hover:-translate-y-0.5 border-warm-maroon/20 text-warm-maroon hover:bg-warm-maroon/5" onClick={() => handleViewDetails(provider)}>
+                          {t('common.viewDetails')}
+                        </Button>
+                        <Button variant="gradient" size="sm" className="flex-1 transition-elegant hover:-translate-y-0.5" onClick={() => handleSendInquiry(provider)}>
+                          <Phone className="w-4 h-4 mr-1" />
+                          {t('common.contact')}
+                        </Button>
+                      </div>
                     </div>
                   </CardContent>
                 </Card>
