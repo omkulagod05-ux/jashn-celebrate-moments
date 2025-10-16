@@ -22,75 +22,68 @@ export default function Footer() {
           </div>
 
           {/* Quick Links */}
-          <div className="space-y-4">
-            <h3 className="font-display font-semibold text-base md:text-lg mb-3 md:mb-4 text-white">{t('footer.company')}</h3>
-            <nav className="flex flex-col space-y-2 md:space-y-3 text-sm">
-              <Link to="/find-venues" className="text-white/80 hover:text-white transition-elegant">
-                {t('nav.findVenues')}
-              </Link>
-              <Link to="/service-providers" className="text-white/80 hover:text-white transition-elegant">
-                {t('nav.serviceProviders')}
-              </Link>
-              <Link to="/smart-match" className="text-white/80 hover:text-white transition-elegant">
-                {t('nav.smartMatch')}
-              </Link>
-              <Link to="/how-it-works" className="text-white/80 hover:text-white transition-elegant">
-                {t('nav.howItWorks')}
-              </Link>
-            </nav>
+          <div className="grid grid-cols-2 md:grid-cols-3 w-full gap-5">
+            <div className="space-y-4">
+              <h3 className="font-display font-semibold text-base md:text-lg mb-3 md:mb-4 text-white">{t('footer.company')}</h3>
+              <nav className="flex flex-col space-y-2 md:space-y-3 text-sm">
+                <Link to="/find-venues" className="text-white/80 hover:text-white transition-elegant">
+                  {t('nav.findVenues')}
+                </Link>
+                <Link to="/service-providers" className="text-white/80 hover:text-white transition-elegant">
+                  {t('nav.serviceProviders')}
+                </Link>
+                <Link to="/smart-match" className="text-white/80 hover:text-white transition-elegant">
+                  {t('nav.smartMatch')}
+                </Link>
+                <Link to="/how-it-works" className="text-white/80 hover:text-white transition-elegant">
+                  {t('nav.howItWorks')}
+                </Link>
+              </nav>
+            </div>
+
+            {/* For Business */}
+            <div className="space-y-4">
+              <h3 className="font-display font-semibold text-base md:text-lg mb-3 md:mb-4 text-white">{t('footer.forBusiness')}</h3>
+              <nav className="flex flex-col space-y-2 md:space-y-3 text-sm">
+                <Link to="/list-venue" className="text-white/80 hover:text-white transition-elegant">
+                  {t('footer.listYourBusiness')}
+                </Link>
+                <Link to="/list-service" className="text-white/80 hover:text-white transition-elegant">
+                  {t('nav.listService')}
+                </Link>
+                <Link to="/dashboard" className="text-white/80 hover:text-white transition-elegant">
+                  {t('nav.dashboard')}
+                </Link>
+              </nav>
+            </div>
+
+            {/* Support */}
+            <div className="space-y-4">
+              <h3 className="font-display font-semibold text-base md:text-lg mb-3 md:mb-4 text-white">{t('footer.support')}</h3>
+              <nav className="flex flex-col space-y-2 md:space-y-3 text-sm">
+                <Link to="/contact-us" className="text-white/80 hover:text-white transition-elegant">
+                  {t('nav.contactUs')}
+                </Link>
+                <Link to="/terms" className="text-white/80 hover:text-white transition-elegant">
+                  {t('footer.termsConditions')}
+                </Link>
+                <a href="mailto:letsjashnn@gmail.com" className="text-white/80 hover:text-white transition-elegant flex items-center gap-2">
+                  <Mail className="h-4 w-4" />
+                  letsjashnn@gmail.com
+                </a>
+                <a href="tel:+918050439798" className="text-white/80 hover:text-white transition-elegant flex items-center gap-2">
+                  <Phone className="h-4 w-4" />
+                  +91 8050439798
+                </a>
+                <a href="https://www.instagram.com/lets.jashn/" target="_blank" rel="noopener noreferrer" className="text-white/80 hover:text-white transition-elegant flex items-center gap-2">
+                  <Instagram className="h-4 w-4" />
+                  @lets.jashn
+                </a>
+              </nav>
+            </div>
           </div>
 
-          {/* For Business */}
-          <div className="space-y-4">
-            <h3 className="font-display font-semibold text-base md:text-lg mb-3 md:mb-4 text-white">{t('footer.forBusiness')}</h3>
-            <nav className="flex flex-col space-y-2 md:space-y-3 text-sm">
-              <Link to="/list-venue" className="text-white/80 hover:text-white transition-elegant">
-                {t('footer.listYourBusiness')}
-              </Link>
-              <Link to="/list-service" className="text-white/80 hover:text-white transition-elegant">
-                {t('nav.listService')}
-              </Link>
-              <Link to="/dashboard" className="text-white/80 hover:text-white transition-elegant">
-                {t('nav.dashboard')}
-              </Link>
-            </nav>
-          </div>
-
-          {/* Support */}
-          <div className="space-y-4">
-            <h3 className="font-display font-semibold text-base md:text-lg mb-3 md:mb-4 text-white">{t('footer.support')}</h3>
-            <nav className="flex flex-col space-y-2 md:space-y-3 text-sm">
-              <Link to="/contact-us" className="text-white/80 hover:text-white transition-elegant">
-                {t('nav.contactUs')}
-              </Link>
-              <Link to="/terms" className="text-white/80 hover:text-white transition-elegant">
-                {t('footer.termsConditions')}
-              </Link>
-              <a href="mailto:letsjashnn@gmail.com" className="text-white/80 hover:text-white transition-elegant flex items-center gap-2">
-                <Mail className="h-4 w-4" />
-                letsjashnn@gmail.com
-              </a>
-              <a href="tel:+918050439798" className="text-white/80 hover:text-white transition-elegant flex items-center gap-2">
-                <Phone className="h-4 w-4" />
-                +91 8050439798
-              </a>
-              <a href="https://www.instagram.com/lets.jashn/" target="_blank" rel="noopener noreferrer" className="text-white/80 hover:text-white transition-elegant flex items-center gap-2">
-                <Instagram className="h-4 w-4" />
-                @lets.jashn
-              </a>
-            </nav>
-          </div>
-        </div>
-
-        <div className="border-t border-white/10 mt-8 pt-6 md:pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
-          <p className="text-white/80 text-sm text-center md:text-left">
-            {t('footer.copyright')}
-          </p>
-          <div className="flex items-center gap-2">
-            <span className="text-white/80 text-sm">{t('footer.madeWith')}</span>
-            <Heart className="h-5 w-5 text-white fill-current animate-pulse" />
-            <span className="text-white/80 text-sm">{t('footer.madeWithLove')}</span>
-          </div>
+         
         </div>
       </div>
     </footer>

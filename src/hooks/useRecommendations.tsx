@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useAuth } from './useAuth';
 import { supabase } from '@/integrations/supabase/client';
+import { RecommendedListing } from '@/lib/types';
 
 interface ViewedListing {
   listing_id: string;
@@ -8,22 +9,12 @@ interface ViewedListing {
   listing?: any;
 }
 
-interface RecommendedListing {
-  id: string;
-  title: string;
-  type: string;
-  city: string;
-  starting_price: number;
-  capacity: number;
-  images: any[];
-  score: number;
-  reason: string;
-}
+
 
 export const useRecommendations = () => {
   const { user } = useAuth();
   const [viewHistory, setViewHistory] = useState<ViewedListing[]>([]);
-  const [recommendations, setRecommendations] = useState<RecommendedListing[]>([]);
+  const [recommendations, setRecommendations] = useState<[]>([]);
   const [similarVenues, setSimilarVenues] = useState<RecommendedListing[]>([]);
   const [loading, setLoading] = useState(true);
 

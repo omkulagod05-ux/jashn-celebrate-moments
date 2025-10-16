@@ -12,26 +12,13 @@ import { useAuth } from '@/hooks/useAuth';
 import { useUserPreferences } from '@/hooks/useUserPreferences';
 import { useRecommendations } from '@/hooks/useRecommendations';
 import SearchAutocomplete from '@/components/ui/search-autocomplete';
+import SmartMatchResults from '@/components/smart-match/PRecommendation';
+import { MatchForm, MatchResult } from '@/lib/types';
+import SmartMatchList from '@/components/smart-match/SmartMatchResult';
+import UserPreferencesCard from '@/components/smart-match/UserPreferenceCard';
+import MaggicalHeader from '@/components/ui/MagicalHeader';
 
-interface MatchForm {
-  occasion: string;
-  date: string;
-  guests: string;
-  budget: string;
-  city: string;
-}
 
-interface MatchResult {
-  id: string;
-  title: string;
-  type: string;
-  city: string;
-  starting_price: number;
-  capacity: number;
-  images: any[];
-  matchPercentage: number;
-  matchReasons: string[];
-}
 
 const SmartMatch = () => {
   const [form, setForm] = useState<MatchForm>({
@@ -44,7 +31,7 @@ const SmartMatch = () => {
   const [results, setResults] = useState<MatchResult[]>([]);
   const [loading, setLoading] = useState(false);
   const [showRecommendations, setShowRecommendations] = useState(false);
-  
+
   const { toast } = useToast();
   const { user } = useAuth();
   const { userBehavior, trackPreference, getPersonalizedWeight } = useUserPreferences();
@@ -133,7 +120,7 @@ const SmartMatch = () => {
     if (user && userBehavior) {
       const personalWeight = getPersonalizedWeight(listing);
       personalizedScore = score * personalWeight;
-      
+
       if (personalWeight > 1.2) {
         reasons.push('Matches your preferences');
       }
@@ -150,10 +137,10 @@ const SmartMatch = () => {
     if (!listingCity || !searchCity) return 0;
     const listing = listingCity.toLowerCase().trim();
     const search = searchCity.toLowerCase().trim();
-    
+
     if (listing === search) return 1;
     if (listing.includes(search) || search.includes(listing)) return 0.9;
-    
+
     // Simple fuzzy matching
     const distance = levenshteinDistance(listing, search);
     const maxLength = Math.max(listing.length, search.length);
@@ -162,15 +149,15 @@ const SmartMatch = () => {
 
   const calculateCapacityMatch = (listingCapacity: number, guestCount: number): number => {
     if (!listingCapacity || !guestCount) return 0;
-    
+
     if (guestCount <= listingCapacity && guestCount >= listingCapacity * 0.5) {
       return 1; // Perfect range
     }
-    
+
     if (guestCount <= listingCapacity) {
       return 0.8; // Under capacity but acceptable
     }
-    
+
     // Over capacity penalty
     const overCapacity = (guestCount - listingCapacity) / listingCapacity;
     return Math.max(0, 1 - overCapacity);
@@ -178,9 +165,9 @@ const SmartMatch = () => {
 
   const calculateBudgetMatch = (listingPrice: number, budgetRange: string): number => {
     if (!listingPrice || !budgetRange) return 0;
-    
+
     const [minBudget, maxBudget] = budgetRange.split('-').map(b => parseInt(b.replace('+', '')));
-    
+
     if (maxBudget) {
       if (listingPrice <= maxBudget && listingPrice >= minBudget) return 1;
       if (listingPrice <= maxBudget * 1.2) return 0.8;
@@ -190,7 +177,7 @@ const SmartMatch = () => {
       if (listingPrice >= minBudget) return 1;
       if (listingPrice >= minBudget * 0.8) return 0.8;
     }
-    
+
     return 0;
   };
 
@@ -203,7 +190,7 @@ const SmartMatch = () => {
 
   const calculateAmenityScore = (listing: any, occasion: string): number => {
     if (!listing.amenities || !Array.isArray(listing.amenities)) return 0.5;
-    
+
     // Define occasion-specific important amenities
     const occasionAmenities: { [key: string]: string[] } = {
       'Wedding': ['sound_system', 'decoration', 'catering', 'parking', 'ac'],
@@ -211,23 +198,23 @@ const SmartMatch = () => {
       'Birthday Party': ['sound_system', 'decoration', 'parking', 'photography'],
       'Anniversary': ['decoration', 'sound_system', 'catering', 'parking'],
     };
-    
+
     const importantAmenities = occasionAmenities[occasion] || [];
     if (importantAmenities.length === 0) return 0.7;
-    
+
     const matchingAmenities = listing.amenities.filter((amenity: string) =>
       importantAmenities.includes(amenity)
     );
-    
+
     return matchingAmenities.length / importantAmenities.length;
   };
 
   const levenshteinDistance = (str1: string, str2: string): number => {
     const matrix = Array(str2.length + 1).fill(null).map(() => Array(str1.length + 1).fill(null));
-    
+
     for (let i = 0; i <= str1.length; i++) matrix[0][i] = i;
     for (let j = 0; j <= str2.length; j++) matrix[j][0] = j;
-    
+
     for (let j = 1; j <= str2.length; j++) {
       for (let i = 1; i <= str1.length; i++) {
         const indicator = str1[i - 1] === str2[j - 1] ? 0 : 1;
@@ -238,7 +225,7 @@ const SmartMatch = () => {
         );
       }
     }
-    
+
     return matrix[str2.length][str1.length];
   };
 
@@ -254,7 +241,7 @@ const SmartMatch = () => {
 
     setLoading(true);
     setShowRecommendations(false);
-    
+
     try {
       // Enhanced search with better filtering
       const { data: listings, error } = await supabase
@@ -345,6 +332,7 @@ const SmartMatch = () => {
     if (user) {
       await trackView(result.id);
     }
+    console.log('Result clicked:', result)
     // Navigate to listing detail page
     window.open(`/venue/${result.id}`, '_blank');
   };
@@ -353,14 +341,7 @@ const SmartMatch = () => {
     <div className="min-h-screen bg-gradient-subtle">
       <div className="container mx-auto px-4 py-8">
         {/* Header */}
-        <div className="text-center mb-8">
-          <h1 className="text-4xl font-bold bg-gradient-primary bg-clip-text text-transparent mb-4">
-            Smart Match
-          </h1>
-          <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-            Tell us about your celebration and we'll find the perfect venues and services for you
-          </p>
-        </div>
+        <MaggicalHeader subtitle="Tell us about your celebration and we'll find the perfect venues and services for you" title="Smart Match" />
 
         {/* Search Form */}
         <Card className="max-w-4xl mx-auto mb-8">
@@ -459,7 +440,7 @@ const SmartMatch = () => {
               </div>
             </div>
 
-            <Button 
+            <Button
               onClick={handleSearch}
               disabled={loading}
               className="w-full"
@@ -471,187 +452,19 @@ const SmartMatch = () => {
         </Card>
 
         {/* User Behavior Insights */}
-        {userBehavior && user && (
-          <Card className="max-w-4xl mx-auto mb-8">
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <TrendingUp className="w-5 h-5" />
-                Your Preferences
-              </CardTitle>
-              <CardDescription>
-                Based on your search and browsing history
-              </CardDescription>
-            </CardHeader>
-            <CardContent>
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                <div>
-                  <Label className="text-sm font-medium">Preferred Cities</Label>
-                  <div className="flex flex-wrap gap-1 mt-1">
-                    {userBehavior.preferredCities.slice(0, 3).map(city => (
-                      <Badge key={city} variant="secondary" className="text-xs">{city}</Badge>
-                    ))}
-                  </div>
-                </div>
-                <div>
-                  <Label className="text-sm font-medium">Occasions</Label>
-                  <div className="flex flex-wrap gap-1 mt-1">
-                    {userBehavior.preferredOccasions.slice(0, 2).map(occasion => (
-                      <Badge key={occasion} variant="secondary" className="text-xs">{occasion}</Badge>
-                    ))}
-                  </div>
-                </div>
-                <div>
-                  <Label className="text-sm font-medium">Typical Guest Count</Label>
-                  <p className="text-sm text-muted-foreground mt-1">
-                    Around {userBehavior.capacityTrend} guests
-                  </p>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-        )}
-
-        {/* Results */}
-        {results.length > 0 && (
-          <div className="max-w-6xl mx-auto">
-            <div className="flex items-center justify-between mb-6">
-              <h2 className="text-2xl font-semibold">
-                Your Smart Matches ({results.length} found)
-              </h2>
-              {user && (
-                <Badge variant="outline" className="text-sm">
-                  <Sparkles className="w-3 h-3 mr-1" />
-                  Personalized for you
-                </Badge>
-              )}
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {results.map(result => (
-                <Card 
-                  key={result.id} 
-                  className="overflow-hidden hover-scale cursor-pointer"
-                  onClick={() => handleResultClick(result)}
-                >
-                  <div className="relative">
-                    {result.images[0] && (
-                      <img 
-                        src={result.images[0]} 
-                        alt={result.title}
-                        className="w-full h-48 object-cover"
-                      />
-                    )}
-                    <div className="absolute top-2 right-2">
-                      <Badge 
-                        variant={result.matchPercentage >= 80 ? "default" : "secondary"}
-                        className="text-sm font-semibold"
-                      >
-                        {result.matchPercentage}% Match
-                      </Badge>
-                    </div>
-                    {result.matchPercentage >= 90 && (
-                      <div className="absolute top-2 left-2">
-                        <Badge variant="default" className="bg-gradient-primary text-xs">
-                          <Sparkles className="w-3 h-3 mr-1" />
-                          Perfect Match
-                        </Badge>
-                      </div>
-                    )}
-                  </div>
-                  <CardContent className="p-4">
-                    <h3 className="font-semibold text-lg mb-2">{result.title}</h3>
-                    <div className="space-y-2 text-sm text-muted-foreground">
-                      <p className="flex items-center gap-2">
-                        <MapPin className="w-4 h-4" />
-                        {result.city}
-                      </p>
-                      <p className="flex items-center gap-2">
-                        <Users className="w-4 h-4" />
-                        Capacity: {result.capacity}
-                      </p>
-                      <p className="flex items-center gap-2">
-                        <DollarSign className="w-4 h-4" />
-                        Starting from ₹{result.starting_price?.toLocaleString()}
-                      </p>
-                    </div>
-                    <div className="mt-3">
-                      <p className="text-xs font-medium text-primary mb-1">Why it's a great match:</p>
-                      <ul className="text-xs text-muted-foreground">
-                        {result.matchReasons.map((reason, idx) => (
-                          <li key={idx}>• {reason}</li>
-                        ))}
-                      </ul>
-                    </div>
-                  </CardContent>
-                </Card>
-              ))}
-            </div>
-          </div>
-        )}
+        <UserPreferencesCard userBehavior={userBehavior} user={user} />
+        <SmartMatchList handleResultClick={handleResultClick} results={results} />
 
         {/* Personalized Recommendations */}
-        {(showRecommendations || (results.length === 0 && !loading)) && recommendations.length > 0 && (
-          <div className="max-w-6xl mx-auto">
-            <div className="flex items-center gap-2 mb-6">
-              <Heart className="w-5 h-5 text-primary" />
-              <h2 className="text-2xl font-semibold">Recommendations for You</h2>
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {recommendations.slice(0, 6).map(rec => (
-                <Card 
-                  key={rec.id} 
-                  className="overflow-hidden hover-scale cursor-pointer"
-                  onClick={() => {
-                    if (user) trackView(rec.id);
-                    window.open(`/venue/${rec.id}`, '_blank');
-                  }}
-                >
-                  <div className="relative">
-                    {rec.images[0] && (
-                      <img 
-                        src={rec.images[0]} 
-                        alt={rec.title}
-                        className="w-full h-48 object-cover"
-                      />
-                    )}
-                    <div className="absolute top-2 right-2">
-                      <Badge variant="outline" className="bg-background/80 text-xs">
-                        <TrendingUp className="w-3 h-3 mr-1" />
-                        Recommended
-                      </Badge>
-                    </div>
-                  </div>
-                  <CardContent className="p-4">
-                    <h3 className="font-semibold text-lg mb-2">{rec.title}</h3>
-                    <div className="space-y-2 text-sm text-muted-foreground">
-                      <p className="flex items-center gap-2">
-                        <MapPin className="w-4 h-4" />
-                        {rec.city}
-                      </p>
-                      <p className="flex items-center gap-2">
-                        <Users className="w-4 h-4" />
-                        Capacity: {rec.capacity}
-                      </p>
-                      <p className="flex items-center gap-2">
-                        <DollarSign className="w-4 h-4" />
-                        Starting from ₹{rec.starting_price?.toLocaleString()}
-                      </p>
-                    </div>
-                    <div className="mt-3">
-                      <p className="text-xs font-medium text-primary mb-1">Recommended because:</p>
-                      <p className="text-xs text-muted-foreground">{rec.reason}</p>
-                    </div>
-                  </CardContent>
-                </Card>
-              ))}
-            </div>
-          </div>
-        )}
-
-        {results.length === 0 && form.occasion && !loading && (
-          <div className="text-center py-12">
-            <p className="text-muted-foreground">No matches found. Try adjusting your criteria.</p>
-          </div>
-        )}
+        <SmartMatchResults
+          results={results}
+          recommendations={recommendations}
+          showRecommendations={showRecommendations}
+          loading={loading}
+          formOccasion={form.occasion}
+          user={user}
+          trackView={trackView}
+        />
       </div>
     </div>
   );

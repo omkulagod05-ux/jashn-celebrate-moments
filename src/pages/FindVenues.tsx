@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { MapPin, Users, DollarSign, Grid, List, Star, Phone, Heart } from 'lucide-react';
+import { MapPin, Users, DollarSign, Grid, List, Star, Phone, Heart, ChevronDown } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 import { useAdvancedSearch } from '@/hooks/useAdvancedSearch';
@@ -19,6 +19,9 @@ import { useTranslation } from 'react-i18next';
 import { useAIRecommendations } from '@/hooks/useAIRecommendations';
 import { useNavigate } from 'react-router-dom';
 import { InquiryModal } from '@/components/InquiryModal';
+import SmartVoiceSearch from '@/components/venue/SmartPeaker';
+import LiveLocationButton from '@/components/venue/LiveLocation';
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 
 interface SearchFilters {
   city: string;
@@ -63,20 +66,20 @@ const FindVenues = () => {
     amenities: []
   });
   const [showAIRecommendations, setShowAIRecommendations] = useState(false);
-  const [userLocation, setUserLocation] = useState<{lat: number; lng: number; radius: number} | null>(null);
+  const [userLocation, setUserLocation] = useState<{ lat: number; lng: number; radius: number } | null>(null);
   const [isInquiryOpen, setIsInquiryOpen] = useState(false);
   const [selectedVenue, setSelectedVenue] = useState<Venue | null>(null);
   const { toast } = useToast();
 
   // AI-powered recommendations
-  const { 
-    recommendations: aiRecommendations, 
+  const {
+    recommendations: aiRecommendations,
     loading: aiLoading,
-    trackRecommendationInteraction 
-  } = useAIRecommendations({ 
-    listingType: 'venue', 
+    trackRecommendationInteraction
+  } = useAIRecommendations({
+    listingType: 'venue',
     limit: 6,
-    refreshTrigger: filters 
+    refreshTrigger: filters
   });
 
   // Advanced search hook
@@ -92,6 +95,8 @@ const FindVenues = () => {
     searchKeys: ['title', 'city', 'description', 'address'],
     threshold: 0.4
   });
+
+  const distance = ["2", "5", "10", "20", "50", "100"]
 
   const budgetRanges = [
     { label: 'Under ₹25,000', value: '0-25000' },
@@ -191,7 +196,7 @@ const FindVenues = () => {
       // Amenities filter
       if (filters.amenities && filters.amenities.length > 0) {
         const venueAmenities = venue.amenities || [];
-        const hasAllAmenities = filters.amenities.every(amenity => 
+        const hasAllAmenities = filters.amenities.every(amenity =>
           venueAmenities.some((va: any) => va.key === amenity || va === amenity)
         );
         if (!hasAllAmenities) return false;
@@ -253,7 +258,7 @@ const FindVenues = () => {
     setShowAIRecommendations(false);
   };
 
-  const handleLocationFilter = (location: {lat: number; lng: number; radius: number}) => {
+  const handleLocationFilter = (location: { lat: number; lng: number; radius: number }) => {
     setUserLocation(location);
   };
 
@@ -316,13 +321,13 @@ const FindVenues = () => {
 
   return (
     <div className="min-h-screen bg-background">
-      <SEOHelmet 
+      <SEOHelmet
         {...defaultSEO.findVenues}
         keywords={`${defaultSEO.findVenues.keywords}, ${searchTerm}, ${filters.city}`}
         structuredData={generateBreadcrumbStructuredData(breadcrumbs)}
         url="/find-venues"
       />
-      
+
       <div className="container mx-auto px-4 py-8">
         {/* Header */}
         <div className="text-center mb-8 md:mb-12 animate-fade-in px-4">
@@ -335,26 +340,15 @@ const FindVenues = () => {
         </div>
 
         {/* Advanced Search with Voice */}
-        <div className="mb-8">
-          <div className="flex gap-2 items-end">
-            <div className="flex-1">
-              <SearchAutocomplete
-                value={searchTerm}
-                onChange={setSearchTerm}
-                suggestions={suggestions}
-                popularSearches={popularSearches}
-                placeholder={t('findVenues.searchPlaceholder')}
-              />
-            </div>
-            <VoiceSearch 
-              onSearch={handleVoiceSearch}
-              className="mb-1"
-            />
-          </div>
-        </div>
+        <SmartVoiceSearch
+          sendVoiceToFront={(value) => console.log("yes i got in front", value)}
+          onSearch={(query) => console.log("Search triggered for:", query)}
+          onFilterChange={(key, value) => console.log("Filter changed for:", key, value)}
+        />
 
-        {/* Advanced Filters and Map Search */}
-        <div className="grid gap-6 md:grid-cols-2 mb-8">
+
+        {/* Advanced Filters  */}
+        <div className="flex gap-2 py-4 overflow-x-auto">
           <AdvancedFilters
             filters={filters}
             onFilterChange={handleFilterChange}
@@ -363,11 +357,38 @@ const FindVenues = () => {
             amenities={commonAmenities}
             showAmenities={true}
           />
-          <MapSearch
-            venues={venues}
-            onVenueSelect={handleVenueSelect}
-            onLocationFilter={handleLocationFilter}
-          />
+          <LiveLocationButton onLocationFetched={(data) => console.log(data)} />
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button className="flex items-center text-white gap-2 text-warm-maroon hover:text-warm-orange transition-smooth font-medium">
+                <span className='text-white'>Radius</span>
+                <ChevronDown className="h-4 w-4 text-white" />
+              </Button>
+            </DropdownMenuTrigger>
+
+            <DropdownMenuContent
+              align="start"
+              className="bg-white backdrop-blur-lg border border-warm-orange/20 rounded-lg shadow-md"
+            >
+              {distance?.map((category) => (
+                <DropdownMenuItem
+                  key={category}
+                  onSelect={() => {
+                    if (userLocation?.lat && userLocation?.lng) {
+                      setUserLocation({
+                        ...userLocation,
+                        radius: Number(category),
+                      });
+                    }
+                  }}
+                  className="cursor-pointer text-warm-maroon hover:text-warm-orange hover:bg-warm-orange/10 transition"
+                >
+                  {category} km
+                </DropdownMenuItem>
+              ))}
+            </DropdownMenuContent>
+          </DropdownMenu>
+
         </div>
 
         {/* Results Summary */}
@@ -401,8 +422,8 @@ const FindVenues = () => {
               <Card key={venue.id} className="overflow-hidden card-hover group">
                 <div className="relative">
                   {venue.images[0] && (
-                    <img 
-                      src={venue.images[0]} 
+                    <img
+                      src={venue.images[0]}
                       alt={venue.title}
                       className={`w-full object-cover transition-elegant group-hover:scale-110 ${viewMode === 'grid' ? 'h-56' : 'h-64 md:h-48'}`}
                       loading="lazy"
@@ -424,25 +445,25 @@ const FindVenues = () => {
                     </Button>
                   </div>
                 </div>
-                 <CardContent className="p-6">
-                   <div className={`${viewMode === 'list' ? 'md:flex md:justify-between' : ''}`}>
-                     <div className={`${viewMode === 'list' ? 'md:flex-1' : ''}`}>
-                       <h3 className="font-display font-semibold text-xl mb-3 group-hover:text-primary transition-elegant">
-                         <SearchHighlight text={venue.title} searchTerm={searchTerm} />
-                       </h3>
+                <CardContent className="p-6">
+                  <div className={`${viewMode === 'list' ? 'md:flex md:justify-between' : ''}`}>
+                    <div className={`${viewMode === 'list' ? 'md:flex-1' : ''}`}>
+                      <h3 className="font-display font-semibold text-xl mb-3 group-hover:text-primary transition-elegant">
+                        <SearchHighlight text={venue.title} searchTerm={searchTerm} />
+                      </h3>
                       <div className="space-y-2 text-sm text-muted-foreground mb-4">
-                         <p className="flex items-center gap-2">
-                           <MapPin className="w-4 h-4 text-primary" />
-                           <SearchHighlight text={venue.city} searchTerm={searchTerm} />
-                         </p>
+                        <p className="flex items-center gap-2">
+                          <MapPin className="w-4 h-4 text-primary" />
+                          <SearchHighlight text={venue.city} searchTerm={searchTerm} />
+                        </p>
                         <p className="flex items-center gap-2">
                           <Users className="w-4 h-4 text-primary" />
                           {t('common.capacity')}: <span className="font-medium">{venue.capacity || t('findVenues.contactForDetails')}</span>
                         </p>
-                         <p className="flex items-center gap-2">
-                           <DollarSign className="w-4 h-4 text-accent" />
-                           {t('findVenues.startingFrom')} <span className="font-display font-bold text-accent text-lg">₹{venue.starting_price?.toLocaleString() || t('findVenues.contactForPrice')}</span>
-                         </p>
+                        <p className="flex items-center gap-2">
+                          <DollarSign className="w-4 h-4 text-accent" />
+                          {t('findVenues.startingFrom')} <span className="font-display font-bold text-accent text-lg">₹{venue.starting_price?.toLocaleString() || t('findVenues.contactForPrice')}</span>
+                        </p>
                       </div>
                       {venue.description && viewMode === 'list' && (
                         <p className="text-sm text-muted-foreground mb-3 line-clamp-2">
@@ -450,15 +471,15 @@ const FindVenues = () => {
                         </p>
                       )}
                     </div>
-                      <div className={`flex gap-2 ${viewMode === 'list' ? 'md:flex-col md:justify-center md:ml-4' : ''}`}>
-                        <Button variant="outline" size="sm" className="flex-1 transition-elegant hover:-translate-y-0.5 hover:border-primary" onClick={() => handleViewDetails(venue)}>
-                          {t('common.viewDetails')}
-                        </Button>
-                        <Button variant="gradient" size="sm" className="flex-1 transition-elegant hover:-translate-y-0.5" onClick={() => handleSendInquiry(venue)}>
-                          <Phone className="w-4 h-4 mr-1" />
-                          {t('common.inquire')}
-                        </Button>
-                     </div>
+                    <div className={`flex gap-2 ${viewMode === 'list' ? 'md:flex-col md:justify-center md:ml-4' : ''}`}>
+                      <Button variant="outline" size="sm" className="flex-1 transition-elegant hover:-translate-y-0.5 hover:border-primary" onClick={() => handleViewDetails(venue)}>
+                        {t('common.viewDetails')}
+                      </Button>
+                      <Button variant="gradient" size="sm" className="flex-1 transition-elegant hover:-translate-y-0.5" onClick={() => handleSendInquiry(venue)}>
+                        <Phone className="w-4 h-4 mr-1" />
+                        {t('common.inquire')}
+                      </Button>
+                    </div>
                   </div>
                 </CardContent>
               </Card>
@@ -474,27 +495,27 @@ const FindVenues = () => {
                 </h3>
                 <div className="grid gap-6 grid-cols-1 md:grid-cols-2 lg:grid-cols-3 mb-6">
                   {aiRecommendations.map(venue => (
-                  <Card 
-                    key={venue.id} 
-                    className="overflow-hidden card-hover border-primary/20 bg-gradient-warm"
-                    onClick={() => trackRecommendationInteraction(venue.id, 'click')}
-                  >
-                    <div className="relative">
-                      {venue.images[0] && (
-                        <img 
-                          src={venue.images[0]} 
-                          alt={venue.title}
-                          className="w-full h-56 object-cover"
-                          loading="lazy"
-                        />
-                      )}
-                      <Badge className="absolute top-3 left-3 bg-gradient-primary shadow-medium">
-                        AI Match: {Math.round(venue.recommendation_score * 100)}%
-                      </Badge>
-                    </div>
-                    <CardContent className="p-6">
-                      <h3 className="font-display font-semibold text-xl mb-2">{venue.title}</h3>
-                      <p className="text-sm text-muted-foreground mb-3 italic">{venue.recommendation_reason}</p>
+                    <Card
+                      key={venue.id}
+                      className="overflow-hidden card-hover border-primary/20 bg-gradient-warm"
+                      onClick={() => trackRecommendationInteraction(venue.id, 'click')}
+                    >
+                      <div className="relative">
+                        {venue.images[0] && (
+                          <img
+                            src={venue.images[0]}
+                            alt={venue.title}
+                            className="w-full h-56 object-cover"
+                            loading="lazy"
+                          />
+                        )}
+                        <Badge className="absolute top-3 left-3 bg-gradient-primary shadow-medium">
+                          AI Match: {Math.round(venue.recommendation_score * 100)}%
+                        </Badge>
+                      </div>
+                      <CardContent className="p-6">
+                        <h3 className="font-display font-semibold text-xl mb-2">{venue.title}</h3>
+                        <p className="text-sm text-muted-foreground mb-3 italic">{venue.recommendation_reason}</p>
                         <div className="space-y-1 text-sm text-muted-foreground">
                           <p className="flex items-center gap-2">
                             <MapPin className="w-4 h-4" />
@@ -521,7 +542,7 @@ const FindVenues = () => {
             />
           </div>
         )}
-        
+
         {/* AI Chatbot */}
         <AIChatbot />
 

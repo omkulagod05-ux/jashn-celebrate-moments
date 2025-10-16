@@ -77,7 +77,7 @@ export default function VenueServiceCard({ listing, onInquiryClick }: VenueServi
   };
 
   return (
-    <div className="group relative bg-card rounded-2xl overflow-hidden shadow-soft hover:shadow-elegant transition-all duration-300 h-full flex flex-col">
+    <div className="group border-2 relative bg-card rounded-2xl overflow-hidden shadow-soft hover:shadow-elegant transition-all duration-300 h-full flex flex-col">
       {/* Image with Wishlist */}
       <Link to={detailPath} className="relative block">
         <div className="relative aspect-[4/3] overflow-hidden">
@@ -101,7 +101,7 @@ export default function VenueServiceCard({ listing, onInquiryClick }: VenueServi
       </Link>
 
       {/* Content */}
-      <div className="p-4 md:p-5 flex-1 flex flex-col">
+      <div className="p-2 md:p-5 flex-1 flex flex-col">
         <Link to={detailPath}>
           <h3 className="text-lg md:text-xl font-bold text-warm-maroon mb-2 line-clamp-2 hover:text-warm-orange transition-colors">
             {listing.title}
@@ -139,13 +139,13 @@ export default function VenueServiceCard({ listing, onInquiryClick }: VenueServi
         )}
 
         {/* Buttons */}
-        <div className="flex flex-col sm:flex-row gap-2 mt-auto">
+        <div className="flex md:flex-col flex-row sm:flex-row gap-1 md:gap-2 mt-auto">
           <Button
             variant="outline"
             className="flex-1 border-warm-maroon text-warm-maroon hover:bg-warm-maroon hover:text-white touch-target"
             onClick={() => navigate(`/venue/${listing.slug}`)}
           >
-            <Eye className="h-4 w-4 mr-2" />
+            <Eye className="h-4 w-4 mr-2 hidden md:block" />
             View Details
           </Button>
           <Button
@@ -153,7 +153,8 @@ export default function VenueServiceCard({ listing, onInquiryClick }: VenueServi
             onClick={onInquiryClick}
           >
             <Phone className="h-4 w-4 mr-2" />
-            Send Inquiry
+            <span className="hidden md:block">Send </span>
+            Inquiry
           </Button>
         </div>
       </div>

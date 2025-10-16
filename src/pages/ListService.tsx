@@ -14,28 +14,31 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/u
 import { useToast } from '@/hooks/use-toast';
 import { Upload, X } from 'lucide-react';
 import { useImageUpload } from '@/hooks/useImageUpload';
+import { useUniversalPopup } from '@/hooks/useUniversalPopup';
+import { SubCategorySelectionPopup } from '@/components/models/SubCategorySelection';
 
 const ListService = () => {
   const navigate = useNavigate();
   const { user } = useAuth();
   const { toast } = useToast();
-  
+
   const [currentStep, setCurrentStep] = useState(1);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [termsAccepted, setTermsAccepted] = useState(false);
   const [showTerms, setShowTerms] = useState(false);
   const { images, isUploading, addImages, removeImage, uploadImages, resetImages } = useImageUpload();
-  
+
   const [formData, setFormData] = useState({
     title: '',
     description: '',
     city: '',
     address: '',
     starting_price: '',
-    category: '',
+    category: { title: "", subCate: [] },
     website_url: '',
     google_map_url: ''
   });
+  const { openPopup, closePopup } = useUniversalPopup();
 
   const cities = [
     'Mumbai', 'Delhi', 'Bangalore', 'Hyderabad', 'Chennai', 'Kolkata',
@@ -45,20 +48,156 @@ const ListService = () => {
   ];
 
   const serviceCategories = [
-    'Event Management', 'Catering', 'Photography', 'Videography',
-    'DJ & Music', 'Decoration', 'Mehendi Artist', 'Makeup Artist',
-    'Transportation', 'Entertainment', 'Florist', 'Wedding Planning',
-    'Sound & Lighting', 'Security Services', 'Cleaning Services'
+    {
+      title: "Makeup Artists",
+      subCategories: [
+        "Bridal Make-up",
+        "HD/High Definition Make-up",
+        "Airbrush Make-up",
+        "Siders (Make-up)",
+        "Groom Make-up",
+        "Saree Draping",
+        "Hairstyle",
+        "Others",
+      ],
+    },
+    {
+      title: "Photographers",
+      subCategories: [
+        "Wedding Photography",
+        "Pre-Wedding Shoot",
+        "Birthday Shoot",
+        "Anniversary Shoot",
+        "Maternity Shoot",
+        "Corporate Event Shoot",
+        "Others",
+      ],
+    },
+    {
+      title: "Caterers",
+      subCategories: [
+        "Wedding Catering",
+        "Birthday Party Catering",
+        "Buffet Setup",
+        "Live Food Counters",
+        "Themed Menus (Desi, Continental, Fusion, etc.)",
+        "Dessert & Sweet Tables",
+        "Drinks & Cocktails",
+        "Custom/Personalized Menus",
+        "Outdoor/BBQ Catering",
+        "Others",
+      ],
+    },
+    {
+      title: "Decoration",
+      subCategories: [
+        "Floral Decoration",
+        "Lighting & Ambience (Fairy Lights, LED, Uplighting, Chandeliers)",
+        "Stage & Backdrop Design",
+        "Smoke & Fog Effects",
+        "Sound & Music Setup (Background Music, DJ, Live Sound)",
+        "Themed Decor",
+        "Table & Chair Styling (Covers, Centerpieces, Table Runners)",
+        "Balloon & Ribbon Decorations",
+        "Entrance & Pathway Decor",
+        "Props & Interactive Installations (Photo Booths)",
+        "Others",
+      ],
+    },
+    {
+      title: "DJ & Music",
+      subCategories: [
+        "Wedding DJ",
+        "Birthday DJ",
+        "Anniversary DJ",
+        "Corporate Event DJ",
+        "Live Band / Live Music",
+        "Karaoke Setup",
+        "Classical / Instrumental Music",
+        "Theme-based Music (Bollywood, Retro, Fusion, etc.)",
+        "Others",
+      ],
+    },
+    {
+      title: "Choreographers",
+      subCategories: [
+        "Wedding Choreography (Bride & Groom, Sangeet, Baraat)",
+        "Birthday / Anniversary Performances",
+        "Corporate Event Dance Shows",
+        "Bollywood Dance",
+        "Contemporary / Modern Dance",
+        "Hip-Hop / Street Dance",
+        "Classical / Folk Dance",
+        "Group / Flash Mob Performances",
+      ],
+    },
+    {
+      title: "Mehendi Artists",
+      subCategories: [
+        "Bridal Mehendi",
+        "Simple / Casual Mehendi",
+        "Arabic Mehendi",
+        "Indian Traditional Mehendi",
+        "Indo-Arabic Fusion Mehendi",
+        "Groom Mehendi",
+        "Custom / Themed Mehendi Designs",
+      ],
+    },
+    {
+      title: "Event Management",
+      subCategories: [
+        "Wedding Planning & Coordination",
+        "Corporate Event Planning (Conferences, Seminars, Product Launches)",
+        "Birthday & Private Party Planning",
+        "Engagement & Pre-Wedding Event Planning",
+        "Social / Cultural Event Planning (Festivals, Community Gatherings)",
+        "Baby Shower / Naming Ceremony Planning",
+        "College & School Event Management (Annual Day, Fests, Farewells)",
+        "Exhibition / Expo Management",
+        "Destination Event Planning",
+        "Stage / Show / Concert Management",
+      ],
+    },
   ];
 
-  const handleInputChange = (field: string, value: string) => {
-    setFormData(prev => ({ ...prev, [field]: value }));
+
+  const handleInputChange = (field: string, value: any) => {
+    // 🧠 Case 1: Category selection
+
+    if (field === "category") {
+      const category = serviceCategories.find(c => c.title === value);
+      if (!category) return;
+
+      openPopup(
+        <SubCategorySelectionPopup
+          categoryTitle={category.title}
+          subCategories={category.subCategories}
+          onClose={closePopup}
+          onConfirm={(selectedSubcategories) => {
+            console.log(selectedSubcategories,"selectec subcategories")
+            setFormData(prev => ({
+              ...prev,
+              category: { title: category.title, subCate: selectedSubcategories },
+            }));
+            closePopup();
+          }}
+        />
+      );
+      return; // stop here (don’t update below)
+    }
+
+    // 🧠 Case 2: Any other field (title, city, price, etc.)
+    setFormData(prev => ({
+      ...prev,
+      [field]: value,
+    }));
   };
+
 
   const handleImageUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const files = e.target.files;
     if (!files) return;
-    
+
     if (images.length + files.length > 10) {
       toast({
         title: "Too many images",
@@ -104,19 +243,19 @@ const ListService = () => {
 
     try {
       const slug = generateSlug(formData.title);
-      
+
       toast({
         title: "Processing submission...",
         description: "Creating your service listing..."
       });
-      
+
       // Check if slug already exists
       const { data: existingListing } = await supabase
         .from('listings')
         .select('id')
         .eq('slug', slug)
         .maybeSingle();
-        
+
       if (existingListing) {
         toast({
           title: "Duplicate Title",
@@ -154,7 +293,7 @@ const ListService = () => {
       if (images.length > 0) {
         try {
           const imageUrls = await uploadImages();
-          
+
           if (imageUrls.length > 0) {
             await supabase
               .from('listings')
@@ -185,6 +324,7 @@ const ListService = () => {
   };
 
   const nextStep = () => {
+    // console.log("next step completed")
     if (currentStep < 3) setCurrentStep(currentStep + 1);
   };
 
@@ -205,7 +345,7 @@ const ListService = () => {
     }
   };
 
-  if (!user) {
+  if (user) {
     return (
       <div className="min-h-screen flex items-center justify-center">
         <Card className="w-full max-w-md">
@@ -232,11 +372,10 @@ const ListService = () => {
             {[1, 2, 3].map((step) => (
               <div
                 key={step}
-                className={`flex items-center justify-center w-8 h-8 rounded-full border-2 ${
-                  step <= currentStep
-                    ? 'bg-primary border-primary text-primary-foreground'
-                    : 'border-muted-foreground text-muted-foreground'
-                }`}
+                className={`flex items-center justify-center w-8 h-8 rounded-full border-2 ${step <= currentStep
+                  ? 'bg-primary border-primary text-primary-foreground'
+                  : 'border-muted-foreground text-muted-foreground'
+                  }`}
               >
                 {step}
               </div>
@@ -281,8 +420,8 @@ const ListService = () => {
                     </SelectTrigger>
                     <SelectContent>
                       {serviceCategories.map((category) => (
-                        <SelectItem key={category} value={category}>
-                          {category}
+                        <SelectItem key={category.title} value={category.title}>
+                          {category.title}
                         </SelectItem>
                       ))}
                     </SelectContent>
@@ -432,7 +571,7 @@ const ListService = () => {
                   <h3 className="font-semibold mb-4">Review Your Listing</h3>
                   <div className="space-y-2 text-sm">
                     <p><strong>Service:</strong> {formData.title}</p>
-                    <p><strong>Category:</strong> {formData.category}</p>
+                    <p><strong>Category:</strong> {formData.title}</p>
                     <p><strong>Service Area:</strong> {formData.city}</p>
                     {formData.starting_price && (
                       <p><strong>Starting Price:</strong> ₹{formData.starting_price}</p>

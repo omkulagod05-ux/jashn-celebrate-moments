@@ -62,7 +62,7 @@ export default function FeaturedVenuesCarousel() {
         >
           <CarouselContent className="-ml-2 md:-ml-4">
             {venues.map((venue) => (
-              <CarouselItem key={venue.id} className="pl-2 md:pl-4 basis-full md:basis-1/2 lg:basis-1/3 xl:basis-1/4">
+              <CarouselItem key={venue.id} className="pl-2 md:pl-4 basis-[85%] lg:basis-1/3 xl:basis-1/4">
                 <VenueServiceCard 
                   listing={venue} 
                   onInquiryClick={() => handleInquiryClick(venue)}
