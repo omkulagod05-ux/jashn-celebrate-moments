@@ -25,8 +25,8 @@ interface InquiryModalProps {
     type: 'service' | 'venue';
     owner_id: string;
   };
-  ownerProfile: {
-    name: string;
+  ownerProfile?: {
+    name?: string;
     email?: string;
   };
 }

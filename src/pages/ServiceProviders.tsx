@@ -383,7 +383,8 @@ const ServiceProviders = () => {
                       <div className="absolute bottom-2 left-2">
                         <Badge className="bg-cream/95 text-white border-warm-orange/20">
                           <CategoryIcon className="w-3 h-3 mr-1" />
-                          {serviceCategories.find(cat => cat.id === provider.category)?.label || provider.category}
+                          
+                          {/* {serviceCategories.find(cat => cat.id === provider.category)?.label || provider.category} */}
                         </Badge>
                       </div>
                     )}

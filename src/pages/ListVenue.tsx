@@ -19,13 +19,13 @@ const ListVenue = () => {
   const navigate = useNavigate();
   const { user } = useAuth();
   const { toast } = useToast();
-  
+
   const [currentStep, setCurrentStep] = useState(1);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [termsAccepted, setTermsAccepted] = useState(false);
   const [showTerms, setShowTerms] = useState(false);
   const { images, isUploading, addImages, removeImage, uploadImages, resetImages } = useImageUpload();
-  
+
   const [formData, setFormData] = useState({
     title: '',
     description: '',
@@ -74,7 +74,7 @@ const ListVenue = () => {
   const handleImageUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const files = e.target.files;
     if (!files) return;
-    
+
     if (images.length + files.length > 10) {
       toast({
         title: "Too many images",
@@ -116,24 +116,24 @@ const ListVenue = () => {
       return;
     }
 
-    setIsSubmitting(true);
+    setIsSubmitting(true)
 
     try {
       const slug = generateSlug(formData.title);
-      
+
       // Show progress toast
       toast({
         title: "Processing submission...",
         description: "Creating your listing, please wait..."
       });
-      
+
       // Check if slug already exists
       const { data: existingListing } = await supabase
         .from('listings')
         .select('id')
         .eq('slug', slug)
         .maybeSingle();
-        
+
       if (existingListing) {
         toast({
           title: "Duplicate Title",
@@ -145,8 +145,19 @@ const ListVenue = () => {
         return;
       }
 
-      // Create listing first
-      const { data: listing, error: listingError } = await supabase
+
+      const imageUrls = await uploadImages();
+      console.log(imageUrls, "is here all image urlf from getting after daved on datbase")
+      if (!imageUrls) {
+        toast({
+          title: "Error uploading images",
+          description: "Please try again.",
+          variant: "destructive"
+        });
+        return;
+      }
+      // // Create listing first
+      const { data, error: listingError } = await supabase
         .from('listings')
         .insert({
           title: formData.title,
@@ -162,7 +173,8 @@ const ListVenue = () => {
           google_map_url: formData.google_map_url || null,
           owner_id: user.id,
           type: 'venue',
-          status: 'pending'
+          status: 'pending',
+          images: imageUrls
         })
         .select()
         .single();
@@ -170,26 +182,7 @@ const ListVenue = () => {
       if (listingError) throw listingError;
 
       // Upload images in background if any
-      if (images.length > 0) {
-        toast({
-          title: "Uploading images...",
-          description: `Processing ${images.length} image(s)`
-        });
-        
-        try {
-          const imageUrls = await uploadImages();
-          
-          if (imageUrls.length > 0) {
-            await supabase
-              .from('listings')
-              .update({ images: imageUrls })
-              .eq('id', listing.id);
-          }
-        } catch (imageError) {
-          console.warn('Image upload failed:', imageError);
-          // Don't fail the entire submission for image upload issues
-        }
-      }
+
 
       // Note: Role updates handled automatically by database triggers
 
@@ -199,7 +192,7 @@ const ListVenue = () => {
       });
 
       // Navigate to dashboard - will now show venue owner dashboard
-      navigate('/dashboard');
+      // navigate('/dashboard');
     } catch (error) {
       console.error('Error listing venue:', error);
       toast({
@@ -262,11 +255,10 @@ const ListVenue = () => {
             {[1, 2, 3, 4].map((step) => (
               <div
                 key={step}
-                className={`flex items-center justify-center w-8 h-8 rounded-full border-2 ${
-                  step <= currentStep
-                    ? 'bg-primary border-primary text-primary-foreground'
-                    : 'border-muted-foreground text-muted-foreground'
-                }`}
+                className={`flex items-center justify-center w-8 h-8 rounded-full border-2 ${step <= currentStep
+                  ? 'bg-primary border-primary text-primary-foreground'
+                  : 'border-muted-foreground text-muted-foreground'
+                  }`}
               >
                 {step}
               </div>
