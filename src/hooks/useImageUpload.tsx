@@ -46,28 +46,28 @@ export const useImageUpload = () => {
           const fileName = `${Math.random().toString(36).substring(2)}.${fileExt}`;
           const filePath = `${Date.now()}-${fileName}`;
 
-          // const { data, error } = await supabase.storage
-          //   .from('listings')
-          //   .upload(filePath, image.file);
+          const { data, error } = await supabase.storage
+            .from('listings')
+            .upload(filePath, image.file);
 
-          // if (error) {
-          //   console.error('Upload error:', error);
-          //   throw error;
-          // }
+          if (error) {
+            console.error('Upload error:', error);
+            throw error;
+          }
 
-          // // Get public URL
-          // const { data: urlData } = supabase.storage
-          //   .from('listings')
-          //   .getPublicUrl(data.path);
+          // Get public URL
+          const { data: urlData } = supabase.storage
+            .from('listings')
+            .getPublicUrl(data.path);
 
-          // uploadedUrls.push(urlData.publicUrl);
+          uploadedUrls.push(urlData.publicUrl);
 
-          // // Update the image state to mark as uploaded
-          // setImages(prev => prev.map(img =>
-          //   img === image
-          //     ? { ...img, uploaded: true, url: urlData.publicUrl }
-          //     : img
-          // ));
+          // Update the image state to mark as uploaded
+          setImages(prev => prev.map(img =>
+            img === image
+              ? { ...img, uploaded: true, url: urlData.publicUrl }
+              : img
+          ));
         } else if (image.url) {
           uploadedUrls.push(image.url);
         }

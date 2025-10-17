@@ -12,12 +12,12 @@ import { CalendarManagement } from '@/components/CalendarManagement';
 import AnalyticsDashboard from '@/components/AnalyticsDashboard';
 import MarketingDashboard from '@/components/MarketingDashboard';
 import EnhancedAnalyticsDashboard from '@/components/EnhancedAnalyticsDashboard';
-import { 
-  Plus, 
-  Eye, 
-  Phone, 
-  Calendar, 
-  BarChart3, 
+import {
+  Plus,
+  Eye,
+  Phone,
+  Calendar,
+  BarChart3,
   Heart,
   MapPin,
   Users,
@@ -79,7 +79,7 @@ const Dashboard = () => {
   const { user, profile } = useAuth();
   const navigate = useNavigate();
   const { toast } = useToast();
-  
+
   const [listings, setListings] = useState<Listing[]>([]);
   const [inquiries, setInquiries] = useState<Inquiry[]>([]);
   const [wishlist, setWishlist] = useState<Wishlist[]>([]);
@@ -104,7 +104,7 @@ const Dashboard = () => {
             `)
             .eq('customer_id', user!.id)
             .order('created_at', { ascending: false }),
-          
+
           supabase
             .from('wishlists')
             .select(`
@@ -117,6 +117,7 @@ const Dashboard = () => {
 
         if (inquiriesData.data) setInquiries(inquiriesData.data);
         if (wishlistData.data) setWishlist(wishlistData.data);
+         setLoading(false);
       } else {
         // Fetch owner listings and inquiries
         const [listingsData, inquiriesData] = await Promise.all([
@@ -125,7 +126,7 @@ const Dashboard = () => {
             .select('*')
             .eq('owner_id', user!.id)
             .order('created_at', { ascending: false }),
-          
+
           supabase
             .from('inquiries')
             .select(`
@@ -137,6 +138,7 @@ const Dashboard = () => {
 
         if (listingsData.data) setListings(listingsData.data);
         if (inquiriesData.data) setInquiries(inquiriesData.data);
+         setLoading(false);
       }
     } catch (error) {
       console.error('Error fetching dashboard data:', error);
@@ -145,6 +147,7 @@ const Dashboard = () => {
         description: t('dashboard.loadError'),
         variant: "destructive"
       });
+      setLoading(false);
     } finally {
       setLoading(false);
     }
@@ -156,9 +159,9 @@ const Dashboard = () => {
         .from('inquiries')
         .update({ owner_seen: true })
         .eq('id', inquiryId);
-      
-      setInquiries(prev => 
-        prev.map(inq => 
+
+      setInquiries(prev =>
+        prev.map(inq =>
           inq.id === inquiryId ? { ...inq, owner_seen: true } : inq
         )
       );
@@ -186,6 +189,7 @@ const Dashboard = () => {
   }
 
   if (loading) {
+    console.log("just loading please wait moment")
     return (
       <div className="min-h-screen flex items-center justify-center">
         <div className="animate-spin rounded-full h-32 w-32 border-b-2 border-primary"></div>
@@ -210,7 +214,7 @@ const Dashboard = () => {
               {isCustomer ? t('dashboard.customerDescription') : t('dashboard.ownerDescription')}
             </p>
           </div>
-          
+
           {!isCustomer && (
             <div className="flex gap-2">
               <Button variant="gradient" onClick={() => navigate('/list-venue')}>
@@ -425,14 +429,14 @@ const Dashboard = () => {
                           ₹{item.listings.starting_price?.toLocaleString()} onwards
                         </p>
                         <div className="flex gap-2 mt-4">
-                          <Button 
-                            size="sm" 
+                          <Button
+                            size="sm"
                             onClick={() => navigate(`/${item.listings.type}/${item.listings.slug}`)}
                           >
                             View Details
                           </Button>
-                          <Button 
-                            size="sm" 
+                          <Button
+                            size="sm"
                             variant="outline"
                             onClick={async () => {
                               await supabase.from('wishlists').delete().eq('id', item.id);
@@ -475,8 +479,8 @@ const Dashboard = () => {
               ) : (
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   {listings.map((listing) => (
-                    <ListingCard 
-                      key={listing.id} 
+                    <ListingCard
+                      key={listing.id}
                       listing={listing}
                       onUpdate={fetchDashboardData}
                     />
@@ -519,7 +523,7 @@ const Dashboard = () => {
                           </Badge>
                         </div>
                       </div>
-                      
+
                       <div className="grid grid-cols-2 gap-4 text-sm mb-4">
                         <div>
                           <p className="text-muted-foreground">Occasion</p>
@@ -538,16 +542,16 @@ const Dashboard = () => {
                           <p>{inquiry.phone}</p>
                         </div>
                       </div>
-                      
+
                       {inquiry.message && (
                         <div className="mb-4">
                           <p className="text-muted-foreground text-sm">Message</p>
                           <p className="text-sm">{inquiry.message}</p>
                         </div>
                       )}
-                      
+
                       <div className="flex gap-2">
-                        <Button 
+                        <Button
                           size="sm"
                           onClick={() => window.open(`tel:${inquiry.phone}`, '_self')}
                         >
@@ -555,8 +559,8 @@ const Dashboard = () => {
                           Call Customer
                         </Button>
                         {!inquiry.owner_seen && (
-                          <Button 
-                            size="sm" 
+                          <Button
+                            size="sm"
                             variant="outline"
                             onClick={() => markInquiryAsSeen(inquiry.id)}
                           >
@@ -564,7 +568,7 @@ const Dashboard = () => {
                           </Button>
                         )}
                       </div>
-                      
+
                       <p className="text-xs text-muted-foreground mt-4">
                         Received on {new Date(inquiry.created_at).toLocaleDateString()}
                       </p>
@@ -611,11 +615,11 @@ const Dashboard = () => {
               <TabsContent value="analytics">
                 <AnalyticsDashboard listings={listings} inquiries={inquiries} />
               </TabsContent>
-              
+
               <TabsContent value="marketing">
                 <MarketingDashboard listings={listings} />
               </TabsContent>
-              
+
               <TabsContent value="enhanced-analytics">
                 <EnhancedAnalyticsDashboard />
               </TabsContent>

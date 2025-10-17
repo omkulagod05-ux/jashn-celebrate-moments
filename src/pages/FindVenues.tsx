@@ -22,6 +22,8 @@ import { InquiryModal } from '@/components/InquiryModal';
 import SmartVoiceSearch from '@/components/venue/SmartPeaker';
 import LiveLocationButton from '@/components/venue/LiveLocation';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
+import WishlistButton from '@/components/models/wisholistButton';
+import { useAuth } from '@/hooks/useAuth';
 
 interface SearchFilters {
   city: string;
@@ -53,6 +55,7 @@ interface Venue {
 
 const FindVenues = () => {
   const { t } = useTranslation();
+
   const navigate = useNavigate();
   const [venues, setVenues] = useState<Venue[]>([]);
   const [filteredVenues, setFilteredVenues] = useState<Venue[]>([]);
@@ -319,6 +322,7 @@ const FindVenues = () => {
     { name: 'Find Venues', url: '/find-venues' }
   ];
 
+
   return (
     <div className="min-h-screen bg-background">
       <SEOHelmet
@@ -440,9 +444,7 @@ const FindVenues = () => {
                         {t('common.verified')}
                       </Badge>
                     )}
-                    <Button variant="secondary" size="sm" className="p-2 bg-white/90 backdrop-blur-sm transition-elegant hover:scale-110 hover:bg-white">
-                      <Heart className="w-4 h-4 text-primary" />
-                    </Button>
+                    <WishlistButton venue={venue} />
                   </div>
                 </div>
                 <CardContent className="p-6">
