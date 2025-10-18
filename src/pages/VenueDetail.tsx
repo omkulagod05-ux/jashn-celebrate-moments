@@ -269,12 +269,12 @@ const VenueDetail = () => {
                 <div className="flex items-center gap-1">
                   <MapPin className="h-4 w-4" />
                   <a
-                    href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(listing.city + " HSR layout Sarjapur Signals")}`}
+                    href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(listing.city)}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="line-clamp-1 underline-offset-1 underline hover:text-blue-600 transition-colors"
                   >
-                    {listing.city} HSR layout Sarjapur Signals
+                    {listing.city}
                   </a>
                 </div>
                 {listing.capacity && (
@@ -391,11 +391,6 @@ const VenueDetail = () => {
               </CardContent>
             </Card>
 
-            {/* Availability */}
-            <AvailabilityChecker
-              listingId={listing.id}
-              className="lg:sticky lg:top-4"
-            />
 
             {/* Owner Info */}
             <Card>

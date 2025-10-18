@@ -10,11 +10,11 @@ import { InquiryModal } from '@/components/InquiryModal';
 import { ReviewsSection } from '@/components/ReviewsSection';
 import { AvailabilityChecker } from '@/components/AvailabilityChecker';
 import { useToast } from '@/hooks/use-toast';
-import { 
-  MapPin, 
-  Star, 
-  Phone, 
-  Globe, 
+import {
+  MapPin,
+  Star,
+  Phone,
+  Globe,
   Calendar,
   Heart,
   Share2,
@@ -46,9 +46,9 @@ interface Listing {
 const ServiceDetail = () => {
   const { slug } = useParams<{ slug: string }>();
   const navigate = useNavigate();
-  const { user } = useAuth();
+  const { user, profile } = useAuth();
   const { toast } = useToast();
-  
+
   const [listing, setListing] = useState<Listing | null>(null);
   const [loading, setLoading] = useState(true);
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
@@ -76,7 +76,7 @@ const ServiceDetail = () => {
 
       if (error) throw error;
       setListing(data);
-      
+
       // Track view analytics
       if (data) {
         await supabase.from('analytics_events').insert({
@@ -100,14 +100,14 @@ const ServiceDetail = () => {
 
   const checkWishlistStatus = async () => {
     if (!user || !listing) return;
-    
+
     const { data } = await supabase
       .from('wishlists')
       .select('id')
       .eq('user_id', user.id)
       .eq('listing_id', listing.id)
       .maybeSingle();
-      
+
     setIsWishlisted(!!data);
   };
 
@@ -156,7 +156,7 @@ const ServiceDetail = () => {
         listing_id: listing.id,
         user_id: user?.id || null
       });
-      
+
       window.open(`tel:${listing.profiles.phone}`, '_self');
     }
   };
@@ -164,7 +164,7 @@ const ServiceDetail = () => {
 
   const nextImage = () => {
     if (listing?.images) {
-      setCurrentImageIndex((prev) => 
+      setCurrentImageIndex((prev) =>
         prev === listing.images.length - 1 ? 0 : prev + 1
       );
     }
@@ -172,7 +172,7 @@ const ServiceDetail = () => {
 
   const prevImage = () => {
     if (listing?.images) {
-      setCurrentImageIndex((prev) => 
+      setCurrentImageIndex((prev) =>
         prev === 0 ? listing.images.length - 1 : prev - 1
       );
     }
@@ -234,9 +234,8 @@ const ServiceDetail = () => {
               {listing.images.map((_, index) => (
                 <button
                   key={index}
-                  className={`w-2 h-2 rounded-full ${
-                    index === currentImageIndex ? 'bg-white' : 'bg-white/50'
-                  }`}
+                  className={`w-2 h-2 rounded-full ${index === currentImageIndex ? 'bg-white' : 'bg-white/50'
+                    }`}
                   onClick={() => setCurrentImageIndex(index)}
                 />
               ))}
@@ -264,7 +263,7 @@ const ServiceDetail = () => {
                   </Badge>
                 )}
               </div>
-              
+
               <div className="flex items-center gap-4 text-muted-foreground mb-4">
                 <div className="flex items-center gap-1">
                   <Award className="h-4 w-4" />
@@ -305,7 +304,34 @@ const ServiceDetail = () => {
 
             <Separator />
 
-            {/* Location */}
+
+
+            {
+              listing.category && (() => {
+                try {
+                  const parsedCategory = JSON.parse(listing.category);
+                  return (
+                    <>
+                      <div>
+                        <h2 className="text-xl font-semibold mb-3">Amenities</h2>
+                        <div className="grid grid-cols-2 gap-2">
+                          {parsedCategory.subCate.map((amenity: string, index: number) => (
+                            <div key={index} className="flex items-center gap-2">
+                              <div className="w-2 h-2 bg-primary rounded-full" />
+                              <span className="text-sm">{amenity}</span>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                      <Separator />
+                    </>
+                  );
+                } catch (error) {
+                  return null;
+                }
+              })()
+            }
+
             <div>
               <h2 className="text-xl font-semibold mb-3">Service Area</h2>
               <p className="text-muted-foreground mb-3">
@@ -328,14 +354,14 @@ const ServiceDetail = () => {
               <CardContent className="p-6">
                 <div className="text-center mb-6">
                   <div className="text-2xl font-bold">
-                    ₹{listing.starting_price?.toLocaleString()} 
+                    ₹{listing.starting_price?.toLocaleString()}
                     <span className="text-sm font-normal text-muted-foreground">onwards</span>
                   </div>
                 </div>
 
                 <div className="space-y-3">
-                  <Button 
-                    className="w-full" 
+                  <Button
+                    className="w-full"
                     size="lg"
                     onClick={() => setIsInquiryOpen(true)}
                   >
@@ -343,9 +369,9 @@ const ServiceDetail = () => {
                   </Button>
 
                   {listing.profiles?.phone && (
-                    <Button 
-                      variant="outline" 
-                      className="w-full" 
+                    <Button
+                      variant="outline"
+                      className="w-full"
                       size="lg"
                       onClick={handleCallNow}
                     >
@@ -366,11 +392,7 @@ const ServiceDetail = () => {
               </CardContent>
             </Card>
 
-            {/* Availability */}
-            <AvailabilityChecker 
-              listingId={listing.id}
-              className="lg:sticky lg:top-4"
-            />
+            {/* here i should add offerd services */}
 
             {/* Provider Info */}
             <Card>
@@ -402,7 +424,7 @@ const ServiceDetail = () => {
           }}
         />
       )}
-      
+
       {/* Reviews Section */}
       <div className="container mx-auto px-4 md:px-6 mt-12">
         <ReviewsSection listingId={listing.id} />
@@ -418,15 +440,15 @@ const ServiceDetail = () => {
                 ₹{listing.starting_price?.toLocaleString()}
               </div>
             </div>
-            <Button 
-              className="flex-1 h-12 touch-target" 
+            <Button
+              className="flex-1 h-12 touch-target"
               onClick={() => setIsInquiryOpen(true)}
             >
               Get Quote
             </Button>
             {listing.profiles?.phone && (
-              <Button 
-                variant="outline" 
+              <Button
+                variant="outline"
                 size="icon"
                 className="h-12 w-12 touch-target"
                 onClick={handleCallNow}

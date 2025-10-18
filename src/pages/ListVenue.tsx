@@ -17,7 +17,7 @@ import { useImageUpload } from '@/hooks/useImageUpload';
 
 const ListVenue = () => {
   const navigate = useNavigate();
-  const { user } = useAuth();
+  const { user, profile } = useAuth();
   const { toast } = useToast();
 
   const [currentStep, setCurrentStep] = useState(1);
@@ -47,10 +47,10 @@ const ListVenue = () => {
   ];
 
   const cities = [
-    'Mumbai', 'Delhi', 'Bangalore', 'Hyderabad', 'Chennai', 'Kolkata',
+    'Belagavi', 'Mumbai', 'Delhi', 'Bangalore', 'Hyderabad', 'Chennai', 'Kolkata',
     'Pune', 'Ahmedabad', 'Jaipur', 'Lucknow', 'Kanpur', 'Nagpur',
     'Indore', 'Thane', 'Bhopal', 'Visakhapatnam', 'Patna', 'Vadodara',
-    'Belgaum', 'Belagavi'
+    'Belgaum'
   ];
 
   const categories = [
@@ -107,6 +107,16 @@ const ListVenue = () => {
       return;
     }
 
+    if (profile?.role === "service_owner") {
+      toast({
+        title: "admin Error",
+        description: "You already loggin in as another role please contact to the admin or use another email to onboard",
+        variant: "destructive"
+      });
+      // navigate('/auth');
+      return;
+    }
+
     if (!termsAccepted) {
       toast({
         title: "Terms Required",
@@ -115,12 +125,13 @@ const ListVenue = () => {
       });
       return;
     }
+    console.log(user, "user")
 
-    setIsSubmitting(true)
+
 
     try {
+      setIsSubmitting(true)
       const slug = generateSlug(formData.title);
-
       // Show progress toast
       toast({
         title: "Processing submission...",
@@ -144,8 +155,6 @@ const ListVenue = () => {
         setCurrentStep(1);
         return;
       }
-
-
       const imageUrls = await uploadImages();
       console.log(imageUrls, "is here all image urlf from getting after daved on datbase")
       if (!imageUrls) {
@@ -174,7 +183,7 @@ const ListVenue = () => {
           owner_id: user.id,
           type: 'venue',
           status: 'pending',
-          images: imageUrls
+          images: imageUrls,
         })
         .select()
         .single();
@@ -183,16 +192,19 @@ const ListVenue = () => {
 
       // Upload images in background if any
 
-
       // Note: Role updates handled automatically by database triggers
-
+      const { data: sprfileData, error: profileError } = await supabase
+        .from("profiles")
+        .update({ role: "venue_owner" })
+        .eq("user_id", user.id);
       toast({
         title: "Venue Listed Successfully!",
         description: "Your venue is under review. We'll notify you once it's approved."
       });
 
+      if (profileError) throw profileError;
       // Navigate to dashboard - will now show venue owner dashboard
-      // navigate('/dashboard');
+      navigate('/dashboard');
     } catch (error) {
       console.error('Error listing venue:', error);
       toast({

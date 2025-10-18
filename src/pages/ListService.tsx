@@ -19,7 +19,7 @@ import { SubCategorySelectionPopup } from '@/components/models/SubCategorySelect
 
 const ListService = () => {
   const navigate = useNavigate();
-  const { user } = useAuth();
+  const { user, profile } = useAuth();
   const { toast } = useToast();
 
   const [currentStep, setCurrentStep] = useState(1);
@@ -41,10 +41,10 @@ const ListService = () => {
   const { openPopup, closePopup } = useUniversalPopup();
 
   const cities = [
-    'Mumbai', 'Delhi', 'Bangalore', 'Hyderabad', 'Chennai', 'Kolkata',
+    'Belagavi', 'Delhi', 'Bangalore', 'Hyderabad', 'Chennai', 'Kolkata',
     'Pune', 'Ahmedabad', 'Jaipur', 'Lucknow', 'Kanpur', 'Nagpur',
     'Indore', 'Thane', 'Bhopal', 'Visakhapatnam', 'Patna', 'Vadodara',
-    'Belgaum', 'Belagavi'
+    'Belgaum', 'Mumbai'
   ];
 
   const serviceCategories = [
@@ -174,7 +174,7 @@ const ListService = () => {
           subCategories={category.subCategories}
           onClose={closePopup}
           onConfirm={(selectedSubcategories) => {
-            console.log(selectedSubcategories,"selectec subcategories")
+            console.log(selectedSubcategories, "selectec subcategories")
             setFormData(prev => ({
               ...prev,
               category: { title: category.title, subCate: selectedSubcategories },
@@ -219,7 +219,24 @@ const ListService = () => {
   };
 
 
+  console.log(profile, "this is a users dta")
+
+
   const handleSubmit = async () => {
+
+    // console.log(formData, "this is a formdata")
+
+    if (profile?.role === "venue_owner") {
+      toast({
+        title: "admin Error",
+        description: "You already loggin in as another role please contact to the admin or use another email to onboard",
+        variant: "destructive"
+      });
+      // navigate('/auth');
+      return;
+    }
+
+
     if (!user) {
       toast({
         title: "Authentication Required",
@@ -267,6 +284,19 @@ const ListService = () => {
         return;
       }
 
+
+      const imageUrls = await uploadImages();
+
+      if (!imageUrls) {
+        toast({
+          title: "Error uploading images",
+          description: "Please try again.",
+          variant: "destructive"
+        });
+        setIsSubmitting(false);
+        return;
+      }
+
       // Create listing
       const { data: listing, error: listingError } = await supabase
         .from('listings')
@@ -282,29 +312,28 @@ const ListService = () => {
           google_map_url: formData.google_map_url || null,
           owner_id: user.id,
           type: 'service',
-          status: 'pending'
+          status: 'pending',
+          images: imageUrls,
+          amenities: formData.category.subCate,
         })
         .select()
         .single();
 
       if (listingError) throw listingError;
 
-      // Upload images if any
-      if (images.length > 0) {
-        try {
-          const imageUrls = await uploadImages();
+      const { data: sprfileData, error: profileError } = await supabase
+        .from("profiles")
+        .update({ role: "service_owner" })
+        .eq("user_id", user.id);
+      toast({
+        title: "Venue Listed Successfully!",
+        description: "Your service is under review. We'll notify you once it's approved. refresh the page"
+      });
 
-          if (imageUrls.length > 0) {
-            await supabase
-              .from('listings')
-              .update({ images: imageUrls })
-              .eq('id', listing.id);
-          }
-        } catch (imageError) {
-          console.warn('Image upload failed:', imageError);
-        }
+      if (sprfileData) {
+        toast({ title: "Profile Updation Error", description: "Your Srvice uploaded successfully for profile update contact to the Admin" })
+        return;
       }
-
       toast({
         title: "Service Listed Successfully!",
         description: "Your service is under review. We'll notify you once it's approved."
