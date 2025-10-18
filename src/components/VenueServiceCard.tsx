@@ -112,12 +112,12 @@ export default function VenueServiceCard({ listing, onInquiryClick }: VenueServi
           <div className="flex items-center gap-2 text-muted-foreground text-sm">
             <MapPin className="h-4 w-4 flex-shrink-0" />
             <a
-              href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(listing.city + " HSR layout Sarjapur Signals")}`}
+              href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(listing.city)}`}
               target="_blank"
               rel="noopener noreferrer"
               className="line-clamp-1 underline-offset-1 underline hover:text-blue-600 transition-colors"
             >
-              {listing.city} HSR layout Sarjapur Signals
+              {listing.city}
             </a>
           </div>
 
