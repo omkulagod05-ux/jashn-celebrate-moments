@@ -5,6 +5,34 @@ import { Button } from "@/components/ui/button";
 import { useAuth } from "@/hooks/useAuth";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
+import { Badge } from "./ui/badge";
+import { getRandomVenueBadge } from "@/utils/helper";
+
+
+// venueBadges.ts
+
+export const venueBadges = [
+  // 🏛️ Venue Types
+  "Banquet",
+  "Resort",
+  "Hotel",
+  "Farmhouse",
+  "Clubhouse",
+  "Garden",
+  "Conference Hall",
+  "Event Space",
+
+  // 💎 Styles / Themes
+  "Luxury",
+  "Classic",
+  "Modern",
+  "Minimal",
+  "Grand",
+];
+
+// 🔀 Function to get a random badge
+
+
 
 interface VenueServiceCardProps {
   listing: {
@@ -29,10 +57,6 @@ export default function VenueServiceCard({ listing, onInquiryClick }: VenueServi
   const imageUrl = listing.images && Array.isArray(listing.images) && listing.images.length > 0
     ? listing.images[0]
     : "/placeholder.svg";
-
-  const detailPath = listing.type === "venue"
-    ? `/venue-detail/${listing.slug}`
-    : `/service-detail/${listing.slug}`;
 
   const handleWishlistToggle = async (e: React.MouseEvent) => {
     e.preventDefault();
@@ -79,7 +103,7 @@ export default function VenueServiceCard({ listing, onInquiryClick }: VenueServi
   return (
     <div className="group border-2 relative bg-card rounded-2xl overflow-hidden shadow-soft hover:shadow-elegant transition-all duration-300 h-full flex flex-col">
       {/* Image with Wishlist */}
-      <Link to={detailPath} className="relative block">
+      <div className="relative block">
         <div className="relative aspect-[4/3] overflow-hidden">
           <img
             src={imageUrl}
@@ -97,16 +121,15 @@ export default function VenueServiceCard({ listing, onInquiryClick }: VenueServi
                 }`}
             />
           </button>
+          <Badge className="absolute bottom-1 left-2 w-fit text-sm h-6 rounded-md">{getRandomVenueBadge(venueBadges)}</Badge>
         </div>
-      </Link>
-
+      </div>
       {/* Content */}
       <div className="p-2 md:p-5 flex-1 flex flex-col">
-        <Link to={detailPath}>
+      
           <h3 className="text-lg md:text-xl font-bold text-warm-maroon mb-2 line-clamp-2 hover:text-warm-orange transition-colors">
             {listing.title}
           </h3>
-        </Link>
 
         <div className="space-y-1.5 mb-4 flex-1">
           <div className="flex items-center gap-2 text-muted-foreground text-sm">
@@ -143,7 +166,7 @@ export default function VenueServiceCard({ listing, onInquiryClick }: VenueServi
           <Button
             variant="outline"
             className="flex-1 border-warm-maroon text-warm-maroon hover:bg-warm-maroon hover:text-white touch-target"
-            onClick={() => navigate(`/venue/${listing.slug}`)}
+            onClick={() => navigate(`/${listing?.type?.toLowerCase()}/${listing.slug}`)}
           >
             <Eye className="h-4 w-4 mr-2 hidden md:block" />
             View Details

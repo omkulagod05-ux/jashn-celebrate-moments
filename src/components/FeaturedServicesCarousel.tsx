@@ -45,6 +45,8 @@ export default function FeaturedServicesCarousel() {
     return null;
   }
 
+  console.log(services,"services inromfaotn k")
+
   return (
     <>
       <section className="py-8 md:py-12 bg-warm-cream/30">
