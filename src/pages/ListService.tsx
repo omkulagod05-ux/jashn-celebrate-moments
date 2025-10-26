@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/useAuth';
@@ -16,10 +16,11 @@ import { Upload, X } from 'lucide-react';
 import { useImageUpload } from '@/hooks/useImageUpload';
 import { useUniversalPopup } from '@/hooks/useUniversalPopup';
 import { SubCategorySelectionPopup } from '@/components/models/SubCategorySelection';
+import { MobileVerifyPopup } from '@/components/models/InfoPopup';
 
 const ListService = () => {
   const navigate = useNavigate();
-  const { user, profile } = useAuth();
+  const { user, profile, updateMobile } = useAuth();
   const { toast } = useToast();
 
   const [currentStep, setCurrentStep] = useState(1);
@@ -373,6 +374,35 @@ const ListService = () => {
         return false;
     }
   };
+
+
+  async function updatingMObilefromPopup(mobile: string, code: string) {
+    try {
+      // Update mobile in Supabase and local profile via AuthContext
+      const success = await updateMobile(mobile);
+      if (success) {
+        toast({title : "success",description : "OTP Verified Successfully"})
+        closePopup()
+      } else {
+        toast({title :"error",description  : "Failed to update mobile number"});
+      }
+    } catch (err) {
+      console.error("Verification error:", err);
+      toast({title :"error",description  : "Something went wrong"})
+    }
+  }
+
+  useEffect(() => {
+    if (termsAccepted && !profile?.phone) {
+      openPopup(
+        <MobileVerifyPopup
+          title="Hey!"
+          message="Please verify your mobile number."
+          onVerify={updatingMObilefromPopup}
+        />
+      );
+    }
+  }, [termsAccepted]);
 
   if (!user) {
     return (

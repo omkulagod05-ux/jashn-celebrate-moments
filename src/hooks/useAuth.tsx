@@ -19,6 +19,7 @@ interface AuthContextType {
   profile: Profile | null;
   loading: boolean;
   getUserRole: () => Promise<string>;
+  updateMobile: (mobile: string) => Promise<boolean>;
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
@@ -31,20 +32,18 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 
   const getUserRole = async (): Promise<string> => {
     if (!user) return "customer";
-    
     try {
-      // Check if user has published listings to determine their role
       const { data: listings } = await supabase
         .from("listings")
         .select("id, type")
         .eq("owner_id", user.id)
         .eq("status", "published")
         .limit(1);
-      
+
       if (listings && listings.length > 0) {
         return listings[0].type === "venue" ? "venue_owner" : "service_owner";
       }
-      
+
       return profile?.role || "customer";
     } catch (error) {
       console.error("Error determining user role:", error);
@@ -52,32 +51,51 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     }
   };
 
+  // ✅ Fix: move updateMobile inside the provider
+  const updateMobile = async (mobile: string): Promise<boolean> => {
+    if (!user) return false;
+
+    try {
+      const { data, error } = await supabase
+        .from("profiles")
+        .update({ phone: mobile })
+        .eq("user_id", user.id)
+        .select()
+        .single();
+
+      if (error) throw error;
+
+      // Update local state
+      setProfile(prev => prev ? { ...prev, phone: mobile } : prev);
+      return true;
+    } catch (err) {
+      console.error("Failed to update mobile:", err);
+      return false;
+    }
+  };
+
   useEffect(() => {
-    // Set up auth state listener
     const { data: { subscription } } = supabase.auth.onAuthStateChange(
       async (event, session) => {
         setSession(session);
         setUser(session?.user ?? null);
-        
+
         if (session?.user) {
-          // Fetch user profile
           setTimeout(async () => {
             const { data: profileData } = await supabase
               .from("profiles")
               .select("*")
               .eq("user_id", session.user.id)
               .single();
-            
-            // Update profile role based on actual listings if they have published ones
+
             if (profileData) {
               const actualRole = await getUserRole();
               if (actualRole !== profileData.role && (actualRole === "venue_owner" || actualRole === "service_owner")) {
-                // Update profile role in database
                 await supabase
                   .from("profiles")
                   .update({ role: actualRole })
                   .eq("user_id", session.user.id);
-                
+
                 setProfile({ ...profileData, role: actualRole as any });
               } else {
                 setProfile(profileData);
@@ -87,12 +105,11 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
         } else {
           setProfile(null);
         }
-        
+
         setLoading(false);
       }
     );
 
-    // Check for existing session
     supabase.auth.getSession().then(({ data: { session } }) => {
       setSession(session);
       setUser(session?.user ?? null);
@@ -108,19 +125,14 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     profile,
     loading,
     getUserRole,
+    updateMobile, // ✅ expose updateMobile in context
   };
 
-  return (
-    <AuthContext.Provider value={value}>
-      {children}
-    </AuthContext.Provider>
-  );
+  return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 };
 
 export const useAuth = () => {
   const context = useContext(AuthContext);
-  if (context === undefined) {
-    throw new Error("useAuth must be used within an AuthProvider");
-  }
+  if (!context) throw new Error("useAuth must be used within an AuthProvider");
   return context;
 };

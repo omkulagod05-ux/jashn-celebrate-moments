@@ -13,7 +13,7 @@ interface HeroTextProps {
 
 export default function HeroText({
   title = "Celebrate Without Stress",
-  rotatingWords = ["Discover Venues", "Explore Services", "Plan Events"],
+  rotatingWords = ["Discover Venues", "Explore Services", "Organize Events"],
   afterHighlight = "You'll Love",
   subtitle = "Find your perfect jagah for magical moments ✨",
   highlightWord = "jagah",
@@ -53,7 +53,7 @@ export default function HeroText({
           transition: { duration: 0.5 },
         }}
       >
-        <span className="font-bold">{title}</span>{" "}
+        <span className="font-bold inline-block">{title}</span>
         <AnimatePresence mode="wait">
           <motion.span
             key={rotatingWords[index]}

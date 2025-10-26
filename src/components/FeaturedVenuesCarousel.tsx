@@ -45,6 +45,9 @@ export default function FeaturedVenuesCarousel() {
     return null;
   }
 
+
+  console.log(venues,"venues inromfaotn k")
+
   return (
     <>
       <section className="py-8 md:py-12 bg-background">
@@ -85,17 +88,7 @@ export default function FeaturedVenuesCarousel() {
           <p className="text-sm text-muted-foreground">
             Please use the full inquiry form on the venue detail page for complete functionality.
           </p>
-          <Button 
-            onClick={() => {
-              setIsInquiryOpen(false);
-              if (selectedVenue) {
-                navigate(`/venue-detail/${selectedVenue.slug}`);
-              }
-            }}
-            className="w-full"
-          >
-            Go to Venue Details
-          </Button>
+  
         </DialogContent>
       </Dialog>
     </>

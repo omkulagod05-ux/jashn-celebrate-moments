@@ -313,11 +313,11 @@ const ServiceDetail = () => {
                   return (
                     <>
                       <div>
-                        <h2 className="text-xl font-semibold mb-3">Amenities</h2>
+                        <h2 className="text-xl font-semibold mb-3">Services Offered</h2>
                         <div className="grid grid-cols-2 gap-2">
                           {parsedCategory.subCate.map((amenity: string, index: number) => (
                             <div key={index} className="flex items-center gap-2">
-                              <div className="w-2 h-2 bg-primary rounded-full" />
+                              <input type="checkbox" checked className='bg-red-600 text-red-600 checked:bg-red-600' />
                               <span className="text-sm">{amenity}</span>
                             </div>
                           ))}
@@ -347,10 +347,9 @@ const ServiceDetail = () => {
               )}
             </div>
           </div>
-
           {/* Sidebar */}
-          <div className="space-y-4">
-            <Card>
+          <div className="space-y-4 lg:sticky lg:top-4">
+            <Card className="lg:block hidden">
               <CardContent className="p-6">
                 <div className="text-center mb-6">
                   <div className="text-2xl font-bold">
@@ -361,17 +360,17 @@ const ServiceDetail = () => {
 
                 <div className="space-y-3">
                   <Button
-                    className="w-full"
+                    className="w-full h-12 touch-target"
                     size="lg"
                     onClick={() => setIsInquiryOpen(true)}
                   >
-                    Get Quote
+                    Send Inquiry
                   </Button>
 
                   {listing.profiles?.phone && (
                     <Button
                       variant="outline"
-                      className="w-full"
+                      className="w-full h-12 touch-target"
                       size="lg"
                       onClick={handleCallNow}
                     >
@@ -381,7 +380,7 @@ const ServiceDetail = () => {
                   )}
 
                   {listing.website_url && (
-                    <Button variant="outline" className="w-full" size="lg" asChild>
+                    <Button variant="outline" className="w-full h-12 touch-target" size="lg" asChild>
                       <a href={listing.website_url} target="_blank" rel="noopener noreferrer">
                         <Globe className="h-4 w-4 mr-2" />
                         Visit Website
@@ -392,14 +391,13 @@ const ServiceDetail = () => {
               </CardContent>
             </Card>
 
-            {/* here i should add offerd services */}
 
-            {/* Provider Info */}
+            {/* Owner Info */}
             <Card>
               <CardContent className="p-4">
-                <h3 className="font-semibold mb-2">Service Provider</h3>
+                <h3 className="font-semibold mb-2">Contact</h3>
                 <p className="text-sm text-muted-foreground">
-                  {listing.profiles?.name || 'Professional Service Provider'}
+                  Hosted by {listing.profiles?.name || 'Venue Owner'}
                 </p>
               </CardContent>
             </Card>
@@ -415,11 +413,11 @@ const ServiceDetail = () => {
           listing={{
             id: listing.id,
             title: listing.title,
-            type: 'service',
+            type: 'venue',
             owner_id: listing.owner_id
           }}
           ownerProfile={{
-            name: listing.profiles?.name || 'Service Provider',
+            name: listing.profiles?.name || 'Venue Owner',
             email: user?.email // We'll get owner email from profiles later
           }}
         />
@@ -444,18 +442,18 @@ const ServiceDetail = () => {
               className="flex-1 h-12 touch-target"
               onClick={() => setIsInquiryOpen(true)}
             >
-              Get Quote
+              Send Inquiry
             </Button>
-            {listing.profiles?.phone && (
-              <Button
-                variant="outline"
-                size="icon"
-                className="h-12 w-12 touch-target"
-                onClick={handleCallNow}
-              >
+            <Button
+              variant="outline"
+              size="icon"
+              className="h-12 w-12 touch-target"
+            >
+              <a href={`tel:${listing?.profiles?.phone || 7406935847}`}>
                 <Phone className="h-5 w-5" />
-              </Button>
-            )}
+              </a>
+            </Button>
+
           </div>
         </div>
       </div>
