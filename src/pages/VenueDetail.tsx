@@ -33,12 +33,14 @@ interface Listing {
   address: string;
   capacity: number;
   starting_price: number;
+  category: string;
   images: any;
   amenities: any;
   verified_by_jashn: boolean;
   website_url: string;
   google_map_url: string;
   owner_id: string;
+  phone? : string;
   profiles?: {
     name: string;
     phone: string;
@@ -48,7 +50,7 @@ interface Listing {
 const VenueDetail = () => {
   const { slug } = useParams<{ slug: string }>();
   const navigate = useNavigate();
-  const { user } = useAuth();
+  const { user,profile } = useAuth();
   const { toast } = useToast();
 
   const [listing, setListing] = useState<Listing | null>(null);
@@ -200,6 +202,8 @@ const VenueDetail = () => {
     );
   }
 
+  console.log(listing)
+
   return (
     <div className="min-h-screen bg-background pb-20 lg:pb-0">
       {/* Image Gallery */}
@@ -256,7 +260,10 @@ const VenueDetail = () => {
             {/* Header */}
             <div>
               <div className="flex items-start flex-col sm:flex-row sm:items-center gap-2 mb-2">
+                  <Badge className=''>{listing.category}</Badge>
                 <h1 className="text-2xl md:text-3xl font-bold">{listing.title}</h1>
+              
+
                 {listing.verified_by_jashn && (
                   <Badge variant="secondary" className="flex items-center gap-1">
                     <Verified className="h-3 w-3" />
@@ -449,7 +456,7 @@ const VenueDetail = () => {
               size="icon"
               className="h-12 w-12 touch-target"
             >
-              <a href={`tel:${listing?.profiles?.phone || 7406935847}`}>
+              <a href={`tel:${listing.phone}`}>
                 <Phone className="h-5 w-5" />
               </a>
             </Button>

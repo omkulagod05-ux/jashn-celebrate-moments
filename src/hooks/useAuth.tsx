@@ -64,7 +64,6 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
         .single();
 
       if (error) throw error;
-
       // Update local state
       setProfile(prev => prev ? { ...prev, phone: mobile } : prev);
       return true;

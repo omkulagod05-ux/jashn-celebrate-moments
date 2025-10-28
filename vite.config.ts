@@ -11,7 +11,7 @@ export default defineConfig(({ mode }) => ({
     allowedHosts : [
       "*.ngrok-free.app",
       "localhost",
-      "https://478aaa58e1a5.ngrok-free.app"
+      "https://d4c18ff7625d.ngrok-free.app"
     ]
   },
   plugins: [react(), mode === "development" && componentTagger()].filter(Boolean),

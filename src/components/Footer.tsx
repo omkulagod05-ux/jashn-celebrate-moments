@@ -83,8 +83,16 @@ export default function Footer() {
             </div>
           </div>
 
-         
         </div>
+
+        {/* Copyright Section - Mobile Focused */}
+        {/* <div className="mt-8 pt-6 border-t border-white/20 text-center">
+          <p className="text-white/70 text-sm flex flex-col items-center justify-center gap-1">
+            Copyright Jashn Management Services LLP 
+            <span className="mx-2">•</span>
+            Made with <Heart className="h-4 w-4 text-red-500 fill-red-500 mx-1" /> for celebrations
+          </p>
+        </div> */}
       </div>
     </footer>
   );

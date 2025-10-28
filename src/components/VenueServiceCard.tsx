@@ -6,32 +6,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { Badge } from "./ui/badge";
-import { getRandomVenueBadge } from "@/utils/helper";
-
-
-// venueBadges.ts
-
-export const venueBadges = [
-  // 🏛️ Venue Types
-  "Banquet",
-  "Resort",
-  "Hotel",
-  "Farmhouse",
-  "Clubhouse",
-  "Garden",
-  "Conference Hall",
-  "Event Space",
-
-  // 💎 Styles / Themes
-  "Luxury",
-  "Classic",
-  "Modern",
-  "Minimal",
-  "Grand",
-];
-
-// 🔀 Function to get a random badge
-
+import { getCategoryName } from "@/lib/utils";
 
 
 interface VenueServiceCardProps {
@@ -44,6 +19,8 @@ interface VenueServiceCardProps {
     starting_price?: number;
     images?: any;
     slug: string;
+    category: string;
+    description: string;
   };
   onInquiryClick: () => void;
 }
@@ -121,7 +98,7 @@ export default function VenueServiceCard({ listing, onInquiryClick }: VenueServi
                 }`}
             />
           </button>
-          <Badge className="absolute bottom-1 left-2 w-fit text-sm h-6 rounded-md">{getRandomVenueBadge(venueBadges)}</Badge>
+          <Badge className="absolute bottom-1 left-2 w-fit text-sm h-6 rounded-md">{getCategoryName(listing.category)}</Badge>
         </div>
       </div>
       {/* Content */}
